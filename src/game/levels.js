@@ -203,3 +203,50 @@ const WORLD1 = [
       { q: 'كم تِك بالثانية باللعبة؟', options: ['20', '60', '30', '10'], art: ['i:clock_00'] },
     ],
   },
+];
+export const LEVELS = [...WORLD1, ...WORLD2];
+export const WORLD_SIZE = 50;
+// كل عالم إله اسم ولون واحد لكل مراحله
+export const WORLDS = [{ name: 'عالم الغابة', color: '#4fae5b' }, { name: 'عالم النذر', color: '#e0713a' }];
+export const worldOf = (n) => Math.min(WORLDS.length, Math.ceil(n / WORLD_SIZE)) - 1;
+
+const WHO = { label: 'من أنا؟', color: '#9a4dff', icon: 'eye' };
+export const badgeOf = (level) => (level.badge === 'boss_who' ? WHO : KINDS[level.badge ?? level.kind]);
+
+const LETTERS = 'ابتجحدرسعفقكلمنهوي';
+
+// أرقام عشوائية ثابتة لكل مرحلة، عشان الترتيب ما يتغير لما ترجع لها
+export function shuffle(list, seed) {
+  let s = (seed * 7919 + 17) % 2147483647;
+  const random = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  random();
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+export function makeTiles(answer, seed) {
+  const extra = shuffle([...LETTERS].filter((c) => !answer.includes(c)), seed + 99).slice(0, 12 - answer.length);
+  const tiles = [...answer].map((char) => ({ char, extra: false })).concat(extra.map((char) => ({ char, extra: true })));
+  return shuffle(tiles, seed).map((tile, id) => ({ ...tile, id }));
+}
+
+// مقارنة الصنعة: مكانها بالطاولة مش مهم، وكمان المقلوبة يمين/شمال مقبولة
+function trimGrid(grid) {
+  const used = grid.map((v, i) => (v ? i : -1)).filter((i) => i >= 0);
+  if (!used.length) return '';
+  const rows = used.map((i) => Math.floor(i / 3));
+  const cols = used.map((i) => i % 3);
+  const out = [];
+  for (let r = Math.min(...rows); r <= Math.max(...rows); r++) {
+    out.push(Array.from({ length: Math.max(...cols) - Math.min(...cols) + 1 }, (__, c) => grid[r * 3 + Math.min(...cols) + c] ?? '-').join());
+  }
+  return out.join('/');
+}
+export function sameRecipe(grid, recipe) {
+  const mirrored = recipe.map((__, i) => recipe[Math.floor(i / 3) * 3 + 2 - (i % 3)]);
+  return [trimGrid(recipe), trimGrid(mirrored)].includes(trimGrid(grid));
+}
