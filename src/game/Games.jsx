@@ -494,3 +494,33 @@ export function PuzzleBoard({ level, seed, onSolved, onFault }) {
     </>
   );
 }
+
+// ===== مين مخبّى؟ كل بلوكة بتكسرها بتكشف جزء =====
+const COVERS = 16;
+export function PeekBoard({ level, seed, onSolved, onMiss, onFault }) {
+  const [open, setOpen] = useState([]);
+  const [done, setDone] = useState(false);
+
+  const dig = (i) => {
+    if (done || open.includes(i)) return;
+    sfx('dig');
+    setOpen([...open, i]);
+    if (open.length === 5 || open.length === 9) onFault();
+  };
+
+  return (
+    <>
+      <p className="tip">{open.length < 6 ? `اكسر بلوكات واحزر. باقيلك ${5 - open.length} للـ3 نجوم` : 'كل ما كسرت أقل، نجومك أكثر'}</p>
+      <div className="peek" dir="ltr">
+        <img className="peek-bg" src={`/art/bg-${level.bg}.webp`} alt="" />
+        <img className="peek-art" src={level.image} alt="" draggable="false" />
+        <div className="peek-covers">
+          {Array.from({ length: COVERS }, (_, i) => (
+            <button key={i} className={done || open.includes(i) ? 'gone' : ''} aria-label={`بلوكة ${i + 1}`} onClick={() => dig(i)} />
+          ))}
+        </div>
+      </div>
+      <ChoiceBoard level={level} seed={seed} onSolved={() => { setDone(true); onSolved(); }} onMiss={onMiss} />
+    </>
+  );
+}
