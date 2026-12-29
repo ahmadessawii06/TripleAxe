@@ -299,3 +299,52 @@ export function CraftBoard({ level, seed, pay, onSolved, onMiss }) {
     </>
   );
 }
+
+// احزر الرقم مع "أكثر" و"أقل"
+export function NumberBoard({ level, onSolved, onMiss }) {
+  const [value, setValue] = useState('');
+  const [hint, setHint] = useState(null);
+  const [tries, setTries] = useState(0);
+  const [solved, setSolved] = useState(false);
+
+  const press = (key) => {
+    if (solved) return;
+    if (key === 'del') {
+      sfx('remove');
+      setValue(value.slice(0, -1));
+    } else if (key === 'ok') {
+      if (!value) return;
+      const n = Number(value);
+      if (n === level.answer) {
+        setSolved(true);
+        onSolved();
+        return;
+      }
+      setHint({ id: tries, up: n < level.answer, n });
+      setTries(tries + 1);
+      setValue('');
+      onMiss(tries >= 2 ? 1 : 0); // أول محاولتين ببلاش
+    } else if (value.length < 3) {
+      sfx('letter', value.length);
+      setValue(value === '0' ? key : value + key);
+    }
+  };
+
+  return (
+    <>
+      <div className="number-row">
+        <output className={`number${solved ? ' is-right' : ''}`}>{value || '؟'}</output>
+        <p className="tip" role="status" key={hint?.id}>
+          {hint ? <>الجواب <b className={hint.up ? 'up' : 'down'}>{hint.up ? 'أكبر ▲' : 'أصغر ▼'}</b> من {hint.n}</> : 'أول محاولتين غلط ببلاش'}
+        </p>
+      </div>
+      <div className="keys" dir="ltr">
+        {['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'].map((k) => (
+          <button key={k} className={`tile${k === 'ok' ? ' tile-ok' : ''}`} aria-label={k === 'del' ? 'امسح' : k === 'ok' ? 'تأكيد' : k} onClick={() => press(k)}>
+            {k === 'del' ? '⌫' : k === 'ok' ? <Icon name="check" size={26} /> : k}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
