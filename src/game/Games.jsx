@@ -162,3 +162,75 @@ export function WordsBoard({ level, seed, pay, onSolved, onFault }) {
     </>
   );
 }
+
+// ===== كسّر الدايموند =====
+const MINE_SECONDS = 25;
+export function MineBoard({ level, onSolved, onMiss }) {
+  const [phase, setPhase] = useState('ready');
+  const [cells, setCells] = useState(() => Array(12).fill(null));
+  const [score, setScore] = useState(0);
+  const [boom, setBoom] = useState(null);
+
+  useEffect(() => {
+    if (phase !== 'play') return undefined;
+    let turn = 0;
+    const id = setInterval(() => {
+      turn += 1;
+      const place = Math.floor(Math.random() * 12);
+      const second = Math.floor(Math.random() * 12);
+      const tnt = Math.random() < 0.35;
+      setCells((old) => old.map((c, i) => {
+        if (c && turn - c.turn < 3) return c;
+        if (i === place) return { type: 'ore', turn };
+        if (i === second) return { type: tnt ? 'tnt' : 'ore', turn };
+        return null;
+      }));
+    }, 480);
+    return () => clearInterval(id);
+  }, [phase]);
+
+  const start = () => {
+    setCells(Array(12).fill(null));
+    setScore(0);
+    setPhase('play');
+  };
+
+  const hit = (i) => {
+    const cell = cells[i];
+    if (phase !== 'play' || !cell) return;
+    setCells(cells.map((c, k) => (k === i ? null : c)));
+    if (cell.type === 'tnt') {
+      sfx('boom');
+      setBoom({ i, id: cell.turn });
+      setScore(Math.max(0, score - 3));
+      return;
+    }
+    sfx('dig');
+    setScore(score + 1);
+    if (score + 1 >= level.goal) {
+      setPhase('done');
+      onSolved();
+    }
+  };
+
+  const lose = () => {
+    setPhase('lost');
+    onMiss();
+  };
+
+  if (phase === 'ready' || phase === 'lost') {
+    return <Start again={phase === 'lost'} onStart={start}>كسّر {level.goal} دايموند قبل ما يخلص الوقت، وانتبه من الـTNT!</Start>;
+  }
+  return (
+    <>
+      <div className="score-line"><b>{score} / {level.goal}</b><TimeBar seconds={MINE_SECONDS} running={phase === 'play'} onEnd={lose} /></div>
+      <div className="mine" key={boom?.id} data-boom={boom ? '' : undefined}>
+        {cells.map((cell, i) => (
+          <button key={i} className={`rock${cell ? ` rock-${cell.type}` : ''}`} aria-label={cell ? (cell.type === 'tnt' ? 'TNT' : 'دايموند') : 'حجر'} onPointerDown={() => hit(i)}>
+            {cell && <img key={cell.turn} src={artSrc(cell.type === 'tnt' ? 'b:tnt' : 'b:diamond_ore')} alt="" draggable="false" />}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
