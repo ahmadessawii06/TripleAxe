@@ -57,3 +57,36 @@ export function ChoiceBoard({ level, seed, pay, onSolved, onMiss }) {
     </>
   );
 }
+
+// صح أو غلط: سلسلة، وأي غلطة بترجعك لأولها
+export function TruthBoard({ level, step, setStep, onSolved, onMiss }) {
+  const [mark, setMark] = useState(null);
+  const later = useLater();
+  const total = level.statements.length;
+
+  const answer = (value) => {
+    if (mark) return;
+    const right = value === level.statements[step].answer;
+    setMark(right ? 'right' : 'wrong');
+    if (right && step === total - 1) return onSolved();
+    if (right) sfx('good');
+    else onMiss();
+    later(() => {
+      setStep(right ? step + 1 : 0);
+      setMark(null);
+    }, 650);
+  };
+
+  return (
+    <>
+      <div className="dots" aria-label={`${step} من ${total}`}>
+        {level.statements.map((s, i) => <i key={s.text} className={i < step || (i === step && mark === 'right') ? 'on' : ''} />)}
+      </div>
+      <p className={`statement${mark ? ` is-${mark}` : ''}`} key={step}>{level.statements[step].text}</p>
+      <div className="truth">
+        <button className="option option-yes" onClick={() => answer(true)}><Icon name="check" size={30} /><span>صح</span></button>
+        <button className="option option-no" onClick={() => answer(false)}><Icon name="cross" size={30} /><span>غلط</span></button>
+      </div>
+    </>
+  );
+}
