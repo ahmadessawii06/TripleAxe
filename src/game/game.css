@@ -217,3 +217,39 @@ img, svg { display: block; flex: none; }
 .boss-bar div { flex: 1; height: 12px; border-radius: 6px; background: #000; overflow: hidden; }
 .boss-bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff4d4d, #ffc72e); animation: drain 10s linear forwards; }
 @keyframes drain { to { width: 0; } from { width: 100%; } }
+
+/* الفوز */
+.win, .sheet-back { position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: #020807d9; }
+.sheet { position: relative; width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 14px; padding: 24px 20px; border: 4px solid #8dff4a; border-radius: 28px; background: linear-gradient(#123a26, #06140f); box-shadow: 0 0 40px #6df04f80; text-align: center; animation: rise .35s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes rise { from { transform: scale(.7); opacity: 0; } }
+.win { padding: 0; background: #020807e6; overflow: hidden; }
+.win-rays { position: absolute; top: 50%; left: 50%; width: 190cqh; aspect-ratio: 1; margin: -95cqh; background: repeating-conic-gradient(#ffd23f26 0 9deg, transparent 9deg 18deg); mask: radial-gradient(#000 8%, transparent 46%); animation: spin 40s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.win-wrap { position: relative; z-index: 1; width: min(100cqw - 6px, 78cqh, 450px); }
+.win-card { position: relative; aspect-ratio: 1018 / 1064; margin-top: 8%; container-type: inline-size; animation: rise .4s cubic-bezier(.2, 1.4, .4, 1); }
+.win-art { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 22px #6df04f70); }
+.win-stars { position: absolute; z-index: 1; inset: -7% 0 auto; height: 24%; filter: drop-shadow(0 0 14px #ffd23fb0); }
+.win-stars img { position: absolute; width: 17.4%; }
+.win-stars img:nth-child(1) { left: 26.5%; top: 24%; rotate: -14deg; }
+.win-stars img:nth-child(2) { left: 41.3%; top: 0; width: 18.6%; }
+.win-stars img:nth-child(3) { left: 57.2%; top: 24%; rotate: 14deg; }
+.star-pop { animation: star .5s cubic-bezier(.2, 1.7, .4, 1) backwards .3s; }
+.star-pop:nth-child(2) { animation-delay: .6s; }
+.star-pop:nth-child(3) { animation-delay: .9s; }
+@keyframes star { from { transform: scale(0) rotate(-140deg); } 60% { transform: scale(1.35); } }
+.win h2 { position: absolute; z-index: 1; inset: 20.6% 24% auto; height: 13%; display: grid; place-items: center; font-size: 11cqw; font-weight: 900; line-height: 1; color: #ffd429; text-shadow: 0 -1px 0 #fff3a8, 2px 2px 0 #4a2205, -2px 2px 0 #4a2205, 2px -2px 0 #4a2205, -2px -2px 0 #4a2205, 0 5px 0 #4a2205, 0 7px 8px #0009; animation: pop .4s .15s backwards; }
+.win-info { position: absolute; z-index: 1; top: 37%; left: 29%; right: 29%; display: flex; flex-direction: column; align-items: center; gap: 1.4cqw; }
+.win-info small { font-size: 4.2cqw; line-height: 1.5; }
+.win-answer { width: 100%; min-height: 10.2cqw; display: grid; place-items: center; padding: 0 2cqw; border: 2px solid #ffd98a; border-radius: 3.4cqw; background: #14100ae6; font-size: 5cqw; font-weight: 900; line-height: 1.25; text-align: center; box-shadow: 0 0 12px #ffc94d60; }
+.win-gems { display: flex; align-items: center; justify-content: center; gap: 2cqw; width: 82%; height: 10.4cqw; border: 2.5px solid #a6ff6a; border-radius: 3.6cqw; background: linear-gradient(#0c3d12, #0a2a10); font-size: 7.6cqw; font-weight: 900; line-height: 1; box-shadow: 0 0 14px #6df04f80; }
+.win-gems-none { font-size: 4.2cqw; opacity: .7; }
+.win-hero { position: absolute; z-index: 1; right: 4.5%; top: 41.5%; width: 22%; height: 25%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 0 8px #fff8) drop-shadow(0 4px 3px #000a); animation: hop .7s ease-in-out infinite alternate; }
+.win-hero-i { image-rendering: pixelated; padding: 3%; }
+@keyframes hop { from { transform: translateY(2%) rotate(-3deg); } to { transform: translateY(-7%) rotate(4deg); } }
+.win-actions { position: absolute; z-index: 1; inset: 69.4% 15% 3.4%; display: flex; flex-direction: column; justify-content: center; gap: 2.4cqw; }
+.win-actions .neon { flex: 0 1 12cqw; min-height: 0; padding-block: 0; font-size: 6cqw; border-radius: 5cqw; gap: 4cqw; }
+.win-actions .neon-green { flex-basis: 14cqw; font-size: 7cqw; animation: glow 1.6s ease-in-out infinite; }
+.win-why { margin: 12px 14px 0; padding: 9px 14px; border: 2px solid #2f7a42; border-radius: 14px; background: #071a15; font-size: 16px; text-align: center; animation: rise .4s .5s backwards; }
+.confetti { position: absolute; inset: 0; overflow: hidden; }
+.confetti i { position: absolute; top: -20px; width: 11px; height: 11px; animation: fall 2.4s linear infinite; }
+@keyframes fall { to { transform: translateY(110cqh) rotate(540deg); } }
