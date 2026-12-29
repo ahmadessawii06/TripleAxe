@@ -90,3 +90,56 @@ export function TruthBoard({ level, step, setStep, onSolved, onMiss }) {
     </>
   );
 }
+
+// ترتيب: اكبسهم بالدور
+export function OrderBoard({ level, seed, onSolved, onMiss }) {
+  const { items } = level;
+  const [list] = useState(() => {
+    const mixed = shuffle(items, seed);
+    return mixed.every((v, i) => v === items[i]) ? [...items].reverse() : mixed;
+  });
+  const [picked, setPicked] = useState([]);
+  const [status, setStatus] = useState('idle');
+  const later = useLater();
+
+  const tap = (item) => {
+    if (status !== 'idle') return;
+    if (picked.includes(item)) {
+      sfx('remove');
+      setPicked(picked.filter((p) => p !== item));
+      return;
+    }
+    const next = [...picked, item];
+    sfx('letter', picked.length);
+    setPicked(next);
+    if (next.length < items.length) return;
+    if (next.every((v, i) => v === items[i])) {
+      setStatus('right');
+      onSolved();
+    } else {
+      setStatus('wrong');
+      onMiss();
+      later(() => {
+        setPicked([]);
+        setStatus('idle');
+      }, 700);
+    }
+  };
+
+  return (
+    <>
+      <p className="tip">اكبس عليهم بالترتيب، من الأول للأخير</p>
+      <div className={`pics${status === 'idle' ? '' : ` all-${status}`}`}>
+        {list.map((item) => {
+          const at = picked.indexOf(item);
+          return (
+            <button key={item} className={`pic${at >= 0 ? ' is-picked' : ''}`} onClick={() => tap(item)}>
+              {at >= 0 && <b className="pic-rank">{at + 1}</b>}
+              <Art id={item} /><span>{nameOf(item)}</span>
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
