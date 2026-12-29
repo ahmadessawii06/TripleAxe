@@ -418,3 +418,79 @@ export function CatchBoard({ level, onSolved, onMiss }) {
     </>
   );
 }
+
+// ===== ركّب الصورة: بدّل القطع، أو لفّها (spin) =====
+export function PuzzleBoard({ level, seed, onSolved, onFault }) {
+  const { size, spin } = level;
+  const total = size ** 2;
+  const [tiles, setTiles] = useState(() => {
+    if (spin) return shuffle(Array.from({ length: total }, (_, i) => (i % 3) + 1), seed); // كم ربع لفة
+    const mixed = shuffle(Array.from({ length: total }, (_, i) => i), seed);
+    return mixed.map((_, i) => mixed[(i + 1) % total]);
+  });
+  const [free] = useState(() => (spin ? tiles.reduce((sum, r) => sum + 4 - r, 0) : total) + 4);
+  const [look, setLook] = useState(true); // بالأول بنورجيه الصورة كاملة
+  const [sel, setSel] = useState(null);
+  const [moves, setMoves] = useState(0);
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => {
+      sfx('flip');
+      setLook(false);
+    }, 2400);
+    return () => clearTimeout(id);
+  }, []);
+
+  const tap = (i) => {
+    if (done || look) return;
+    let next;
+    if (spin) {
+      next = tiles.map((r, k) => (k === i ? r + 1 : r));
+    } else {
+      if (sel === null || sel === i) {
+        sfx('button');
+        setSel(sel === i ? null : i);
+        return;
+      }
+      next = [...tiles];
+      [next[sel], next[i]] = [next[i], next[sel]];
+      setSel(null);
+    }
+    sfx('flip');
+    setTiles(next);
+    setMoves(moves + 1);
+    if (moves === free || moves === free + 6) onFault();
+    if (next.every((v, k) => (spin ? v % 4 === 0 : v === k))) {
+      setDone(true);
+      onSolved();
+    }
+  };
+
+  const max = size - 1;
+  const how = spin ? 'اكبس على القطعة لتلفها' : 'اكبس على قطعتين لتبدّلهم';
+  return (
+    <>
+      <p className="tip">{look ? 'احفظ الصورة...' : moves === 0 ? how : moves <= free ? `باقيلك ${free - moves} حركة للـ3 نجوم` : `حركاتك: ${moves}`}</p>
+      <div className={`puzzle${done || look ? ' puzzle-done' : ''}`} dir="ltr" style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}>
+        {tiles.map((value, i) => {
+          const tile = spin || look ? i : value;
+          return (
+            <button
+              key={i}
+              data-tile={value}
+              className={sel === i ? 'on' : ''}
+              aria-label={`قطعة ${tile + 1} بمكان ${i + 1}`}
+              style={{
+                backgroundImage: `url(${level.image})`,
+                backgroundSize: `${size * 100}%`,
+                backgroundPosition: `${((tile % size) / max) * 100}% ${(Math.floor(tile / size) / max) * 100}%`,
+                rotate: spin && !look ? `${value * 90}deg` : undefined,
+              }}
+              onClick={() => tap(i)}
+            />
+          );
+        })}
+      </div>
+    </>
+  );
+}
