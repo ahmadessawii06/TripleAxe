@@ -336,3 +336,85 @@ export function OddBoard({ level, seed, onSolved, onMiss }) {
     </>
   );
 }
+
+// ===== جمّع الزمرد =====
+const CART = 17; // عرض العربة %
+function stepWorld(world, dt, cart) {
+  const items = [];
+  let { score, lives, spawn, nextId } = world;
+  const events = [];
+  const speed = 34 + score * 1.6;
+  for (const item of world.items) {
+    const y = item.y + speed * item.fast * dt;
+    if (y > 82 && y < 95 && Math.abs(item.x - cart) < CART * 0.72) {
+      if (item.tnt) lives -= 1;
+      else score += 1;
+      events.push(item.tnt ? 'boom' : 'pickup');
+    } else if (y < 108) {
+      items.push({ ...item, y });
+    }
+  }
+  spawn -= dt;
+  if (spawn <= 0) {
+    items.push({ id: nextId, x: 8 + Math.random() * 84, y: -8, fast: 0.85 + Math.random() * 0.5, tnt: Math.random() < 0.36 });
+    nextId += 1;
+    spawn = Math.max(0.34, 0.75 - score * 0.02);
+  }
+  return [{ items, score, lives, spawn, nextId }, events];
+}
+const NEW_WORLD = { items: [], score: 0, lives: 3, spawn: 0.2, nextId: 0 };
+
+export function CatchBoard({ level, onSolved, onMiss }) {
+  const [phase, setPhase] = useState('ready');
+  const [world, setWorld] = useState(NEW_WORLD);
+  const [cart, setCart] = useState(50);
+  const cartNow = useRef(50);
+
+  const finish = useEffectEvent((won) => {
+    setPhase(won ? 'done' : 'lost');
+    if (won) onSolved();
+    else onMiss();
+  });
+
+  useEffect(() => {
+    if (phase !== 'play') return undefined;
+    let current = NEW_WORLD;
+    let last = performance.now();
+    let id;
+    const frame = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const [next, events] = stepWorld(current, dt, cartNow.current);
+      current = next;
+      events.forEach((e) => sfx(e, next.score));
+      setWorld(next);
+      if (next.score >= level.goal) finish(true);
+      else if (next.lives <= 0) finish(false);
+      else id = requestAnimationFrame(frame);
+    };
+    id = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(id);
+  }, [phase, level.goal]);
+
+  const steer = (e) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = Math.min(92, Math.max(8, ((e.clientX - box.left) / box.width) * 100));
+    cartNow.current = x;
+    setCart(x);
+  };
+
+  if (phase === 'ready' || phase === 'lost') {
+    return <Start again={phase === 'lost'} onStart={() => setPhase('play')}>حرّك العربة بإصبعك وجمّع {level.goal} زمردة. 3 TNT وبتخسر!</Start>;
+  }
+  return (
+    <>
+      <div className="score-line"><b>{world.score} / {level.goal}</b><span className="lives" aria-label={`باقي ${world.lives} محاولات`}>{'❤️'.repeat(Math.max(0, world.lives))}</span></div>
+      <div className="catch" onPointerDown={steer} onPointerMove={steer}>
+        {world.items.map((item) => (
+          <img key={item.id} className="falling" data-tnt={item.tnt || undefined} src={item.tnt ? artSrc('b:tnt') : '/game/gem.webp'} alt="" draggable="false" style={{ left: `${item.x}%`, top: `${item.y}%` }} />
+        ))}
+        <img className="cart" src={artSrc('i:chest_minecart')} alt="" draggable="false" style={{ left: `${cart}%` }} />
+      </div>
+    </>
+  );
+}
