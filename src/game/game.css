@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap');
+
+:root { --go: #46c832; --ink: #fff; --soft: #c3d3cb; --deep: #071412; }
+* { box-sizing: border-box; min-width: 0; }
+html, body, #root { height: 100%; }
+body { margin: 0; background: #030908; color: var(--ink); color-scheme: dark; font: 700 16px/1.5 Cairo, Tahoma, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+button:focus-visible, input:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+img, svg { display: block; flex: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.app { position: relative; height: 100dvh; max-width: 480px; margin: auto; overflow: hidden; background: var(--deep); container-type: size; }
+.app > main { position: absolute; inset: 0; display: flex; flex-direction: column; }
+
+/* أزرار النيون */
+.neon { --a: #8dff4a; --b: #2f9a1c; --d: #0c4a0c; position: relative; display: flex; align-items: center; justify-content: center; gap: 18px; width: 100%; min-height: 64px; padding: 6px 20px; border: 4px solid var(--a); border-radius: 24px; background: #04110d; font-weight: 900; font-size: 27px; line-height: 1.2; text-shadow: 0 3px 0 #0009, 0 0 6px #0008; box-shadow: 0 0 20px color-mix(in srgb, var(--a) 60%, transparent), inset 0 0 0 4px #04110d; transition: transform 90ms; }
+.neon::before { content: ''; position: absolute; inset: 5px; border-radius: 15px; background: linear-gradient(#ffffff2e, transparent 30%), repeating-linear-gradient(90deg, #0000 0 26px, #00000017 26px 52px), repeating-linear-gradient(#0000 0 18px, #ffffff0d 18px 36px), linear-gradient(var(--d), var(--b)); box-shadow: inset 0 3px 0 color-mix(in srgb, var(--a) 75%, #fff), inset 0 -5px 0 color-mix(in srgb, var(--b) 60%, #000), inset 4px 0 0 #ffffff2b, inset -4px 0 0 #0003; }
+.neon > * { position: relative; }
+.neon svg, .neon img { filter: drop-shadow(0 3px 0 #0008); }
+.neon:active { transform: scale(.955); filter: brightness(1.25); }
+.neon-blue { --a: #2fd8ff; --b: #1668c4; --d: #0a3677; }
+.neon-purple { --a: #dd63ff; --b: #8a1fc0; --d: #4a0c73; }
+.neon-small { min-height: 54px; font-size: 19px; border-radius: 20px; }
