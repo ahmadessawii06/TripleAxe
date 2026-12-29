@@ -52,3 +52,154 @@ export const KINDS = {
   names: { label: 'لاقي الأسماء', color: '#f04444', icon: 'search' },
   boss: { label: 'الزعيم', color: '#ffc72e', icon: 'crown' },
 };
+
+const _ = null;
+const STICK = 'i:stick';
+const PLANK = 'b:oak_planks';
+const COBBLE = 'b:cobblestone';
+const GLASS = 'b:glass';
+const OBSIDIAN = 'b:obsidian';
+
+// كل مرحلة:
+//   kind  طريقة الحل        badge  نوع الشارة إذا بتختلف عن طريقة الحل
+//   bg    الخلفية (public/art/bg-*)     art  الصور اللي بالمشهد     shadow  خيال أسود لحد ما ينحل
+//   why   معلومة بتظهر بعد الحل
+//   film    مقطع من public/clips (أوقاته بـ films.js)     who  يوتيوبر، وإذا إله ملف بـ src/clips بينعرض قبل السؤال
+//   steps   كذا سؤال ورا بعض بنفس المرحلة (kind: clips)
+// بالخيارات: الجواب الصح دايماً أول واحد، واللعبة بتخلطهم
+const WORLD1 = [
+  { kind: 'pics', bg: 'desert', art: ['i:sun'], q: 'مين فيهم الشمس ما بتحرقه؟', options: ['m:husk', 'm:zombie', 'm:skeleton', 'm:stray'], why: 'الهاسك زومبي الصحراء، والشمس ما بتأثر عليه' },
+  { kind: 'craft', bg: 'forest', art: ['i:bow'], q: 'اصنع القوس', grid: [_, STICK, 'i:string', STICK, _, 'i:string', _, STICK, 'i:string'], extra: ['i:iron_ingot', 'i:slime_ball'] },
+  {
+    kind: 'truth', bg: 'forest', q: '3 ورا بعض بدون غلط',
+    statements: [
+      { text: 'الاندرمان بتأذى من المي', answer: true, art: ['m:enderman', 'i:water_bucket'] },
+      { text: 'فيك تروّض الدب القطبي بالسمك', answer: false, art: ['m:polar_bear'] },
+      { text: 'الكريبر بهرب من القطط', answer: true, art: ['m:creeper', 'm:cat'] },
+    ],
+  },
+  { kind: 'letters', bg: 'library', art: ['m:evoker'], q: 'الإيفوكر بوقّع غرض بنقذك من الموت، شو اسمه؟', answer: 'توتم', why: 'لازم يكون بإيدك لحظة الموت' },
+  { kind: 'order', bg: 'cave', art: ['b:diamond_ore'], q: 'رتّب المعاول من الأسرع للأبطأ', items: ['i:golden_pickaxe', 'i:netherite_pickaxe', 'i:diamond_pickaxe', 'i:iron_pickaxe'], why: 'الذهب أسرع معول، بس بنكسر بسرعة!' },
+  { kind: 'choice', bg: 'nether', zoom: 't:ancient_debris_side', q: 'قرّبنا الصورة كثير.. شو هاد البلوك؟', options: ['حطام أثري', 'خشب بلوط', 'نذراك', 'تراب'], solvedArt: ['b:ancient_debris'], why: 'منه بنعمل النذرايت' },
+  { kind: 'pics', badge: 'sound', bg: 'cave', clip: 'skeleton', q: 'صوت مين هاد؟', options: ['m:skeleton', 'm:spider', 'm:zombie', 'm:enderman'] },
+  { kind: 'match', bg: 'nether', art: ['i:diamond_sword'], q: 'مين بوقّع شو؟', pairs: [['m:blaze', 'i:blaze_rod'], ['m:ghast', 'i:ghast_tear'], ['m:enderman', 'i:ender_pearl'], ['m:slime', 'i:slime_ball']] },
+  { kind: 'number', bg: 'library', art: ['b:bookshelf', 'i:enchanted_book'], q: 'كم رف كتب بدك حول طاولة التسحير لأقوى مستوى؟', answer: 15 },
+  { kind: 'multi', bg: 'nether', art: ['m:portal'], q: 'مين فيهم بعيش بالنذر؟', right: ['m:ghast', 'm:strider', 'm:piglin', 'm:magma_cube'], wrong: ['m:shulker', 'm:evoker'] },
+
+  { kind: 'letters', badge: 'boss_who', bg: 'end', art: ['m:shulker'], shadow: true, hints: ['ضربتي بتطيّرك لفوق', 'بتخبى جوا بيتي', 'من صدفتي بتعمل صندوق متنقل'], answer: 'شولكر' },
+  { kind: 'craft', bg: 'desert', art: ['b:tnt'], q: 'اصنع الـTNT', grid: ['i:gunpowder', 'b:sand', 'i:gunpowder', 'b:sand', 'i:gunpowder', 'b:sand', 'i:gunpowder', 'b:sand', 'i:gunpowder'], extra: ['i:redstone', 'i:coal'] },
+  { kind: 'choice', bg: 'forest', art: ['m:villager'], q: 'ضربت صاعقة قروي، شو بصير فيه؟', options: ['بصير ساحرة', 'بصير قروي زومبي', 'بصير بيلجر', 'بموت وبس'] },
+  { kind: 'memory', bg: 'cave', art: ['i:diamond', 'i:emerald', 'i:redstone'], q: 'لاقي كل زوجين', cards: ['i:diamond', 'i:emerald', 'i:redstone', 'i:lapis_lazuli', 'i:quartz', 'i:amethyst_shard'] },
+  { kind: 'number', bg: 'deepdark', art: ['m:warden'], q: 'كم نقطة صحة عند الواردن؟ (اللاعب عنده 20)', answer: 500, why: 'يعني 250 قلب، أقوى من التنين!' },
+  { kind: 'pics', bg: 'nether', art: ['i:lava_bucket'], q: 'مين فيهم بتركبه وبتمشي فوق اللافا؟', options: ['m:strider', 'm:magma_cube', 'm:blaze', 'm:piglin'] },
+  { kind: 'letters', badge: 'tube', bg: 'forest', icon: 'face', q: 'وجهه كان سر لسنين، وأصحابه بلاحقوه وهو بحاول يخلّص اللعبة', answer: 'دريم', why: 'صاحب سلسلة Minecraft Manhunt' },
+  { kind: 'order', bg: 'deepdark', art: ['i:golden_apple'], q: 'رتّبهم من الأكثر صحة للأقل', items: ['m:warden', 'm:ravager', 'm:enderman', 'm:creeper'], why: '500 ثم 100 ثم 40 ثم 20' },
+  { kind: 'letters', bg: 'ocean', zoom: 't:sponge', q: 'هاد البلوك بشفط المي، شو اسمه؟', answer: 'اسفنج', solvedArt: ['b:sponge'], why: 'بتلاقيه بمعابد المحيط' },
+  { kind: 'multi', bg: 'end', art: ['i:ender_eye'], q: 'شو بنحتاج عشان نصنع عين الإندر؟', right: ['i:ender_pearl', 'i:blaze_powder'], wrong: ['i:ghast_tear', 'i:glowstone_dust', 'i:slime_ball', 'i:emerald'] },
+
+  { kind: 'choice', bg: 'end', art: ['i:elytra'], q: 'وين بتلاقي الإليترا؟', options: ['سفينة مدينة الإند', 'المدينة القديمة', 'قلعة النذر', 'معبد الغابة'] },
+  { kind: 'craft', bg: 'smithy', art: ['b:piston'], q: 'اصنع البيستون', grid: [PLANK, PLANK, PLANK, COBBLE, 'i:iron_ingot', COBBLE, COBBLE, 'i:redstone', COBBLE], extra: ['i:slime_ball', 'i:gold_ingot'] },
+  {
+    kind: 'truth', bg: 'nether', q: '3 ورا بعض بدون غلط',
+    statements: [
+      { text: 'النوم بسرير بالنذر بعمل انفجار', answer: true, art: ['m:portal'] },
+      { text: 'المي بتنحط عادي بالنذر من السطل', answer: false, art: ['i:water_bucket'] },
+      { text: 'خنزير ضربه برق بصير بيجلن زومبي', answer: true, art: ['m:pig', 'm:zpiglin'] },
+    ],
+  },
+  { kind: 'letters', badge: 'sound', bg: 'cave', clip: 'spider', q: 'صوت مين هاد؟', answer: 'عنكبوت', solvedArt: ['m:spider'] },
+  { kind: 'match', bg: 'smithy', art: ['b:furnace'], q: 'حطيناهم بالفرن، شو بطلع؟', pairs: [['b:sand', 'b:glass'], ['i:clay_ball', 'i:brick'], ['b:cobblestone', 'b:stone'], ['i:raw_iron', 'i:iron_ingot']] },
+  { kind: 'number', bg: 'nether', art: ['m:portal'], q: 'كم أوبسيديان أقل إشي لبوابة النذر؟ (بدون الزوايا)', answer: 10 },
+  { kind: 'letters', badge: 'boss_who', bg: 'snow', art: ['m:goat'], shadow: true, hints: ['بنطّ أعلى من كل الحيوانات', 'إذا وقفت قدامي بدفشك', 'من قروني بينعمل بوق'], answer: 'ماعز' },
+  { kind: 'pics', bg: 'forest', art: ['m:horse'], q: 'بشو بتخلي حصانين يجيبوا مهر؟', options: ['i:golden_carrot', 'i:carrot', 'i:wheat', 'i:apple'], why: 'أو بتفاحة ذهبية' },
+  { kind: 'order', bg: 'smithy', art: ['b:cobblestone'], q: 'رتّب الوقود: مين بضل شغال بالفرن أكثر؟', items: ['i:lava_bucket', 'b:coal_block', 'i:blaze_rod', 'i:coal'], why: 'سطل لافا واحد بشوي 100 غرض' },
+  { kind: 'memory', bg: 'deepdark', art: ['m:zombie', 'm:husk'], q: 'لاقي كل زوجين، وانتبه من الشبه!', cards: ['m:zombie', 'm:husk', 'm:drowned', 'm:skeleton', 'm:stray', 'm:wither_skeleton', 'm:evoker', 'm:pillager'] },
+
+  { kind: 'simon', bg: 'smithy', art: ['b:note_block'], q: 'كرّر لحن النوت بلوك', length: 6 },
+  {
+    kind: 'clips', badge: 'die', bg: 'forest', art: ['i:water_bucket'],
+    steps: [
+      { film: 'mlg', q: 'نازل من برج عالي ومعه سطل مي. بموت ولا بنجو؟', options: ['بنجو', 'بموت'] },
+      { film: 'dig', q: 'بحفر تحت رجليه وما بعرف شو في تحت.. بموت ولا بنجو؟', options: ['بموت', 'بنجو'] },
+      { film: 'slime', q: 'نازلة على بلوكات سلايم! بتموت ولا بتنجو؟', options: ['بتنجو', 'بتموت'] },
+    ],
+    why: 'أول قاعدة بماينكرافت: لا تحفر تحت رجليك!',
+  },
+  {
+    kind: 'clips', badge: 'tube', bg: 'forest', icon: 'face',
+    steps: [
+      { who: 'syrking', q: 'وصف قناته: «اشترك وبتربح غسالة أوتوماتيك» 😂 مين؟', options: ['الملك السوري', 'صهيب', 'سبيد', 'عبادي'] },
+      { who: 'mustafa', q: 'عنده سلسلة «انفنتي كرافت»، وقناته فوق الـ13 مليون. مين؟', options: ['مصطفى جيم اوفر', 'ذياب', 'فراس', 'يوري'] },
+      { who: 'theyab', q: 'لعب سكاي بلوك مع سبيد، وبدو يوصل مليون مشترك. مين؟', options: ['ذياب', 'أوتاكو', 'رحومي', 'صهيب'] },
+    ],
+  },
+  { kind: 'words', bg: 'library', art: ['i:book'], q: 'لاقي أسماء الصور بين الحروف', words: [['كريبر', 'm:creeper'], ['خنزير', 'm:pig'], ['زمرد', 'i:emerald'], ['قوس', 'i:bow']] },
+  { kind: 'letters', badge: 'tube', who: 'suhaib', bg: 'desert', icon: 'face', q: 'لعب ماين كرافت والعالم كله عملاق، وعمل «سنارة الغش». مين؟', answer: 'صهيب' },
+  { kind: 'mine', bg: 'cave', art: ['b:diamond_ore', 'i:iron_pickaxe'], q: 'كسّر الدايموند بسرعة!', goal: 18 },
+  {
+    kind: 'clips', bg: 'nether', art: ['i:lava_bucket'],
+    steps: [
+      { film: 'obsidian', q: 'كبّ المي على اللافا! شو رح يصير فيها؟', options: ['بتصير أوبسيديان', 'بتصير كوبلستون', 'بتطفي وبتختفي', 'بتنفجر'] },
+      { film: 'pig', q: 'الخنزير برا والدنيا برق! إذا ضربه البرق شو بصير؟', options: ['بصير بيجلن زومبي', 'بصير لحمة مشوية', 'بصير خنزير عملاق', 'ما بصيرله إشي'] },
+    ],
+  },
+  {
+    kind: 'truth', bg: 'deepdark', q: '4 ورا بعض بدون غلط',
+    statements: [
+      { text: 'الواردن أعمى وبمشي على الصوت', answer: true, art: ['m:warden'] },
+      { text: 'سيف الذهب ضربته أقوى من سيف الحديد', answer: false, art: ['i:gold_ingot', 'i:iron_ingot'] },
+      { text: 'البيجلن بتركك إذا لابس قطعة ذهب', answer: true, art: ['m:piglin', 'i:golden_helmet'] },
+      { text: 'الشولكر بتلاقيه بقلعة النذر', answer: false, art: ['m:shulker'] },
+    ],
+  },
+  {
+    kind: 'clips', bg: 'cave', art: ['b:tnt'],
+    steps: [
+      { film: 'tntwater', q: 'TNT جوا المي وجنبه بيت خشب! شو رح يصير؟', options: ['بنفجر وما بنكسر إشي', 'البيت بطير', 'المي بتطفي الـTNT', 'المي بتختفي'] },
+      { film: 'sandtorch', q: 'رمل نازل فوق مشعل! شو رح يصير؟', options: ['الرمل بنكسر وبصير غرض', 'المشعل بنكسر', 'الرمل بصير زجاج', 'الرمل بوقف فوق المشعل'] },
+    ],
+  },
+  { kind: 'bridge', bg: 'nether', art: ['i:lava_bucket'], q: 'اعبر بحر اللافا' },
+
+  { kind: 'letters', badge: 'tube', who: 'otaku', bg: 'forest', icon: 'face', q: '«بحب ماين كرافت وهدفي أرسملك البسمة». مين؟ أول حرفين علينا!', answer: 'أوتاكو', given: 2 },
+  { kind: 'craft', bg: 'end', art: ['b:beacon'], q: 'اصنع البيكون', grid: [GLASS, GLASS, GLASS, GLASS, 'i:nether_star', GLASS, OBSIDIAN, OBSIDIAN, OBSIDIAN], extra: ['i:diamond', 'i:emerald'] },
+  { kind: 'odd', bg: 'cave', art: ['i:spyglass'], q: 'وين البلوكة المختلفة؟', rounds: [[4, 't:stone_bricks', 't:cracked_stone_bricks'], [5, 't:gold_ore', 't:iron_ore'], [5, 't:sand', 't:sandstone_top'], [6, 't:obsidian', 't:crying_obsidian'], [6, 't:blackstone', 't:cobbled_deepslate']] },
+  {
+    kind: 'clips', badge: 'die', bg: 'desert', art: ['b:tnt'],
+    steps: [
+      { film: 'creeper', q: 'لقى دايموند، بس في إشي أخضر وراه.. بموت ولا بنجو؟', options: ['بموت', 'بنجو'] },
+      { film: 'hay', q: 'نازل من فوق على بلوكات قش. بموت ولا بنجو؟', options: ['بنجو', 'بموت'] },
+      { film: 'bed', q: 'تعبانة وبدها تنام.. بالنذر! بتموت ولا بتنجو؟', options: ['بتموت', 'بتنجو'] },
+    ],
+    why: 'القش بشيل 80% من ضرر الوقوع، بس السرير بالنذر قنبلة!',
+  },
+  {
+    kind: 'clips', badge: 'build', bg: 'smithy', art: ['b:piston'],
+    steps: [
+      { film: 'portal', q: 'عم يرصّ أوبسيديان.. شو بدو يصنع؟', options: ['بوابة النذر', 'بوابة الإند', 'طاولة تسحير', 'سجن'] },
+      { film: 'golem', q: 'أربع بلوكات حديد على شكل حرف T.. شو بدو يعمل؟', options: ['آيرون غولم', 'بيكون', 'الويذر', 'سندان'] },
+    ],
+  },
+  { kind: 'catch', bg: 'forest', art: ['i:chest_minecart', 'i:emerald'], q: 'جمّع الزمرد وابعد عن الـTNT', goal: 20 },
+  { kind: 'puzzle', bg: 'forest', q: 'رجّع الصورة زي ما كانت', image: '/art/puzzle-house.webp', size: 3 },
+  {
+    kind: 'clips', bg: 'cave', art: ['m:creeper'],
+    steps: [
+      { film: 'charged', q: 'البرق رح يضرب الكريبر! شو رح يصير فيه؟', options: ['بصير كريبر مشحون', 'بموت', 'بنفجر فوراً', 'بصير زومبي'] },
+      { film: 'sunzombie', q: 'طلعت الشمس والزومبي لسا برا! شو رح يصير؟', options: ['بحترق وبموت', 'بنام', 'بصير قروي', 'بصير أسرع'] },
+    ],
+    why: 'انفجار الكريبر المشحون أقوى بمرتين',
+  },
+  { kind: 'match', bg: 'library', art: ['i:enchanted_book'], q: 'كل تسحيرة لأي غرض؟', pairs: [['i:diamond_pickaxe', 'Fortune'], ['i:bow', 'Infinity'], ['i:trident', 'Loyalty'], ['i:diamond_boots', 'Feather Falling']] },
+  {
+    kind: 'boss', bg: 'end', art: ['m:wither'],
+    rounds: [
+      { q: 'كم راس عند الويذر؟', options: ['3', '2', '4', '1'], art: ['m:wither'] },
+      { q: 'كم كريستالة حوالين التنين بالبداية؟', options: ['10', '8', '12', '6'], art: ['b:obsidian'] },
+      { q: 'مين بوقّع جمجمة لبناء الويذر؟', options: ['ويذر سكيلتون', 'سكيلتون', 'ستراي', 'بيجلن'], art: ['m:wither'] },
+      { q: 'شو بنعطي البيجلن عشان يبادلنا؟', options: ['ذهب', 'زمرد', 'حديد', 'كوارتز'], art: ['m:piglin'] },
+      { q: 'كم عين إندر بتعبّي بوابة الإند؟', options: ['12', '10', '9', '16'], art: ['i:ender_eye'] },
+      { q: 'شو بتحط مع التفاحة الذهبية لتعالج قروي زومبي؟', options: ['جرعة ضعف', 'جرعة شفاء', 'حليب', 'جرعة قوة'], art: ['i:golden_apple'] },
+      { q: 'كم تِك بالثانية باللعبة؟', options: ['20', '60', '30', '10'], art: ['i:clock_00'] },
+    ],
+  },
