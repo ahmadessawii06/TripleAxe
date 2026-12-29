@@ -196,3 +196,45 @@ export function MatchBoard({ level, seed, onSolved, onMiss }) {
     </div>
   );
 }
+
+// اختيار أكثر من جواب
+export function MultiBoard({ level, seed, onSolved, onMiss }) {
+  const { right, wrong } = level;
+  const [list] = useState(() => shuffle([...right, ...wrong], seed));
+  const [picked, setPicked] = useState([]);
+  const [status, setStatus] = useState('idle');
+  const later = useLater();
+
+  const tap = (item) => {
+    if (status !== 'idle') return;
+    const on = picked.includes(item);
+    sfx(on ? 'remove' : 'letter', picked.length);
+    setPicked(on ? picked.filter((p) => p !== item) : [...picked, item]);
+  };
+
+  const check = () => {
+    if (status !== 'idle') return;
+    if (picked.length === right.length && right.every((r) => picked.includes(r))) {
+      setStatus('right');
+      onSolved();
+      return;
+    }
+    setStatus('wrong');
+    onMiss();
+    later(() => setStatus('idle'), 600);
+  };
+
+  return (
+    <>
+      <div className={`pics pics-3${status === 'idle' ? '' : ` all-${status}`}`}>
+        {list.map((item) => (
+          <button key={item} className={`pic${picked.includes(item) ? ' is-picked' : ''}`} aria-pressed={picked.includes(item)} onClick={() => tap(item)}>
+            {picked.includes(item) && <b className="pic-rank"><Icon name="check" size={16} /></b>}
+            <Art id={item} /><span>{nameOf(item)}</span>
+          </button>
+        ))}
+      </div>
+      <button className="neon neon-green neon-small" disabled={!picked.length} onClick={check}><span>تأكيد ({picked.length})</span></button>
+    </>
+  );
+}
