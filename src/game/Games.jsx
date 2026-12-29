@@ -286,3 +286,53 @@ export function BridgeBoard({ seed, onSolved, onMiss }) {
     </>
   );
 }
+
+// ===== وين المختلف؟ =====
+export function OddBoard({ level, seed, onSolved, onMiss }) {
+  const [phase, setPhase] = useState('ready');
+  const [round, setRound] = useState(0);
+  const [attempt, setAttempt] = useState(0);
+  const [pause, setPause] = useState(false);
+  const timer = useRef();
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const [size, common, odd] = level.rounds[round];
+  const target = shuffle(Array.from({ length: size * size }, (_, i) => i), seed + round * 7 + attempt * 13)[0];
+
+  const next = (to, delay) => {
+    setPause(true);
+    timer.current = setTimeout(() => {
+      setRound(to);
+      setAttempt((a) => a + 1);
+      setPause(false);
+    }, delay);
+  };
+  const miss = () => {
+    if (pause) return;
+    onMiss();
+    next(0, 800);
+  };
+  const tap = (i) => {
+    if (pause) return;
+    if (i !== target) return miss();
+    if (round === level.rounds.length - 1) {
+      setPause(true);
+      onSolved();
+      return;
+    }
+    sfx('good');
+    next(round + 1, 350);
+  };
+
+  if (phase === 'ready') return <Start onStart={() => setPhase('play')}>في بلوكة وحدة مختلفة عن الباقي، لاقيها بسرعة! {level.rounds.length} جولات</Start>;
+  return (
+    <>
+      <div className="score-line"><b>{round + 1} / {level.rounds.length}</b><TimeBar key={attempt} seconds={9} running={!pause} onEnd={miss} /></div>
+      <div className={`odd${pause ? ' odd-show' : ''}`} style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}>
+        {Array.from({ length: size * size }, (_, i) => (
+          <button key={i} className={i === target ? 'odd-one' : ''} data-odd={i === target || undefined} aria-label={`بلوكة ${i + 1}`} style={{ backgroundImage: `url(${artSrc(i === target ? odd : common)})` }} onClick={() => tap(i)} />
+        ))}
+      </div>
+    </>
+  );
+}
