@@ -82,3 +82,83 @@ export function SimonBoard({ level, seed, onSolved, onMiss }) {
     </>
   );
 }
+
+// ===== منجم الكلمات: سحب على الحروف =====
+export function WordsBoard({ level, seed, pay, onSolved, onFault }) {
+  const [{ cells, cols, places }] = useState(() => makeWordGrid(level.words.map((w) => w[0]), seed));
+  const [found, setFound] = useState([]);
+  const [drag, setDrag] = useState(null); // [بداية, نهاية]
+  const [hinted, setHinted] = useState([]);
+  const [wrong, setWrong] = useState(0);
+
+  const lineOf = ([a, b]) => {
+    const dc = (b % cols) - (a % cols);
+    const dr = Math.floor(b / cols) - Math.floor(a / cols);
+    const len = Math.max(Math.abs(dc), Math.abs(dr));
+    if (dc && dr && Math.abs(dc) !== Math.abs(dr)) return [a];
+    return Array.from({ length: len + 1 }, (_, i) => a + i * (Math.sign(dc) + Math.sign(dr) * cols));
+  };
+  const cellAt = (e) => {
+    const cell = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-cell]');
+    return cell ? Number(cell.dataset.cell) : null;
+  };
+
+  const down = (e) => {
+    const cell = cellAt(e);
+    if (cell === null || found.length === places.length) return;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    sfx('letter', 0);
+    setDrag([cell, cell]);
+  };
+  const move = (e) => {
+    const cell = drag && cellAt(e);
+    if (cell === null || !drag || cell === drag[1]) return;
+    const next = [drag[0], cell];
+    sfx('letter', lineOf(next).length - 1);
+    setDrag(next);
+  };
+  const up = () => {
+    if (!drag) return;
+    const line = lineOf(drag);
+    setDrag(null);
+    if (line.length < 2) return;
+    const key = [...line].sort((a, b) => a - b).join();
+    const hit = places.findIndex((p) => [...p].sort((a, b) => a - b).join() === key);
+    if (hit >= 0 && !found.includes(hit)) {
+      const next = [...found, hit];
+      setFound(next);
+      if (next.length === places.length) onSolved();
+      else sfx('good');
+      return;
+    }
+    sfx('remove');
+    setWrong(wrong + 1);
+    if ((wrong + 1) % 6 === 0) onFault();
+  };
+
+  const hint = () => {
+    const next = places.findIndex((_, i) => !found.includes(i) && !hinted.includes(i));
+    if (next >= 0 && pay(20)) setHinted([...hinted, next]);
+  };
+
+  const active = drag ? lineOf(drag) : [];
+  return (
+    <>
+      <ul className="word-list">
+        {level.words.map(([word, art], i) => (
+          <li key={word} className={found.includes(i) ? 'on' : ''}>
+            {art && <img src={artSrc(art)} alt="" />}{found.includes(i) ? word : `${word.length} حروف`}
+          </li>
+        ))}
+      </ul>
+      <div className="word-grid" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)}>
+        {cells.map((char, i) => {
+          const owner = found.find((f) => places[f].includes(i));
+          const state = active.includes(i) ? ' on' : owner !== undefined ? ` found-${owner}` : hinted.some((h) => places[h][0] === i) ? ' hint' : '';
+          return <span key={i} data-cell={i} className={`letter${state}`}>{char}</span>;
+        })}
+      </div>
+      <div className="helps"><HelpButton icon="search" label="دلّني" cost={20} onClick={hint}>وين بتبدأ كلمة؟</HelpButton></div>
+    </>
+  );
+}
