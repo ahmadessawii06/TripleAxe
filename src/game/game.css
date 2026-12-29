@@ -142,3 +142,23 @@ img, svg { display: block; flex: none; }
 .option.is-wrong { background: #7a1f28; color: #fff; box-shadow: inset 0 -6px 0 #4a0f16; animation: shake .42s; }
 .option.is-right { background: var(--go); color: #fff; box-shadow: 0 0 18px #7dff4a, inset 0 -6px 0 #238a16; animation: jump .45s; }
 .neon:disabled { opacity: .5; }
+
+/* كروت الصور: اختيار، ترتيب، اختيار متعدد */
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pics-3 { grid-template-columns: repeat(3, 1fr); }
+.pic, .match-card, .item, .cell, .card { position: relative; border: 2px solid #3b2410; background: linear-gradient(#fff3d2, #f6dca6); color: #2c1a0a; box-shadow: inset 0 -5px 0 #c08f45, inset 0 2px 0 #fff, 0 2px 4px #0008; border-radius: 16px; transition: transform 80ms; }
+/* الصورة جوا شباك غامق، عشان الوحوش البيضا تبين */
+.pic .art, .match-card .art, .item .art { border-radius: 10px; background: #2b4a47; }
+.pic { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; height: 128px; padding: 7px 7px 8px; font-size: 16px; line-height: 1.4; font-weight: 900; }
+.pics-3 .pic { height: 112px; font-size: 14px; }
+.pic:active, .match-card:active, .item:active, .cell:active, .card:active { transform: scale(.95); }
+.art { object-fit: contain; filter: drop-shadow(0 3px 2px #0009); }
+.art-i { image-rendering: pixelated; }
+.pic .art { flex: 1; min-height: 0; width: 100%; padding: 4px; }
+.pic-rank { position: absolute; z-index: 1; top: -7px; right: -7px; display: grid; place-items: center; width: 32px; height: 32px; border: 2.5px solid #fff; border-radius: 11px; background: var(--go); font-size: 18px; line-height: 1; }
+.is-picked { background: #ffd23f; box-shadow: inset 0 -5px 0 #c79310, 0 0 0 3px #ffd23f55; }
+.pic.is-wrong { opacity: .35; filter: grayscale(.8); animation: shake .42s; }
+.pic.is-right, .all-right .is-picked, .all-right .cell { border-color: #c9ff9a; background: #6fd552; box-shadow: inset 0 -5px 0 #2f8f22; animation: jump .45s; }
+.all-wrong { animation: shake .42s; }
+.all-wrong .is-picked, .all-wrong .cell { border-color: #7a1f28; background: #ff8b80; box-shadow: inset 0 -5px 0 #b23c3c; }
+.tip { text-align: center; font-size: 16px; text-shadow: 0 1px 3px #000; }
