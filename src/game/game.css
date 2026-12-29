@@ -253,3 +253,9 @@ img, svg { display: block; flex: none; }
 .confetti { position: absolute; inset: 0; overflow: hidden; }
 .confetti i { position: absolute; top: -20px; width: 11px; height: 11px; animation: fall 2.4s linear infinite; }
 @keyframes fall { to { transform: translateY(110cqh) rotate(540deg); } }
+
+/* مود المطوّر */
+.dev-bar { position: relative; z-index: 5; flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 6px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-top: 2px dashed #ffd23f; background: #14120a; }
+.dev-bar button, .dev-bar select { height: 40px; min-width: 0; padding: 0 10px; border: 1.5px solid #ffd23f; border-radius: 10px; background: #2b2610; color: #fff; font: inherit; font-size: 14px; }
+.dev-bar button:disabled { opacity: .35; }
+.dev-bar .dev-skip { background: #237a18; border-color: #a6ff6a; }
