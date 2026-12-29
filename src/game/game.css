@@ -174,3 +174,13 @@ img, svg { display: block; flex: none; }
 .truth .option { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 72px; font-size: 24px; }
 .option-yes rect { fill: #2f9a1c; }
 .option-no rect { fill: #d23a3a; }
+
+/* توصيل */
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.match > div { display: grid; gap: 9px; }
+.match-card { display: flex; align-items: center; justify-content: center; gap: 8px; height: 72px; padding: 6px 7px 9px; font-size: 14px; line-height: 1.3; }
+.match-card .art { width: 54px; height: 100%; }
+.match-card .art-i { padding: 5px; }
+.match-card b { font-size: 18px; font-weight: 900; line-height: 1.2; }
+.match-card.is-done { background: color-mix(in srgb, var(--p) 65%, #fff); box-shadow: inset 0 -5px 0 color-mix(in srgb, var(--p) 80%, #000); animation: jump .4s; }
+.match-card.is-wrong { background: #ff8b80; box-shadow: inset 0 -5px 0 #b23c3c; animation: shake .42s; }

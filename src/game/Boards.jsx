@@ -143,3 +143,56 @@ export function OrderBoard({ level, seed, onSolved, onMiss }) {
     </>
   );
 }
+
+// توصيل أزواج
+const PAIR_COLORS = ['#46c832', '#2fa8ff', '#ff9a2e', '#dd63ff'];
+export function MatchBoard({ level, seed, onSolved, onMiss }) {
+  const { pairs } = level;
+  const [left] = useState(() => shuffle(pairs.map((__, i) => i), seed));
+  const [right] = useState(() => shuffle(pairs.map((__, i) => i), seed + 5));
+  const [done, setDone] = useState([]);
+  const [sel, setSel] = useState(null); // [العمود, الرقم]
+  const [bad, setBad] = useState(null);
+  const later = useLater();
+
+  const tap = (side, i) => {
+    if (bad || done.includes(i)) return;
+    if (!sel || sel[0] === side) {
+      sfx('letter', done.length * 2);
+      setSel([side, i]);
+      return;
+    }
+    if (sel[1] !== i) {
+      setBad([sel, [side, i]]);
+      onMiss();
+      later(() => {
+        setBad(null);
+        setSel(null);
+      }, 550);
+      return;
+    }
+    const next = [...done, i];
+    setDone(next);
+    setSel(null);
+    if (next.length === pairs.length) onSolved();
+    else sfx('good');
+  };
+
+  const card = (side) => (i) => {
+    const item = pairs[i][side];
+    const is = (pair) => pair?.[0] === side && pair[1] === i;
+    const state = done.includes(i) ? ' is-done' : bad?.some(is) ? ' is-wrong' : is(sel) ? ' is-picked' : '';
+    return (
+      <button key={i} className={`match-card${state}`} style={{ '--p': PAIR_COLORS[done.indexOf(i)] }} onClick={() => tap(side, i)}>
+        {item.includes(':') ? <><Art id={item} /><span>{nameOf(item)}</span></> : <b dir="auto">{item}</b>}
+      </button>
+    );
+  };
+
+  return (
+    <div className="match">
+      <div>{left.map(card(0))}</div>
+      <div>{right.map(card(1))}</div>
+    </div>
+  );
+}
