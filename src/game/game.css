@@ -202,3 +202,18 @@ img, svg { display: block; flex: none; }
 .up { color: #8dff4a; } .down { color: #ff8b80; }
 .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .tile-ok { background: linear-gradient(#7ff03a, #46c832); box-shadow: inset 0 -6px 0 #238a16, inset 0 2px 0 #d8ffc0, 0 3px 6px #000a; display: grid; place-items: center; }
+
+/* الذاكرة */
+.memory { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.card { height: 84px; padding: 7px; display: grid; place-items: center; }
+.card > svg rect { fill: #a9713a; }
+.card .art { width: 100%; height: 100%; min-height: 0; }
+.card-up { background: #2b4a47; box-shadow: none; border-color: #f6dca6; animation: flip .2s; }
+.card-done { border-color: #8dff4a; opacity: .75; }
+@keyframes flip { from { transform: scaleX(0); } }
+.win-why { padding: 6px 12px; border-radius: 12px; background: #0006; color: #e6f3dc; }
+.win .win-why { font-size: 16px; }
+.boss-bar { display: flex; align-items: center; gap: 10px; padding: 0 16px 4px; }
+.boss-bar div { flex: 1; height: 12px; border-radius: 6px; background: #000; overflow: hidden; }
+.boss-bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff4d4d, #ffc72e); animation: drain 10s linear forwards; }
+@keyframes drain { to { width: 0; } from { width: 100%; } }

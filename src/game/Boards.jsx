@@ -348,3 +348,50 @@ export function NumberBoard({ level, onSolved, onMiss }) {
     </>
   );
 }
+
+// ذاكرة: كل ما غلطت أكثر من المسموح بتخسر نجمة
+export function MemoryBoard({ level, seed, onSolved, onMiss }) {
+  const [deck] = useState(() => shuffle([...level.cards, ...level.cards], seed));
+  const [open, setOpen] = useState([]);
+  const [found, setFound] = useState([]);
+  const [wrong, setWrong] = useState(0);
+  const later = useLater();
+  const free = level.cards.length + 2;
+
+  const flip = (i) => {
+    if (open.length === 2 || open.includes(i) || found.includes(deck[i])) return;
+    sfx('flip');
+    if (!open.length) return setOpen([i]);
+    setOpen([open[0], i]);
+    if (deck[open[0]] === deck[i]) {
+      const next = [...found, deck[i]];
+      later(() => {
+        setFound(next);
+        setOpen([]);
+        if (next.length === level.cards.length) onSolved();
+        else sfx('good');
+      }, 350);
+      return;
+    }
+    const count = wrong + 1;
+    setWrong(count);
+    if (count > free && (count - free) % 4 === 1) later(() => onMiss(), 400);
+    later(() => setOpen([]), 850);
+  };
+
+  return (
+    <>
+      <div className="memory">
+        {deck.map((id, i) => {
+          const up = open.includes(i) || found.includes(id);
+          return (
+            <button key={i} className={`card${up ? ' card-up' : ''}${found.includes(id) ? ' card-done' : ''}`} aria-label={up ? nameOf(id) || 'مكشوف' : `كرت ${i + 1}`} onClick={() => flip(i)}>
+              {up ? <Art id={id} /> : <Icon name="question" size={24} />}
+            </button>
+          );
+        })}
+      </div>
+      <p className="tip">{wrong <= free ? `باقيلك ${free - wrong} غلطات قبل ما تخسر نجمة` : `غلطاتك: ${wrong}`}</p>
+    </>
+  );
+}
