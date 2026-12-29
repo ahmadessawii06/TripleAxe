@@ -390,3 +390,47 @@ img, svg { display: block; flex: none; }
 .rank-row strong { font-size: 44px; font-weight: 900; line-height: 1; text-align: center; }
 .rank-row small { display: block; font-size: 14px; line-height: 1.6; }
 .rank-body p { padding: 8px 12px; border-radius: 12px; background: #04110dd0; color: var(--soft); }
+
+@media (max-width: 380px) {
+  .topbar { grid-template-columns: 76px 1fr 76px; padding-inline: 10px; }
+  .title-wrap img { width: 28px; }
+  .title-wrap h1 { font-size: 16px; padding-inline: 8px; }
+  .gems { font-size: 16px; padding-inline: 8px; }
+}
+@media (max-height: 700px) {
+  .clip { aspect-ratio: 16 / 10; }
+  .clip video { object-fit: cover; }
+  .level-body .board-clips .option { min-height: 52px; font-size: 16px; }
+  .scene { flex-basis: 120px; }
+  .scene-small { flex-basis: 104px; }
+  .scene-puzzle { flex-basis: 120px; }
+  .answers { gap: 8px; }
+  .panel-film .question, .panel-film .clip-tip { font-size: 19px; padding: 4px 14px 18px; }
+  .chip { top: 4px; font-size: 14px; }
+  .scene-props { inset: 32px 12px 4px; }
+  .pic { height: 98px; font-size: 14px; }
+  .pics-3 .pic { height: 92px; }
+  .match-card { height: 62px; }
+  .card { height: 72px; }
+  .craft-grid { grid-template-columns: repeat(3, 52px); }
+  .cell { height: 52px; }
+  .statement { min-height: 84px; font-size: 19px; }
+  .truth .option { height: 62px; min-height: 62px; }
+  .level-body { gap: 10px; padding-bottom: 10px; }
+  .letter { height: 5.6cqh; font-size: 19px; }
+  .word-grid .letter { height: 5.2cqh; }
+  .word-list img { width: 28px; height: 28px; }
+  .word-list li { font-size: 12px; }
+  .tile, .slot { height: 47px; }
+  .option { height: 48px; min-height: 48px; }
+  .help { height: 36px; }
+  .question { font-size: 18px; padding: 4px 14px 18px; }
+  .hints { font-size: 15px; padding-bottom: 18px; }
+}
+/* لما في أزرار مساعدة على طرف المربع، السؤال بيرفع حاله عنها */
+.panel:has(+ .answers .helps) :is(.question, .hints) { padding-bottom: 34px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *:not(.boss-bar i):not(.time-bar i):not(.toast) { animation: none !important; }
+  .confetti { display: none; }
+}
