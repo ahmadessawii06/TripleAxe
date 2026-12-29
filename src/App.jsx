@@ -1,5 +1,6 @@
 ﻿import { useState } from 'react';
-import { HomeScreen } from './components/HomeScreen';
+import { HomeHeader, HomeScreen } from './components/HomeScreen';
+import { ScoreBar } from './components/ScoreBar';
 import { QuizScreen } from './components/QuizScreen';
 import { WhoAmIScreen } from './components/WhoAmIScreen';
 import { SoundQuizScreen } from './components/SoundQuizScreen';
@@ -391,54 +392,20 @@ function App() {
         </div>
       )}
 
-      {/* لوحة السكور العلوية الماينكرافتية */}
-      <div className="minecraft-card" style={{
-        display: 'flex',
-        justifyContent: 'space-around',
-        alignItems: 'center',
-        padding: '12px 10px',
-        marginBottom: '15px',
-        backgroundColor: '#181818'
-      }}>
-        <div style={{ textAlign: 'center', flex: 1 }}>
-          <h3 style={{ margin: '0 0 4px 0', color: '#55ffff', fontSize: '1rem', fontWeight: '900' }}>
-            {displayPlayer1Name}
-          </h3>
-          <div className="score-box-container" style={{ backgroundImage: `url(${player1Block.image})` }}>
-            <div className="score-overlay">
-              <span className="score-number">{akramScore}</span>
-            </div>
-          </div>
-          <div style={{ display: 'flex', gap: '5px', justifyContent: 'center', marginTop: '6px' }}>
-            <button className="minecraft-btn" onClick={() => addPoint('akram')} style={{ backgroundColor: '#55ff55', color: '#000', padding: '4px 12px', fontSize: '0.85rem' }}>+1</button>
-            <button className="minecraft-btn" onClick={() => removePoint('akram')} style={{ backgroundColor: '#ff5555', color: '#fff', padding: '4px 12px', fontSize: '0.85rem' }}>-1</button>
-          </div>
-        </div>
+      {currentMode === 'home' && (
+        <HomeHeader onOpenSettings={() => setShowSetupModal(true)} />
+      )}
 
-        <div style={{ borderLeft: '2px solid #333', height: '110px', margin: '0 5px' }}></div>
-
-        <div style={{ textAlign: 'center', flex: 1 }}>
-          <h3 style={{ margin: '0 0 4px 0', color: '#ff55ff', fontSize: '1rem', fontWeight: '900' }}>
-            {displayPlayer2Name}
-          </h3>
-          <div className="score-box-container" style={{ backgroundImage: `url(${player2Block.image})` }}>
-            <div className="score-overlay">
-              <span className="score-number">{ammoorScore}</span>
-            </div>
-          </div>
-          <div style={{ display: 'flex', gap: '5px', justifyContent: 'center', marginTop: '6px' }}>
-            <button className="minecraft-btn" onClick={() => addPoint('ammoor')} style={{ backgroundColor: '#55ff55', color: '#000', padding: '4px 12px', fontSize: '0.85rem' }}>+1</button>
-            <button className="minecraft-btn" onClick={() => removePoint('ammoor')} style={{ backgroundColor: '#ff5555', color: '#fff', padding: '4px 12px', fontSize: '0.85rem' }}>-1</button>
-          </div>
-        </div>
-      </div>
+      <ScoreBar
+        playerOne={{ name: displayPlayer1Name, score: akramScore, block: player1Block }}
+        playerTwo={{ name: displayPlayer2Name, score: ammoorScore, block: player2Block }}
+        onAddPoint={addPoint}
+        onRemovePoint={removePoint}
+      />
 
       {/* الانتقال بين الشاشات */}
       {currentMode === 'home' && (
-        <HomeScreen
-          onSelectMode={(modeId) => setCurrentMode(modeId)}
-          onOpenSettings={() => setShowSetupModal(true)}
-        />
+        <HomeScreen onSelectMode={(modeId) => setCurrentMode(modeId)} />
       )}
 
       {currentMode === 'quiz' && (
