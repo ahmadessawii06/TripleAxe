@@ -238,3 +238,64 @@ export function MultiBoard({ level, seed, onSolved, onMiss }) {
     </>
   );
 }
+
+// طاولة الكرافت
+export function CraftBoard({ level, seed, pay, onSolved, onMiss }) {
+  const [items] = useState(() => shuffle([...new Set(level.grid.filter(Boolean)), ...level.extra], seed));
+  const [grid, setGrid] = useState(() => Array(9).fill(null));
+  const [hand, setHand] = useState(items[0]);
+  const [fixed, setFixed] = useState([]);
+  const [status, setStatus] = useState('idle');
+  const later = useLater();
+
+  const tap = (i) => {
+    if (status !== 'idle' || fixed.includes(i)) return;
+    const same = grid[i] === hand;
+    sfx(same ? 'remove' : 'letter', grid.filter(Boolean).length);
+    setGrid(grid.map((v, k) => (k === i ? (same ? null : hand) : v)));
+  };
+
+  const check = () => {
+    if (status !== 'idle') return;
+    if (sameRecipe(grid, level.grid)) {
+      setStatus('right');
+      onSolved();
+      return;
+    }
+    setStatus('wrong');
+    onMiss();
+    later(() => setStatus('idle'), 600);
+  };
+
+  const reveal = () => {
+    const at = level.grid.findIndex((v, i) => !fixed.includes(i) && v !== grid[i]);
+    if (status !== 'idle' || at < 0 || !pay(20)) return;
+    setFixed([...fixed, at]);
+    setGrid(grid.map((v, i) => (i === at ? level.grid[i] : v)));
+  };
+
+  return (
+    <>
+      <div className="craft">
+        <div className={`craft-grid${status === 'idle' ? '' : ` all-${status}`}`}>
+          {grid.map((item, i) => (
+            <button key={i} className={`cell${fixed.includes(i) ? ' cell-fixed' : ''}`} aria-label={`خانة ${i + 1} ${item ? nameOf(item) : 'فاضية'}`} onClick={() => tap(i)}>
+              {item && <Art key={item} id={item} />}
+            </button>
+          ))}
+        </div>
+        <div className="craft-items">
+          {items.map((item) => (
+            <button key={item} className={`item${hand === item ? ' is-picked' : ''}`} aria-pressed={hand === item} onClick={() => { sfx('button'); setHand(item); }}>
+              <Art id={item} /><span>{nameOf(item)}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <button className="neon neon-green neon-small" onClick={check}><span>اصنع!</span></button>
+      <div className="helps">
+        <HelpButton icon="search" label="اكشف" cost={20} onClick={reveal}>اكشف خانة</HelpButton>
+      </div>
+    </>
+  );
+}
