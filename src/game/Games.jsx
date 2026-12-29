@@ -234,3 +234,55 @@ export function MineBoard({ level, onSolved, onMiss }) {
     </>
   );
 }
+
+// ===== جسر اللافا: احفظ الطريق =====
+const BRIDGE_COLS = 5;
+const BRIDGE_ROWS = 6;
+export function BridgeBoard({ seed, onSolved, onMiss }) {
+  const [path] = useState(() => makePath(BRIDGE_COLS, BRIDGE_ROWS, seed));
+  const [phase, setPhase] = useState('ready'); // ready | show | play | burn | done
+  const [step, setStep] = useState(0);
+  const [burnt, setBurnt] = useState(null);
+  const timers = useRef([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
+
+  const show = () => {
+    setPhase('show');
+    setStep(0);
+    setBurnt(null);
+    later(() => setPhase('play'), 2600);
+  };
+
+  const tap = (cell) => {
+    if (phase !== 'play') return;
+    if (path[step] === cell) {
+      sfx('letter', step);
+      setStep(step + 1);
+      if (step + 1 === path.length) {
+        setPhase('done');
+        onSolved();
+      }
+      return;
+    }
+    if (path.slice(0, step).includes(cell)) return;
+    setBurnt(cell);
+    setPhase('burn');
+    onMiss();
+    later(show, 900);
+  };
+
+  if (phase === 'ready') return <Start onStart={show}>احفظ الطريق الآمن، وبعدها امشي عليه من تحت لفوق بدون ما توقع باللافا</Start>;
+  return (
+    <>
+      <p className="tip">{phase === 'show' ? 'احفظ الطريق...' : phase === 'burn' ? 'وقعت باللافا! 🔥' : 'امشي! ابدأ من تحت'}</p>
+      <div className="bridge" style={{ gridTemplateColumns: `repeat(${BRIDGE_COLS}, 1fr)` }}>
+        {Array.from({ length: BRIDGE_COLS * BRIDGE_ROWS }, (_, i) => {
+          const at = path.indexOf(i);
+          const safe = at >= 0 && (phase === 'show' || at < step);
+          return <button key={i} className={`plank${safe ? ' plank-safe' : ''}${burnt === i ? ' plank-burnt' : ''}`} style={phase === 'show' && at >= 0 ? { animationDelay: `${at * 90}ms` } : undefined} aria-label={`بلوكة ${i + 1}`} onClick={() => tap(i)} />;
+        })}
+      </div>
+    </>
+  );
+}
