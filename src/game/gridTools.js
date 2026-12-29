@@ -1,0 +1,48 @@
+import { shuffle } from './levels';
+
+const FILL = 'ابتجحدرسعفقكلمنهوي';
+
+// شبكة حروف 7×7 فيها الكلمات بكل الاتجاهات. الخانة 0 فوق على اليمين (الصفحة RTL)
+export function makeWordGrid(words, seed) {
+  const cols = 7;
+  const size = cols * cols;
+  const ways = [1, cols, cols + 1, -1, 1 - cols]; // لليسار، لتحت، قطري، لليمين، قطري لفوق
+  for (let attempt = 0; ; attempt++) {
+    const cells = Array(size).fill(null);
+    const places = [];
+    for (const [w, word] of words.entries()) {
+      const spots = shuffle(Array.from({ length: size * ways.length }, (_, i) => i), seed + attempt * 31 + w);
+      const place = spots.map((s) => {
+        const start = Math.floor(s / ways.length);
+        const way = ways[s % ways.length];
+        const dc = way === cols ? 0 : way === -1 ? -1 : 1;
+        const endCol = (start % cols) + dc * (word.length - 1);
+        const line = [...word].map((_, i) => start + way * i);
+        const fits = endCol >= 0 && endCol < cols && line.every((c, i) => c >= 0 && c < size && (cells[c] === null || cells[c] === word[i]));
+        return fits ? line : null;
+      }).find(Boolean);
+      if (!place) break;
+      place.forEach((c, i) => { cells[c] = word[i]; });
+      places.push(place);
+    }
+    if (places.length < words.length) continue;
+    const fill = shuffle([...FILL.repeat(3)], seed + 3);
+    return { cols, places, cells: cells.map((c, i) => c ?? fill[i]) };
+  }
+}
+
+// طريق من آخر صف لأول صف: خطوة لفوق، ومرات خطوات على الجنب
+export function makePath(cols, rows, seed) {
+  const turns = shuffle([-2, -1, 1, 2, 0, 1, -1, 2, -2], seed);
+  let col = shuffle(Array.from({ length: cols }, (_, i) => i), seed + 1)[0];
+  const path = [(rows - 1) * cols + col];
+  for (let row = rows - 2; row >= 0; row--) {
+    path.push(row * cols + col);
+    const target = Math.min(cols - 1, Math.max(0, col + (row > 0 ? turns[row] : 0)));
+    while (col !== target) {
+      col += Math.sign(target - col);
+      path.push(row * cols + col);
+    }
+  }
+  return path;
+}
