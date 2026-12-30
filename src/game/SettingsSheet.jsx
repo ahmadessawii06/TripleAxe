@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { DEV_AVAILABLE } from './progress';
+import { DEV_AVAILABLE, wantsMotion } from './progress';
 import { sfx } from './sfx';
 
 export function SettingsSheet({ progress, dev, onDev, onChange, onReset, onClose }) {
@@ -20,6 +20,7 @@ export function SettingsSheet({ progress, dev, onDev, onChange, onReset, onClose
         </label>
         <button className="switch" role="switch" aria-checked={progress.sound} onClick={() => toggle('sound')}>الأصوات<i /></button>
         <button className="switch" role="switch" aria-checked={progress.vibrate} onClick={() => toggle('vibrate')}>الاهتزاز<i /></button>
+        <button className="switch" role="switch" aria-checked={wantsMotion(progress)} onClick={() => { onChange({ motion: !wantsMotion(progress) }); sfx('button'); }}>الحركات<i /></button>
         {DEV_AVAILABLE && (
           <button className="switch" role="switch" aria-checked={dev} onClick={() => { onDev(); sfx('button'); }}>مود المطوّر<i /></button>
         )}
@@ -33,7 +34,7 @@ export function SettingsSheet({ progress, dev, onDev, onChange, onReset, onClose
         >
           {confirming ? 'أكيد؟ اكبس كمان مرة لمسح كل تقدمك' : 'ابدأ من المرحلة 1'}
         </button>
-        <button className="neon neon-green neon-small" onClick={onClose}><span>تمام</span></button>
+        <button className="btn" onClick={onClose}>تمام</button>
       </section>
     </div>
   );
