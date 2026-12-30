@@ -1,30 +1,24 @@
 import { Gem, Icon } from './Icon';
 
+export const Gems = ({ count }) => <div className="gems" aria-label={`${count} زمردة`}><Gem /><b key={count}>{count}</b></div>;
+
 export function TopBar({ title, gems, button, onButton, buttonLabel }) {
   return (
     <header className="topbar">
-      <button className="icon-btn" onClick={onButton} aria-label={buttonLabel}><Icon name={button} size={24} /></button>
-      <div className="title-wrap">
-        <img src="/game/axes.webp" alt="" />
-        <h1>{title}</h1>
-        <img src="/game/axes.webp" alt="" />
-      </div>
-      <div className="gems" aria-label={`${gems} زمردة`}><Gem /><b key={gems}>{gems}</b></div>
+      <button className="icon-btn" onClick={onButton} aria-label={buttonLabel}><Icon name={button} size={22} /></button>
+      <h1>{title}</h1>
+      <Gems count={gems} />
     </header>
   );
 }
 
-const TABS = [['home', 'home', 'الرئيسية'], ['map', 'map', 'المراحل'], ['album', 'face', 'الألبوم'], ['rank', null, 'التصنيفات']];
-
-export function TabBar({ active, go }) {
+// الكبسة الكبيرة بالنص، والألبوم والتصنيفات على الجوانب
+export function Dock({ label, onPlay, go }) {
   return (
-    <nav className="tabs">
-      {TABS.map(([id, icon, label]) => (
-        <button key={id} className="tab" aria-current={active === id ? 'page' : undefined} onClick={() => active !== id && go(id)}>
-          {icon ? <Icon name={icon} size={26} /> : <img src="/game/trophy.webp" alt="" width="26" height="26" />}
-          {label}
-        </button>
-      ))}
+    <nav className="dock">
+      <button className="dock-side" onClick={() => go('album')}><Icon name="album" size={26} />الألبوم</button>
+      <button className="btn" onClick={onPlay}>{label}</button>
+      <button className="dock-side" onClick={() => go('rank')}><Icon name="rank" size={26} />الترتيب</button>
     </nav>
   );
 }
