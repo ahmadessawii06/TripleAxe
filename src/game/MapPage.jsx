@@ -1,9 +1,11 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { Hero } from './Hero';
+import { nameOfHero } from './heroes';
 import { Icon, Stars } from './Icon';
 import { Dock, TopBar } from './Bars';
 import { LEVELS, WORLDS, WORLD_SIZE, badgeOf, worldOf } from './levels';
 import { sfx } from './sfx';
+import { usePlayers } from './usePlayers';
 
 // رسمة كل عالم (public/game/map-<رقم>.webp) فيها 10 حجار، وبتتكرر فوق بعضها بدون ما يبين الوصل
 const RATIO = 2100 / 960; // طول الرسمة على عرضها
@@ -22,9 +24,10 @@ const nodes = LEVELS.map((level, i) => ({
   y: (i + 0.5) / STONES + 0.0091,
 }));
 
-export function MapPage({ progress, dev, hop, onArrive, go }) {
+export function MapPage({ player, progress, dev, hop, onArrive, go }) {
   const scroller = useRef(null);
   const current = useRef(null);
+  const others = usePlayers(player).filter(({ id, ready }) => ready && id !== player);
   const [toast, setToast] = useState(null);
 
   useLayoutEffect(() => {
@@ -89,8 +92,13 @@ export function MapPage({ progress, dev, hop, onArrive, go }) {
           {WORLDS.slice(1).map(({ name }, i) => <b key={name} className="map-gate" style={{ bottom: up((i + 1) * WORLD_TILES) }}>{name}</b>)}
 
           <span className="map-hero" style={{ left: `${(here.x + (here.x > 0.5 ? -0.17 : 0.17)) * 100}%`, bottom: up(here.y - 0.045) }}>
-            <span className={hop && at !== hop ? 'hopping' : ''}><Hero tappable={false} yaw={here.x > 0.5 ? 0.5 : -0.5} play={hop ? (at === hop ? 'nod' : 'jump cheer') : 'wave'} cue={at} /></span>
+            <span className={hop && at !== hop ? 'hopping' : ''}><Hero id={player ?? 'ahmad'} tappable={false} yaw={here.x > 0.5 ? 0.5 : -0.5} play={hop ? (at === hop ? 'nod' : 'jump cheer') : 'wave'} cue={at} /></span>
           </span>
+          {others.map(({ id, level }, i) => {
+            const stone = nodes[Math.min(level, LEVELS.length) - 1];
+            const twin = i && others[0].level === level;
+            return <span key={id} className="map-friend" style={{ left: `${stone.x * 100}%`, bottom: up(stone.y + (twin ? 0.036 : 0)) }}><i style={{ '--skin': `url(/game/skin-${id}.png)` }} />{nameOfHero(id)}</span>;
+          })}
           {nodes.map(({ n, badge, boss, x, y }) => {
             const state = n < progress.level ? 'done' : n === progress.level ? 'now' : dev ? 'done' : 'locked';
             return (
