@@ -36,4 +36,7 @@ export function saveProgress(progress) {
   }
 }
 
-export const freshProgress = (keep) => ({ ...FRESH, gift: keep.gift, name: keep.name, sound: keep.sound, vibrate: keep.vibrate });
+// الحركات: اختيار اللاعب من الإعدادات، وإذا ما اختار بنمشي على إعداد جهازه
+export const wantsMotion = (progress) => progress.motion ?? !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export const freshProgress = (keep) => ({ ...FRESH, gift: keep.gift, name: keep.name, sound: keep.sound, vibrate: keep.vibrate, motion: keep.motion });
