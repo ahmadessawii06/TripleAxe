@@ -12,7 +12,7 @@ function Start({ children, again, onStart }) {
   return (
     <div className="game-start">
       <p>{again ? 'قريبة! جرّب كمان مرة' : children}</p>
-      <button className="neon neon-green neon-small" onClick={() => { sfx('button'); onStart(); }}>
+      <button className="btn" onClick={() => { sfx('button'); onStart(); }}>
         <Icon name="play" size={24} /><span>{again ? 'كمان مرة' : 'يلا!'}</span>
       </button>
     </div>
@@ -24,7 +24,7 @@ const TimeBar = ({ seconds, running, onEnd }) => (
 );
 
 // ===== كرّر اللحن =====
-const NOTE_COLORS = ['#ff5d5d', '#ffc72e', '#46c832', '#3f9dff'];
+const NOTE_COLORS = ['#e8554e', '#f0a91c', '#3fa45c', '#3f93d4'];
 export function SimonBoard({ level, seed, onSolved, onMiss }) {
   const [song] = useState(() => {
     const pool = shuffle([0, 1, 2, 3, 0, 1, 2, 3], seed);
@@ -76,7 +76,7 @@ export function SimonBoard({ level, seed, onSolved, onMiss }) {
       <p className="tip">{phase === 'listen' ? 'اسمع وركّز...' : 'دورك!'}</p>
       <div className="simon">
         {NOTE_COLORS.map((color, i) => (
-          <button key={color} className={`note${lit === i ? ' note-lit' : ''}`} style={{ '--n': color }} aria-label={`نوتة ${i + 1}`} disabled={phase === 'listen'} onClick={() => hit(i)}>♪</button>
+          <button key={color} className={`note${lit === i ? ' note-lit' : ''}`} style={{ '--n': color }} aria-label={`نوتة ${i + 1}`} disabled={phase === 'listen'} onClick={() => hit(i)}><Icon name="note" size={44} /></button>
         ))}
       </div>
     </>
@@ -275,7 +275,7 @@ export function BridgeBoard({ seed, onSolved, onMiss }) {
   if (phase === 'ready') return <Start onStart={show}>احفظ الطريق الآمن، وبعدها امشي عليه من تحت لفوق بدون ما توقع باللافا</Start>;
   return (
     <>
-      <p className="tip">{phase === 'show' ? 'احفظ الطريق...' : phase === 'burn' ? 'وقعت باللافا! 🔥' : 'امشي! ابدأ من تحت'}</p>
+      <p className="tip">{phase === 'show' ? 'احفظ الطريق...' : phase === 'burn' ? 'وقعت باللافا!' : 'امشي! ابدأ من تحت'}</p>
       <div className="bridge" style={{ gridTemplateColumns: `repeat(${BRIDGE_COLS}, 1fr)` }}>
         {Array.from({ length: BRIDGE_COLS * BRIDGE_ROWS }, (_, i) => {
           const at = path.indexOf(i);
@@ -408,7 +408,7 @@ export function CatchBoard({ level, onSolved, onMiss }) {
   }
   return (
     <>
-      <div className="score-line"><b>{world.score} / {level.goal}</b><span className="lives" aria-label={`باقي ${world.lives} محاولات`}>{'❤️'.repeat(Math.max(0, world.lives))}</span></div>
+      <div className="score-line"><b>{world.score} / {level.goal}</b><span className="lives" aria-label={`باقي ${world.lives} محاولات`}>{Array.from({ length: Math.max(0, world.lives) }, (_, i) => <Icon key={i} name="heart" size={26} />)}</span></div>
       <div className="catch" onPointerDown={steer} onPointerMove={steer}>
         {world.items.map((item) => (
           <img key={item.id} className="falling" data-tnt={item.tnt || undefined} src={item.tnt ? artSrc('b:tnt') : '/game/gem.webp'} alt="" draggable="false" style={{ left: `${item.x}%`, top: `${item.y}%` }} />
