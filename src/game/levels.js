@@ -20,6 +20,7 @@ const NAMES = {
   'i:slime_ball': 'كرة سلايم', 'i:magma_cream': 'كريمة ماغما', 'i:glowstone_dust': 'غبار غلوستون', 'i:golden_carrot': 'جزرة ذهبية', 'i:carrot': 'جزرة',
   'i:apple': 'تفاحة', 'i:wheat': 'قمح', 'i:sugar': 'سكر', 'i:lava_bucket': 'سطل لافا', 'b:coal_block': 'بلوك فحم', 'i:coal': 'فحم',
   'i:cooked_beef': 'ستيك', 'i:bread': 'خبز', 'i:cookie': 'كوكيز', 'i:book': 'كتاب', 'i:paper': 'ورق', 'i:lapis_lazuli': 'لابس',
+  'i:elytra': 'إليترا', 'm:portal': 'بوابة النذر', 'i:bone': 'عظم',
   'i:golden_pickaxe': 'ذهب', 'i:netherite_pickaxe': 'نذرايت', 'i:diamond_pickaxe': 'دايموند', 'i:iron_pickaxe': 'حديد',
 };
 export const nameOf = (key) => NAMES[key] ?? '';
@@ -44,12 +45,10 @@ export const KINDS = {
   odd: { label: 'وين المختلف؟', color: '#9fd63a', icon: 'eye' },
   catch: { label: 'جمّع الزمرد', color: '#35d46a', icon: 'crown' },
   puzzle: { label: 'ركّب الصورة', color: '#4fc3f7', icon: 'grid' },
-  tube: { label: 'احزر اليوتيوبر', color: '#f04444', icon: 'face' },
   clips: { label: 'شو رح يصير؟', color: '#ff4f6d', icon: 'play' },
   die: { label: 'بموت ولا بنجو؟', color: '#ff7a2e', icon: 'play' },
   build: { label: 'شو بدو يصنع؟', color: '#36c2ff', icon: 'play' },
   peek: { label: 'مين مخبّى؟', color: '#9a7bff', icon: 'eye' },
-  names: { label: 'لاقي الأسماء', color: '#f04444', icon: 'search' },
   boss: { label: 'الزعيم', color: '#ffc72e', icon: 'crown' },
 };
 
@@ -92,7 +91,7 @@ const WORLD1 = [
   { kind: 'memory', bg: 'cave', art: ['i:diamond', 'i:emerald', 'i:redstone'], q: 'لاقي كل زوجين', cards: ['i:diamond', 'i:emerald', 'i:redstone', 'i:lapis_lazuli', 'i:quartz', 'i:amethyst_shard'] },
   { kind: 'number', bg: 'deepdark', art: ['m:warden'], q: 'كم نقطة صحة عند الواردن؟ (اللاعب عنده 20)', answer: 500, why: 'يعني 250 قلب، أقوى من التنين!' },
   { kind: 'pics', bg: 'nether', art: ['i:lava_bucket'], q: 'مين فيهم بتركبه وبتمشي فوق اللافا؟', options: ['m:strider', 'm:magma_cube', 'm:blaze', 'm:piglin'] },
-  { art: ['i:ender_eye', 'i:diamond_sword'], kind: 'letters', badge: 'tube', bg: 'forest', icon: 'face', q: 'وجهه كان سر لسنين، وأصحابه بلاحقوه وهو بحاول يخلّص اللعبة', answer: 'دريم', why: 'صاحب سلسلة Minecraft Manhunt' },
+  { kind: 'letters', badge: 'boss_who', bg: 'forest', art: ['m:panda'], shadow: true, hints: ['أكلي المفضل البامبو', 'بيتي بالجنغل', 'ابني الصغير بعطس فجأة وبخوّفني'], answer: 'باندا' },
   { kind: 'order', bg: 'deepdark', art: ['i:golden_apple'], q: 'رتّبهم من الأكثر صحة للأقل', items: ['m:warden', 'm:ravager', 'm:enderman', 'm:creeper'], why: '500 ثم 100 ثم 40 ثم 20' },
   { kind: 'letters', bg: 'ocean', zoom: 't:sponge', q: 'هاد البلوك بشفط المي، شو اسمه؟', answer: 'اسفنج', solvedArt: ['b:sponge'], why: 'بتلاقيه بمعابد المحيط' },
   { kind: 'multi', bg: 'end', art: ['i:ender_eye'], q: 'شو بنحتاج عشان نصنع عين الإندر؟', right: ['i:ender_pearl', 'i:blaze_powder'], wrong: ['i:ghast_tear', 'i:glowstone_dust', 'i:slime_ball', 'i:emerald'] },
@@ -125,16 +124,9 @@ const WORLD1 = [
     ],
     why: 'أول قاعدة بماينكرافت: لا تحفر تحت رجليك!',
   },
-  {
-    art: ['i:emerald'], kind: 'clips', badge: 'tube', bg: 'forest', icon: 'face',
-    steps: [
-      { who: 'syrking', q: 'وصف قناته: «اشترك وبتربح غسالة أوتوماتيك» 😂 مين؟', options: ['الملك السوري', 'صهيب', 'سبيد', 'عبادي'] },
-      { who: 'mustafa', q: 'عنده سلسلة «انفنتي كرافت»، وقناته فوق الـ13 مليون. مين؟', options: ['مصطفى جيم اوفر', 'ذياب', 'فراس', 'يوري'] },
-      { who: 'theyab', q: 'لعب سكاي بلوك مع سبيد، وبدو يوصل مليون مشترك. مين؟', options: ['ذياب', 'أوتاكو', 'رحومي', 'صهيب'] },
-    ],
-  },
+  { kind: 'multi', bg: 'cave', art: ['i:bone'], q: 'مين فيهم بوقّع عظام؟', right: ['m:skeleton', 'm:stray', 'm:wither_skeleton'], wrong: ['m:zombie', 'm:spider', 'm:husk'] },
   { kind: 'words', bg: 'library', art: ['i:book'], q: 'لاقي أسماء الصور بين الحروف', words: [['كريبر', 'm:creeper'], ['خنزير', 'm:pig'], ['زمرد', 'i:emerald'], ['قوس', 'i:bow']] },
-  { art: ['i:string', 'i:stick'], kind: 'letters', badge: 'tube', who: 'suhaib', bg: 'desert', icon: 'face', q: 'لعب ماين كرافت والعالم كله عملاق، وعمل «سنارة الغش». مين؟', answer: 'صهيب' },
+  { kind: 'order', bg: 'forest', art: ['b:chest'], q: 'رتّب الرحلة من أول يوم لآخر اللعبة', items: ['b:oak_planks', 'i:iron_pickaxe', 'm:portal', 'i:elytra'], why: 'خشب، بعدين حديد، بعدين النذر، والإليترا بالإند' },
   { kind: 'mine', bg: 'cave', art: ['b:diamond_ore', 'i:iron_pickaxe'], q: 'كسّر الدايموند بسرعة!', goal: 18 },
   {
     kind: 'clips', bg: 'nether', art: ['i:lava_bucket'],
@@ -161,7 +153,7 @@ const WORLD1 = [
   },
   { kind: 'bridge', bg: 'nether', art: ['i:lava_bucket'], q: 'اعبر بحر اللافا' },
 
-  { art: ['i:painting'], kind: 'letters', badge: 'tube', who: 'otaku', bg: 'forest', icon: 'face', q: '«بحب ماين كرافت وهدفي أرسملك البسمة». مين؟ أول حرفين علينا!', answer: 'أوتاكو', given: 2 },
+  { kind: 'number', bg: 'ocean', art: ['i:water_bucket'], q: 'كبّيت سطل مي عأرض مستوية، كم بلوك بتمشي المي لقدام؟', answer: 7, why: 'واللافا بالعالم العادي بتمشي 3 بس' },
   { kind: 'craft', bg: 'end', art: ['b:beacon'], q: 'اصنع البيكون', grid: [GLASS, GLASS, GLASS, GLASS, 'i:nether_star', GLASS, OBSIDIAN, OBSIDIAN, OBSIDIAN], extra: ['i:diamond', 'i:emerald'] },
   { kind: 'odd', bg: 'cave', art: ['i:spyglass'], q: 'وين البلوكة المختلفة؟', rounds: [[4, 't:stone_bricks', 't:cracked_stone_bricks'], [5, 't:gold_ore', 't:iron_ore'], [5, 't:sand', 't:sandstone_top'], [6, 't:obsidian', 't:crying_obsidian'], [6, 't:blackstone', 't:cobbled_deepslate']] },
   {
