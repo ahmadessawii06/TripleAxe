@@ -1,26 +1,46 @@
 import { Hero } from './Hero';
 import { Icon } from './Icon';
 import { TopBar } from './Bars';
-import { HEROES } from './heroes';
+import { HEROES, nameOfHero } from './heroes';
+import { starsOf } from './online';
+import { usePlayers } from './usePlayers';
 
-export function RankPage({ progress, onBack }) {
-  const stars = Object.values(progress.stars).reduce((sum, n) => sum + n, 0);
+const SPOTS = [1, 0, 2]; // الأول بالنص
+
+function chaseText(rows, player) {
+  const mine = rows.findIndex(({ id }) => id === player);
+  const next = rows.slice(0, mine).findLast((row) => row.place < rows[mine].place);
+  if (!next) return rows.some((row) => row.id !== player && row.place === 1) ? 'متعادلين عالقمة! نجمة وحدة بتحسمها' : 'إنت الأول! ضلك قدامهم';
+  const gap = next.stars - rows[mine].stars;
+  return gap ? `باقيلك ${gap === 1 ? 'نجمة' : gap === 2 ? 'نجمتين' : gap < 11 ? `${gap} نجوم` : `${gap} نجمة`} لتلحق ${nameOfHero(next.id)}` : `نفس نجوم ${nameOfHero(next.id)}، بس هو أبعد بالمراحل`;
+}
+
+export function RankPage({ player, progress, offline, onBack }) {
+  const online = usePlayers(player);
+  const rows = HEROES.map(({ id }) => {
+    if (id === player) return { id, ready: true, stars: starsOf(progress.stars), level: progress.level };
+    return online.find((p) => p.id === id) ?? { id, ready: false, stars: 0, level: 0 };
+  }).sort((a, b) => b.ready - a.ready || b.stars - a.stars || b.level - a.level);
+  // نفس النجوم ونفس المرحلة = نفس المركز
+  for (const row of rows) row.place = rows.findIndex((r) => r.stars === row.stars && r.level === row.level) + 1;
+
   return (
     <main className="rank">
       <TopBar title="الترتيب" gems={progress.gems} button="back" buttonLabel="رجوع" onButton={onBack} />
       <div className="rank-body">
-        <div className="rank-row">
-          <div>
-            <b>{progress.name || 'أنت'}</b>
-            <span><Icon name="star" size={18} /> {stars} نجمة</span>
-          </div>
-          <strong><small>المرحلة</small>{progress.level}</strong>
-        </div>
-        <p>هون رح يظهر ترتيبك مع أصحابك لما نشبك اللعبة أونلاين.</p>
-        <h2>فريق الفأس الثلاثي</h2>
-        <ul className="squad">
-          {HEROES.map(({ id, name }) => <li key={id}><Hero id={id} tappable={false} yaw={0.25} play="wave" />{name}</li>)}
-        </ul>
+        <p role="status">{!player ? 'ادخل بحسابك من الإعدادات عشان تنافس' : offline ? 'ما في نت، هاد آخر ترتيب وصلنا' : chaseText(rows, player)}</p>
+        <ol className="podium">
+          {rows.map(({ id, ready, place, stars, level }, i) => (
+            <li key={id} className={`podium-${player ? place : 3}${id === player ? ' podium-me' : ''}`} style={{ order: SPOTS[i] }}>
+              <Hero id={id} tappable={false} yaw={0.25} play={ready && place === 1 ? 'cheer' : 'wave'} />
+              <div>
+                {player && ready && <strong>{place}</strong>}
+                <b>{nameOfHero(id)}</b>
+                {ready ? <><span><Icon name="star" size={16} />{stars}</span><small>المرحلة {level}</small></> : player && <small>لسا ما بلّش</small>}
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </main>
   );
