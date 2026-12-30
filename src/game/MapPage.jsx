@@ -1,30 +1,28 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
+import { Hero } from './Hero';
 import { Icon, Stars } from './Icon';
-import { TabBar, TopBar } from './Bars';
-import { LEVELS, WORLDS, badgeOf, worldOf } from './levels';
+import { Dock, TopBar } from './Bars';
+import { LEVELS, WORLDS, WORLD_SIZE, badgeOf, worldOf } from './levels';
 import { sfx } from './sfx';
 
-// قياسات رسمة الخريطة (public/game/map.webp): 8 مراحل بكل قطعة، والقطع فوق بعض
-const WIDTH = 941;
-const TILE = 1400;
-const STEP = 1200;
-const SPOTS = [[228, 1280], [272, 1112], [405, 958], [597, 805], [712, 668], [646, 515], [480, 368], [332, 228]];
-const TILES = Math.ceil(LEVELS.length / SPOTS.length);
+// رسمة كل عالم (public/game/map-<رقم>.webp) فيها 10 حجار، وبتتكرر فوق بعضها بدون ما يبين الوصل
+const RATIO = 2100 / 960; // طول الرسمة على عرضها
+const STONES = 10;
+const EXTRA = 0.35; // رسمة زيادة فوق آخر مرحلة
+const BLEND = 0.05; // تداخل العالمين
+const TILES = LEVELS.length / STONES + EXTRA;
+const WORLD_TILES = WORLD_SIZE / STONES;
+const up = (tiles) => `${(tiles / TILES) * 100}%`;
 
-function spot(n) {
-  const tile = Math.floor((n - 1) / SPOTS.length);
-  const [x, y] = SPOTS[(n - 1) % SPOTS.length];
-  return { x: tile % 2 ? WIDTH - x : x, up: tile * STEP + TILE - y };
-}
+const nodes = LEVELS.map((level, i) => ({
+  n: i + 1,
+  badge: badgeOf(level),
+  boss: level.kind === 'boss',
+  x: 0.5 + 0.27 * Math.sin((2 * Math.PI * (i + 0.5)) / STONES),
+  y: (i + 0.5) / STONES + 0.0091,
+}));
 
-const HEIGHT = spot(LEVELS.length).up + 420;
-const nodes = LEVELS.map((level, i) => {
-  const { x, up } = spot(i + 1);
-  return { n: i + 1, badge: badgeOf(level), boss: level.kind === 'boss', x, y: HEIGHT - up };
-});
-const line = nodes.map(({ x, y }) => `${x},${y}`).join(' ');
-
-export function MapPage({ progress, dev, go, onSettings }) {
+export function MapPage({ progress, dev, hop, onArrive, go }) {
   const scroller = useRef(null);
   const current = useRef(null);
   const [toast, setToast] = useState(null);
@@ -35,53 +33,79 @@ export function MapPage({ progress, dev, go, onSettings }) {
     box.scrollTop = node ? node.offsetTop - box.clientHeight * 0.55 : 0;
   }, []);
 
+  // بعد الفوز اللاعب بنط عالحجر اللي بعده، وبعدها بندخل المرحلة
+  const target = Math.min(hop ? hop + 1 : progress.level, LEVELS.length);
+  const [at, setAt] = useState(hop ?? target);
+  const enter = (n) => {
+    const box = scroller.current.querySelector(`[data-n="${n}"]`).getBoundingClientRect();
+    document.documentElement.style.setProperty('--iris', `${box.x + box.width / 2}px ${box.y + box.height / 2}px`);
+    return box;
+  };
+  const arrive = useEffectEvent(() => {
+    enter(target);
+    onArrive(target);
+  });
+  useEffect(() => {
+    if (!hop) return undefined;
+    const jump = setTimeout(() => {
+      setAt(hop + 1);
+      sfx('pickup', 3);
+    }, 450);
+    const done = setTimeout(arrive, 1500);
+    return () => { clearTimeout(jump); clearTimeout(done); };
+  }, [hop]);
+
   const open = (n) => {
-    if (dev || n <= progress.level) return go(`level-${n}`);
+    if (dev || n <= progress.level) {
+      enter(n);
+      return go(`level-${n}`);
+    }
     sfx('locked');
     setToast({ id: Date.now(), text: `خلّص المرحلة ${progress.level} أول` });
   };
 
+  const here = nodes[at - 1];
   return (
-    <main className="map">
-      <TopBar title={dev ? 'مود المطوّر' : WORLDS[worldOf(progress.level)].name} gems={progress.gems} button="gear" buttonLabel="الإعدادات" onButton={onSettings} />
+    <main className={`map world-${worldOf(progress.level)}`}>
+      <TopBar title={dev ? 'مود المطوّر' : WORLDS[worldOf(progress.level)].name} gems={progress.gems} button="home" buttonLabel="الرئيسية" onButton={() => go('home')} />
 
       <div className="map-scroll" ref={scroller}>
-        <div className="map-world" style={{ aspectRatio: `${WIDTH} / ${HEIGHT}` }}>
-          {Array.from({ length: TILES }, (_, t) => (
-            <img
-              key={t}
-              className={`map-tile map-world-${worldOf(t * SPOTS.length + SPOTS.length / 2)}`}
-              src="/game/map.webp"
-              alt=""
-              style={{
-                bottom: `${((t * STEP) / HEIGHT) * 100}%`,
-                zIndex: t,
-                transform: t % 2 ? 'scaleX(-1)' : undefined,
-                maskImage: t ? `linear-gradient(to top, transparent, #000 ${((TILE - STEP) / TILE) * 100}%)` : undefined,
-              }}
-            />
-          ))}
+        <div className="map-world" style={{ aspectRatio: `1 / ${RATIO * TILES}` }}>
+          {WORLDS.map(({ name }, w) => {
+            const last = w === WORLDS.length - 1;
+            return (
+              <div
+                key={name}
+                className="map-land"
+                style={{
+                  bottom: up(w * WORLD_TILES),
+                  height: up(last ? TILES - w * WORLD_TILES : WORLD_TILES + BLEND),
+                  backgroundImage: `url(/game/map-${w}.webp)`,
+                  maskImage: w ? `linear-gradient(to top, transparent, #000 ${(BLEND / (TILES - w * WORLD_TILES)) * 100}%)` : undefined,
+                }}
+              />
+            );
+          })}
+          {WORLDS.slice(1).map(({ name }, i) => <b key={name} className="map-gate" style={{ bottom: up((i + 1) * WORLD_TILES) }}>{name}</b>)}
 
-          <svg className="map-path" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
-            <polyline points={line} stroke="#5b3305" strokeWidth="26" strokeDasharray="30 18" />
-            <polyline points={line} stroke="#ffc94d" strokeWidth="17" strokeDasharray="26 22" strokeDashoffset="-2" />
-          </svg>
-
+          <span className="map-hero" style={{ left: `${(here.x + (here.x > 0.5 ? -0.17 : 0.17)) * 100}%`, bottom: up(here.y - 0.045) }}>
+            <span className={hop && at !== hop ? 'hopping' : ''}><Hero tappable={false} yaw={here.x > 0.5 ? 0.5 : -0.5} play={hop ? (at === hop ? 'nod' : 'jump cheer') : 'wave'} cue={at} /></span>
+          </span>
           {nodes.map(({ n, badge, boss, x, y }) => {
             const state = n < progress.level ? 'done' : n === progress.level ? 'now' : dev ? 'done' : 'locked';
             return (
               <button
                 key={n}
-                ref={state === 'now' || (n === LEVELS.length && progress.level > n) ? current : undefined}
-                className={`node node-${state}${boss ? ' node-boss' : ''}`}
-                style={{ left: `${(x / WIDTH) * 100}%`, top: `${(y / HEIGHT) * 100}%`, '--c': WORLDS[worldOf(n)].color }}
+                data-n={n}
+                ref={n === (hop ?? target) ? current : undefined}
+                className={`node node-${state}${boss ? ' node-boss' : ''}${worldOf(n) ? ' node-ember' : ''}`}
+                style={{ left: `${x * 100}%`, top: `${(1 - y / TILES) * 100}%` }}
                 aria-label={`المرحلة ${n}، ${badge.label}${state === 'locked' ? '، مقفلة' : ''}`}
                 onClick={() => open(n)}
               >
                 <span className="node-side" />
-                <span className="node-face">{boss ? <Icon name="crown" size={40} /> : n}</span>
-                {state === 'now' && !boss && <span className="node-type"><Icon name={badge.icon} size={16} /></span>}
-                {state === 'done' && n < progress.level && <Stars count={progress.stars[n] ?? 1} size={18} />}
+                <span className="node-face">{boss ? <Icon name="crown" size={34} /> : n}</span>
+                {state === 'done' && n < progress.level && <Stars count={progress.stars[n] ?? 1} size={14} />}
               </button>
             );
           })}
@@ -89,7 +113,7 @@ export function MapPage({ progress, dev, go, onSettings }) {
       </div>
 
       {toast && <div key={toast.id} className="toast" role="status">{toast.text}</div>}
-      <TabBar active="map" go={go} />
+      <Dock label={progress.level > LEVELS.length ? 'خلّصتهم كلهم!' : `المرحلة ${progress.level}`} onPlay={() => open(target)} go={go} />
     </main>
   );
 }
