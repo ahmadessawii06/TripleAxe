@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { TopBar } from './Bars';
 import { ChoiceBoard, CraftBoard, MatchBoard, MemoryBoard, MultiBoard, NumberBoard, OrderBoard, TruthBoard } from './Boards';
 import { BridgeBoard, CatchBoard, MineBoard, OddBoard, PeekBoard, PuzzleBoard, SimonBoard, WordsBoard } from './Games';
@@ -6,11 +6,21 @@ import { Clip } from './Clip';
 import { DevBar } from './DevBar';
 import { LetterBoard } from './LetterBoard';
 import { Scene } from './Scene';
-import { Icon } from './Icon';
-import { WinSheet } from './WinSheet';
+import { Confetti, WinPanel, WinStars } from './WinPanel';
 import { filmOf } from './films';
-import { LEVELS, WORLDS, badgeOf, worldOf } from './levels';
+import { LEVELS, nameOf, worldOf } from './levels';
 import { sfx, stopClip } from './sfx';
+
+// اللي بيحكيه اللاعب بعد الفوز
+function winWords(level) {
+  const answer = level.kind === 'pics' ? nameOf(level.options[0]) : level.answer ?? (level.kind === 'choice' || level.kind === 'peek' ? level.options[0] : null);
+  return [answer, level.why].filter(Boolean).join('. ');
+}
+
+const PRAISE = ['نجحت!', 'ممتاز!', 'أسطورة!'];
+
+// بالبحر والنذر والثلج إله دخلات خاصة
+const ENTER = { ocean: 'dive', nether: 'heat', snow: 'frost' };
 
 const BOARDS = {
   letters: LetterBoard,
@@ -41,7 +51,7 @@ function streakAt(saved, number, stars) {
   return number - n;
 }
 
-export function LevelPage({ number, progress, dev, gems, spend, buzz, go, onComplete }) {
+export function LevelPage({ number, progress, dev, gems, spend, buzz, go, onNext, onComplete }) {
   const level = LEVELS[number - 1];
   const boss = level.kind === 'boss';
   const [faults, setFaults] = useState(0);
@@ -54,11 +64,30 @@ export function LevelPage({ number, progress, dev, gems, spend, buzz, go, onComp
   const [poor, setPoor] = useState(0);
   const [asked, setAsked] = useState(false); // المقطع وصل لوقت السؤال
   const [answered, setAnswered] = useState(false);
+  const [arrived, setArrived] = useState(() => Boolean(filmOf(level.steps?.[0] ?? level))); // السؤال بطلع لما يوصل اللاعب مكانه
   const timer = useRef();
+
+  // لو تعلّق الرسم لأي سبب، السؤال بطلع لحاله
+  useEffect(() => {
+    const late = setTimeout(() => setArrived(true), 4500);
+    return () => clearTimeout(late);
+  }, []);
 
   useEffect(() => () => {
     clearTimeout(timer.current);
     stopClip();
+  }, []);
+
+  // أرض الخلفية بتمشي مع مكان رجلين اللاعب، مهما كان طول الأجوبة
+  const page = useRef(null);
+  const stage = useRef(null);
+  useLayoutEffect(() => {
+    const fit = () => page.current.style.setProperty('--ground', `${stage.current.getBoundingClientRect().bottom - page.current.getBoundingClientRect().top}px`);
+    fit();
+    const watch = new ResizeObserver(fit);
+    watch.observe(stage.current);
+    watch.observe(page.current);
+    return () => watch.disconnect();
   }, []);
 
   const miss = (cost = 1) => {
@@ -132,7 +161,7 @@ export function LevelPage({ number, progress, dev, gems, spend, buzz, go, onComp
   const scene = level.steps?.[step];
   const film = filmOf(scene ?? level);
   const watching = Boolean(film) && !asked; // السؤال والأجوبة بطلعوا بس لما يوقف المقطع
-  const question = round?.q ?? scene?.q ?? level.q;
+  const question = round?.q ?? scene?.q ?? level.statements?.[step].text ?? level.q;
 
   const stepSolved = () => {
     sfx('good');
@@ -140,56 +169,56 @@ export function LevelPage({ number, progress, dev, gems, spend, buzz, go, onComp
     else timer.current = setTimeout(nextStep, 800);
   };
 
-  return (
-    <main className="level" style={{ '--c': WORLDS[worldOf(number)].color }}>
-      <TopBar title={boss ? 'الزعيم' : `المرحلة ${number}`} gems={gems} button="back" buttonLabel="رجوع للمراحل" onButton={() => go('map')} />
+  const bubble = result
+    ? <><b>{PRAISE[result.stars - 1]}</b>{winWords(level) && <p>{winWords(level)}</p>}</>
+    : watching
+      ? <h2>ركّز منيح...</h2>
+      : level.hints
+        ? <ul>{level.hints.map((hint) => <li key={hint}>{hint}</li>)}</ul>
+        : <h2>{question}</h2>;
 
-      <div className={`level-body board-${level.kind}${watching ? ' watching' : ''}`}>
-        <section className={`panel${film ? ' panel-film' : ''}`}>
-          {scene && level.steps.length > 1 && <b className="step-count" dir="ltr">{step + 1} / {level.steps.length}</b>}
-          {film ? (
-            <>
-              <div className="clip-head"><span className="chip"><Icon name={badgeOf(level).icon} size={18} />{badgeOf(level).label}</span></div>
-              <Clip key={step} film={film} answered={answered} onAsk={() => setAsked(true)} onRevealed={nextStep} />
-              {watching && <p className="clip-tip">ركّز منيح... 👀</p>}
-            </>
-          ) : <Scene level={level} art={round?.art ?? level.statements?.[step].art} solved={solved} misses={misses} />}
-          {boss && (
-            <div className="boss-bar">
-              <span>{step + 1} من {level.rounds.length}</span>
-              <div><i key={`${attempt}-${step}`} style={{ animationPlayState: busy ? 'paused' : 'running' }} onAnimationEnd={bossMiss} /></div>
-            </div>
-          )}
-          {!watching && (level.hints
-            ? <ul className="hints">{level.hints.map((hint) => <li key={hint}>{hint}</li>)}</ul>
-            : <h2 className="question">{question}</h2>)}
+  return (
+    <main ref={page} className={`level world-${worldOf(number)}`}>
+      <img className="level-bg" src={`/art/bg-${level.bg ?? 'forest'}.webp`} alt="" draggable="false" />
+      {result && <Confetti />}
+      <TopBar title={boss ? 'الزعيم' : `المرحلة ${number}`} gems={gems} button="back" buttonLabel="رجوع للخريطة" onButton={() => go('map')} />
+
+      <div className={`level-body board-${level.kind}${watching ? ' watching' : ''}${arrived ? '' : ' arriving'}${result ? ' won' : ''}`}>
+        <section className={`stage${film && !result ? ' stage-film' : ''}`} ref={stage}>
+          {result && <WinStars stars={result.stars} />}
+          {film && !result && <Clip key={step} film={film} answered={answered} onAsk={() => setAsked(true)} onRevealed={nextStep} />}
+          <div className="bubble" key={result ? 'win' : `${step}${watching}`}>
+            {scene && level.steps.length > 1 && !result && <small className="step-count" dir="ltr">{step + 1} / {level.steps.length}</small>}
+            {boss && !result && (
+              <div className="boss-bar">
+                <span>{step + 1} من {level.rounds.length}</span>
+                <div><i key={`${attempt}-${step}`} style={{ animationPlayState: busy || !arrived ? 'paused' : 'running' }} onAnimationEnd={bossMiss} /></div>
+              </div>
+            )}
+            {bubble}
+          </div>
+          {(!film || result) && <Scene level={level} art={round?.art ?? level.statements?.[step].art} solved={solved} misses={misses} step={step} enter={ENTER[level.bg] ?? 'enter'} arrived={arrived} onArrive={setArrived} />}
         </section>
 
-        {scene ? (
-          <div className="answers" inert={watching || answered} key={step}>
+        {result ? (
+          <WinPanel number={number} result={result} go={go} onNext={onNext} />
+        ) : scene ? (
+          <div className="answers" inert={watching || answered || !arrived} key={step}>
             <ChoiceBoard level={scene} seed={number * 10 + step} pay={pay} onSolved={stepSolved} onMiss={miss} />
           </div>
         ) : boss ? (
-          <div className="answers">
+          <div className="answers" inert={!arrived}>
             <ChoiceBoard key={`${attempt}-${step}`} level={round} seed={number * 10 + step + attempt} onSolved={bossHit} onMiss={bossMiss} />
           </div>
         ) : (
-          <div className="answers" inert={watching}>
-            <Board level={level} seed={number} step={step} setStep={setStep} pay={pay} onSolved={win} onMiss={miss} onFault={() => setFaults((f) => f + 1)} />
+          <div className="answers" inert={watching || !arrived}>
+            <Board key={String(arrived)} level={level} seed={number} step={step} setStep={setStep} pay={pay} onSolved={win} onMiss={miss} onFault={() => setFaults((f) => f + 1)} />
           </div>
         )}
       </div>
 
       {dev && <DevBar number={number} go={go} onSkip={skip} />}
       {poor > 0 && <div key={poor} className="toast" role="status">معك {gems} زمردة، مش كافي</div>}
-      {result && (
-        <WinSheet
-          number={number}
-          level={level}
-          result={result}
-          go={go}
-        />
-      )}
     </main>
   );
 }
