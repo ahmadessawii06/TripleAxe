@@ -1,10 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './game/game.css'
-import GameApp from './game/GameApp.jsx'
+import Root from './game/Root.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <GameApp />
+    <Root />
   </StrictMode>,
 )

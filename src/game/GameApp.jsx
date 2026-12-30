@@ -7,17 +7,14 @@ import { LevelPage } from './LevelPage';
 import { RankPage } from './RankPage';
 import { SettingsSheet } from './SettingsSheet';
 import { LEVELS } from './levels';
-import { dayOf, freshProgress, loadDevMode, loadProgress, saveDevMode, saveProgress, wantsMotion } from './progress';
+import { dayOf, freshProgress, loadDevMode, saveDevMode, wantsMotion } from './progress';
+import { useAccount } from './useAccount';
 import { setSoundEnabled, sfx, stopClip } from './sfx';
 
 const readRoute = () => window.location.hash.slice(1) || 'home';
 
-export default function GameApp() {
-  const [progress, setProgress] = useState(() => {
-    const saved = loadProgress();
-    setSoundEnabled(saved.sound);
-    return saved;
-  });
+export function GameApp({ player, onSignedOut, onSwitch }) {
+  const { progress, setProgress, reset, send, offline } = useAccount(player, onSignedOut);
   const [dev, setDev] = useState(loadDevMode); // كل المراحل مفتوحة، وولا إشي بنحفظ بالتقدم
   const [route, setRoute] = useState(readRoute);
   const [hub, setHub] = useState('home'); // لوين بنرجع من الألبوم والترتيب
@@ -34,7 +31,7 @@ export default function GameApp() {
     return () => window.removeEventListener('hashchange', onChange);
   }, []);
 
-  useEffect(() => void saveProgress(progress), [progress]);
+  useEffect(() => setSoundEnabled(progress.sound), [progress.sound]);
 
   // قبل ما أحمد يظهر، عشان يعرف يتحرك أو يضل واقف
   const motion = wantsMotion(progress);
@@ -115,6 +112,7 @@ export default function GameApp() {
     page = (
       <LevelPage
         key={level}
+        player={player}
         progress={progress}
         number={level}
         dev={dev}
@@ -130,11 +128,11 @@ export default function GameApp() {
       />
     );
   } else if (route === 'map' || wanted) {
-    page = <MapPage progress={progress} dev={dev} hop={hop} go={go} onArrive={(n) => { setHop(null); show(`level-${n}`); }} />;
+    page = <MapPage player={player} progress={progress} dev={dev} hop={hop} go={go} onArrive={(n) => { setHop(null); show(`level-${n}`); }} />;
   } else if (route === 'album') {
     page = <AlbumPage progress={progress} dev={dev} onBack={() => go(hub)} />;
   } else if (route === 'rank') {
-    page = <RankPage progress={progress} onBack={() => go(hub)} />;
+    page = <RankPage player={player} progress={progress} offline={offline} onBack={() => go(hub)} />;
   } else {
     page = <HomePage progress={progress} gift={progress.gift !== today} onGift={openGift} go={go} onSettings={openSettings} />;
   }
@@ -145,6 +143,12 @@ export default function GameApp() {
       {gotGift > 0 && route === 'home' && <div key={gotGift} className="toast toast-gift" role="status">+30 زمردة هدية اليوم</div>}
       {settingsOpen && (
         <SettingsSheet
+          player={player}
+          offline={offline}
+          onSwitch={async () => {
+            await send();
+            onSwitch();
+          }}
           progress={progress}
           onChange={update}
           dev={dev}
@@ -152,7 +156,7 @@ export default function GameApp() {
             saveDevMode(!dev);
             setDev(!dev);
           }}
-          onReset={() => setProgress((p) => freshProgress(p))}
+          onReset={() => (player ? reset() : setProgress((p) => freshProgress(p)))}
           onClose={() => {
             sfx('button');
             setSettingsOpen(false);

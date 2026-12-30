@@ -83,6 +83,3 @@ export function retireOld() {
 export const wantsMotion = (progress) => progress.motion ?? !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const freshProgress = (keep) => ({ ...FRESH, gift: keep.gift, name: keep.name, sound: keep.sound, vibrate: keep.vibrate, motion: keep.motion });
-
-export const loadProgress = loadLocal;
-export const saveProgress = (progress) => write(KEY, progress);
