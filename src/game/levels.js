@@ -92,7 +92,7 @@ const WORLD1 = [
   { kind: 'memory', bg: 'cave', art: ['i:diamond', 'i:emerald', 'i:redstone'], q: 'لاقي كل زوجين', cards: ['i:diamond', 'i:emerald', 'i:redstone', 'i:lapis_lazuli', 'i:quartz', 'i:amethyst_shard'] },
   { kind: 'number', bg: 'deepdark', art: ['m:warden'], q: 'كم نقطة صحة عند الواردن؟ (اللاعب عنده 20)', answer: 500, why: 'يعني 250 قلب، أقوى من التنين!' },
   { kind: 'pics', bg: 'nether', art: ['i:lava_bucket'], q: 'مين فيهم بتركبه وبتمشي فوق اللافا؟', options: ['m:strider', 'm:magma_cube', 'm:blaze', 'm:piglin'] },
-  { kind: 'letters', badge: 'tube', bg: 'forest', icon: 'face', q: 'وجهه كان سر لسنين، وأصحابه بلاحقوه وهو بحاول يخلّص اللعبة', answer: 'دريم', why: 'صاحب سلسلة Minecraft Manhunt' },
+  { art: ['i:ender_eye', 'i:diamond_sword'], kind: 'letters', badge: 'tube', bg: 'forest', icon: 'face', q: 'وجهه كان سر لسنين، وأصحابه بلاحقوه وهو بحاول يخلّص اللعبة', answer: 'دريم', why: 'صاحب سلسلة Minecraft Manhunt' },
   { kind: 'order', bg: 'deepdark', art: ['i:golden_apple'], q: 'رتّبهم من الأكثر صحة للأقل', items: ['m:warden', 'm:ravager', 'm:enderman', 'm:creeper'], why: '500 ثم 100 ثم 40 ثم 20' },
   { kind: 'letters', bg: 'ocean', zoom: 't:sponge', q: 'هاد البلوك بشفط المي، شو اسمه؟', answer: 'اسفنج', solvedArt: ['b:sponge'], why: 'بتلاقيه بمعابد المحيط' },
   { kind: 'multi', bg: 'end', art: ['i:ender_eye'], q: 'شو بنحتاج عشان نصنع عين الإندر؟', right: ['i:ender_pearl', 'i:blaze_powder'], wrong: ['i:ghast_tear', 'i:glowstone_dust', 'i:slime_ball', 'i:emerald'] },
@@ -126,7 +126,7 @@ const WORLD1 = [
     why: 'أول قاعدة بماينكرافت: لا تحفر تحت رجليك!',
   },
   {
-    kind: 'clips', badge: 'tube', bg: 'forest', icon: 'face',
+    art: ['i:emerald'], kind: 'clips', badge: 'tube', bg: 'forest', icon: 'face',
     steps: [
       { who: 'syrking', q: 'وصف قناته: «اشترك وبتربح غسالة أوتوماتيك» 😂 مين؟', options: ['الملك السوري', 'صهيب', 'سبيد', 'عبادي'] },
       { who: 'mustafa', q: 'عنده سلسلة «انفنتي كرافت»، وقناته فوق الـ13 مليون. مين؟', options: ['مصطفى جيم اوفر', 'ذياب', 'فراس', 'يوري'] },
@@ -134,7 +134,7 @@ const WORLD1 = [
     ],
   },
   { kind: 'words', bg: 'library', art: ['i:book'], q: 'لاقي أسماء الصور بين الحروف', words: [['كريبر', 'm:creeper'], ['خنزير', 'm:pig'], ['زمرد', 'i:emerald'], ['قوس', 'i:bow']] },
-  { kind: 'letters', badge: 'tube', who: 'suhaib', bg: 'desert', icon: 'face', q: 'لعب ماين كرافت والعالم كله عملاق، وعمل «سنارة الغش». مين؟', answer: 'صهيب' },
+  { art: ['i:string', 'i:stick'], kind: 'letters', badge: 'tube', who: 'suhaib', bg: 'desert', icon: 'face', q: 'لعب ماين كرافت والعالم كله عملاق، وعمل «سنارة الغش». مين؟', answer: 'صهيب' },
   { kind: 'mine', bg: 'cave', art: ['b:diamond_ore', 'i:iron_pickaxe'], q: 'كسّر الدايموند بسرعة!', goal: 18 },
   {
     kind: 'clips', bg: 'nether', art: ['i:lava_bucket'],
@@ -161,7 +161,7 @@ const WORLD1 = [
   },
   { kind: 'bridge', bg: 'nether', art: ['i:lava_bucket'], q: 'اعبر بحر اللافا' },
 
-  { kind: 'letters', badge: 'tube', who: 'otaku', bg: 'forest', icon: 'face', q: '«بحب ماين كرافت وهدفي أرسملك البسمة». مين؟ أول حرفين علينا!', answer: 'أوتاكو', given: 2 },
+  { art: ['i:painting'], kind: 'letters', badge: 'tube', who: 'otaku', bg: 'forest', icon: 'face', q: '«بحب ماين كرافت وهدفي أرسملك البسمة». مين؟ أول حرفين علينا!', answer: 'أوتاكو', given: 2 },
   { kind: 'craft', bg: 'end', art: ['b:beacon'], q: 'اصنع البيكون', grid: [GLASS, GLASS, GLASS, GLASS, 'i:nether_star', GLASS, OBSIDIAN, OBSIDIAN, OBSIDIAN], extra: ['i:diamond', 'i:emerald'] },
   { kind: 'odd', bg: 'cave', art: ['i:spyglass'], q: 'وين البلوكة المختلفة؟', rounds: [[4, 't:stone_bricks', 't:cracked_stone_bricks'], [5, 't:gold_ore', 't:iron_ore'], [5, 't:sand', 't:sandstone_top'], [6, 't:obsidian', 't:crying_obsidian'], [6, 't:blackstone', 't:cobbled_deepslate']] },
   {

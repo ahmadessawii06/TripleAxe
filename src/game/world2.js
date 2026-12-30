@@ -16,8 +16,8 @@ export const WORLD2 = [
     ],
     why: 'التوتم بنقذك بس إذا كان بإيدك',
   },
-  { kind: 'letters', badge: 'tube', who: 'speed', bg: 'forest', icon: 'face', q: '«إنت مو مشترك عادي، إنت أخ وصديق». مين صاحب القناة؟', answer: 'سبيد' },
-  { kind: 'peek', icon: 'question', bg: 'nether', q: 'مين مخبّى ورا البلوكات؟', image: '/art/m-strider.webp', options: ['سترايدر', 'ماغما كيوب', 'بيجلن', 'غاست'] },
+  { art: ['i:diamond'], kind: 'letters', badge: 'tube', who: 'speed', bg: 'forest', icon: 'face', q: '«إنت مو مشترك عادي، إنت أخ وصديق». مين صاحب القناة؟', answer: 'سبيد' },
+  { art: ['i:spyglass'], kind: 'peek', icon: 'question', bg: 'nether', q: 'مين مخبّى ورا البلوكات؟', image: '/art/m-strider.webp', options: ['سترايدر', 'ماغما كيوب', 'بيجلن', 'غاست'] },
   { kind: 'number', bg: 'smithy', art: ['i:iron_helmet', 'i:iron_chestplate', 'i:iron_leggings', 'i:iron_boots'], q: 'كم سبيكة حديد بدك لدرع كامل؟', answer: 24, why: '5 + 8 + 7 + 4' },
   { kind: 'choice', bg: 'end', zoom: 't:end_stone', q: 'قرّبنا الصورة كثير.. شو هاد البلوك؟', options: ['حجر الإند', 'رمل', 'حجر رملي', 'إسفنج'], solvedArt: ['b:end_stone'] },
   { kind: 'puzzle', spin: true, bg: 'cave', q: 'كل قطعة ملفوفة، رجّعها لوضعها', image: pic('icons'), size: 4 },
@@ -25,7 +25,7 @@ export const WORLD2 = [
   { kind: 'mine', bg: 'cave', art: ['b:diamond_ore', 'i:diamond_pickaxe'], q: 'كسّر الدايموند، أسرع هالمرة!', goal: 22 },
 
   {
-    kind: 'clips', badge: 'tube', bg: 'library', icon: 'face',
+    art: ['i:book'], kind: 'clips', badge: 'tube', bg: 'library', icon: 'face',
     steps: [
       { who: 'abadi', q: 'مين عمل فيديو «كل الأفكار اللي لعبة ماين كرافت رفضتها»؟', options: ['عبادي', 'صهيب', 'رحومي', 'الملك السوري'] },
       { who: 'ury', q: 'وصف قناته: «شخص يفكّر أكثر من اللازم». مين؟', options: ['يوري', 'سبيد', 'أوتاكو', 'ذياب'] },
@@ -46,10 +46,10 @@ export const WORLD2 = [
   { kind: 'number', bg: 'forest', art: ['b:dirt', 'i:filled_map'], q: 'كم بلوك عرض الـChunk الواحد؟', answer: 16 },
   { kind: 'simon', bg: 'smithy', art: ['b:note_block'], q: 'لحن أطول.. ركّز!', length: 7 },
   { kind: 'craft', bg: 'library', art: ['i:crossbow_standby'], q: 'اصنع القوس الآلي (Crossbow)', grid: [STICK, 'i:iron_ingot', STICK, 'i:string', 'i:tripwire_hook', 'i:string', _, STICK, _], extra: ['i:redstone', PLANK] },
-  { kind: 'words', badge: 'names', bg: 'forest', icon: 'face', q: 'لاقي أسماء اليوتيوبرز', words: [['سبيد'], ['ذياب'], ['رحومي'], ['فراس']] },
+  { art: ['i:filled_map'], kind: 'words', badge: 'names', bg: 'forest', icon: 'face', q: 'لاقي أسماء اليوتيوبرز', words: [['سبيد'], ['ذياب'], ['رحومي'], ['فراس']] },
   { kind: 'multi', bg: 'forest', art: ['i:bone'], q: 'مين فيهم فيك تروّضه ويصير إلك؟', right: ['m:wolf', 'm:cat', 'm:parrot', 'm:horse'], wrong: ['m:panda', 'm:polar_bear'] },
 
-  { kind: 'peek', icon: 'question', bg: 'snow', q: 'مين مخبّى ورا البلوكات؟', image: '/art/m-goat.webp', options: ['ماعز', 'دب قطبي', 'حصان', 'ذئب'] },
+  { art: ['i:spyglass'], kind: 'peek', icon: 'question', bg: 'snow', q: 'مين مخبّى ورا البلوكات؟', image: '/art/m-goat.webp', options: ['ماعز', 'دب قطبي', 'حصان', 'ذئب'] },
   {
     kind: 'clips', bg: 'forest', art: ['m:cat'],
     steps: [
@@ -63,7 +63,7 @@ export const WORLD2 = [
   { kind: 'match', bg: 'nether', art: ['i:brewing_stand'], q: 'كل مكوّن شو بعمل بالجرعة؟', pairs: [['i:sugar', 'سرعة'], ['i:magma_cream', 'ضد النار'], ['i:golden_carrot', 'رؤية ليلية'], ['i:blaze_powder', 'قوة']] },
   { kind: 'bridge', bg: 'nether', art: ['i:lava_bucket'], q: 'جسر جديد، طريق جديد!' },
   { kind: 'letters', badge: 'boss_who', bg: 'nether', art: ['m:ghast'], shadow: true, hints: ['صوتي زي بكاء القطط', 'فيك ترجّع ضربتي عليّ', 'دمعتي بتنفع للجرعات'], answer: 'غاست' },
-  { kind: 'letters', badge: 'tube', who: 'rahumi', bg: 'desert', icon: 'face', q: 'عمل مع أوتاكو تحدي الشاورما وسباق أغنى واحد بالعالم. مين؟', answer: 'رحومي' },
+  { art: ['i:bread','i:cooked_beef'], kind: 'letters', badge: 'tube', who: 'rahumi', bg: 'desert', icon: 'face', q: 'عمل مع أوتاكو تحدي الشاورما وسباق أغنى واحد بالعالم. مين؟', answer: 'رحومي' },
   { kind: 'puzzle', bg: 'end', q: 'ركّب عالم الإند', image: pic('endworld'), size: 4 },
 
   { kind: 'multi', bg: 'library', art: ['i:enchanted_book'], q: 'شو بنحتاج عشان نصنع طاولة التسحير؟', right: ['i:book', 'i:diamond', 'b:obsidian'], wrong: ['i:lapis_lazuli', 'i:emerald', 'i:paper'] },
@@ -81,13 +81,13 @@ export const WORLD2 = [
   { kind: 'choice', bg: 'end', art: ['m:enderman'], q: 'شو بتلبس عشان تطلع بعيون الاندرمان وما يهاجمك؟', options: ['يقطينة محفورة', 'خوذة نذرايت', 'راس كريبر', 'خوذة سلحفاة'] },
   { kind: 'puzzle', spin: true, bg: 'ocean', q: 'رجّع كل قطعة لوضعها', image: pic('ocean'), size: 4 },
   {
-    kind: 'match', badge: 'tube', bg: 'library', icon: 'face', q: 'كل يوتيوبر شو عمل؟',
+    art: ['b:note_block'], kind: 'match', badge: 'tube', bg: 'library', icon: 'face', q: 'كل يوتيوبر شو عمل؟',
     pairs: [['الملك السوري', 'ماين كرافت بأوامر الصوت'], ['باس ستوب', 'تحدي السحب بكلاش رويال'], ['سلار الكركي', 'سلسلة ميمز م.م.م'], ['مرتضى رضاوي', 'أرخص وأغلى مطعم ببغداد']],
   },
   { kind: 'craft', bg: 'library', art: ['b:bookshelf'], q: 'اصنع رف الكتب', grid: [PLANK, PLANK, PLANK, 'i:book', 'i:book', 'i:book', PLANK, PLANK, PLANK], extra: ['i:paper', STICK] },
   { kind: 'choice', bg: 'deepdark', zoom: 't:sculk', q: 'قرّبنا الصورة كثير.. وين بتلاقي هاد البلوك؟', options: ['بالمدينة القديمة', 'بمدينة الإند', 'بمعبد المحيط', 'بقلعة النذر'], solvedArt: ['b:sculk'], why: 'هاد السكالك، بيته الـDeep Dark' },
   { kind: 'catch', bg: 'forest', art: ['i:chest_minecart', 'i:emerald'], q: 'زمرد أكثر، وTNT أكثر!', goal: 26 },
-  { kind: 'peek', icon: 'question', bg: 'deepdark', q: 'مين مخبّى ورا البلوكات؟', image: '/art/m-warden.webp', options: ['واردن', 'ويذر سكيلتون', 'غريق', 'اندرمان'] },
+  { art: ['i:spyglass'], kind: 'peek', icon: 'question', bg: 'deepdark', q: 'مين مخبّى ورا البلوكات؟', image: '/art/m-warden.webp', options: ['واردن', 'ويذر سكيلتون', 'غريق', 'اندرمان'] },
 
   { kind: 'clips', badge: 'die', bg: 'nether', art: ['i:ender_pearl'], steps: [{ film: 'pearl', q: 'رمى لؤلؤة إندر ونطّ فوق اللافا! بموت ولا بنجو؟', options: ['بنجو', 'بموت'] }], why: 'وصلت اللؤلؤة قبل ما يوقع، فنقلته معها' },
   { kind: 'puzzle', bg: 'snow', q: 'ركّب عالم الثلج', image: pic('snow'), size: 4 },
