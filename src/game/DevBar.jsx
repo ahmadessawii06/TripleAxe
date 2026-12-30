@@ -1,7 +1,19 @@
+import { useEffect } from 'react';
 import { LEVELS, badgeOf } from './levels';
 
-// شريط المطوّر تحت كل مرحلة: تنقّل وتخطّي بدون حل
+// شريط المطوّر تحت كل مرحلة: تنقّل وتخطّي بدون حل. الأسهم بالكيبورد زي مكان الأزرار: يسار = التالية، يمين = السابقة
 export function DevBar({ number, go, onSkip }) {
+  useEffect(() => {
+    const onKey = (e) => {
+      const to = number + ({ ArrowLeft: 1, ArrowRight: -1 }[e.key] ?? 0);
+      if (to === number || to < 1 || to > LEVELS.length || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+      e.preventDefault();
+      go(`level-${to}`);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [number, go]);
+
   return (
     <nav className="dev-bar" aria-label="أدوات المطوّر">
       <button disabled={number === 1} onClick={() => go(`level-${number - 1}`)}>السابقة</button>
