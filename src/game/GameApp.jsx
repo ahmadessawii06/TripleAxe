@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { HomePage } from './HomePage';
 import { MapPage } from './MapPage';
 import { AlbumPage } from './AlbumPage';
@@ -6,7 +7,7 @@ import { LevelPage } from './LevelPage';
 import { RankPage } from './RankPage';
 import { SettingsSheet } from './SettingsSheet';
 import { LEVELS } from './levels';
-import { freshProgress, loadDevMode, loadProgress, saveDevMode, saveProgress } from './progress';
+import { freshProgress, loadDevMode, loadProgress, saveDevMode, saveProgress, wantsMotion } from './progress';
 import { setSoundEnabled, sfx, stopClip } from './sfx';
 
 const readRoute = () => window.location.hash.slice(1) || 'home';
@@ -19,6 +20,8 @@ export default function GameApp() {
   });
   const [dev, setDev] = useState(loadDevMode); // كل المراحل مفتوحة، وولا إشي بنحفظ بالتقدم
   const [route, setRoute] = useState(readRoute);
+  const [hub, setHub] = useState('home'); // لوين بنرجع من الألبوم والترتيب
+  const [hop, setHop] = useState(null); // المرحلة اللي اللاعب بنط منها
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   // الشاشة محفوظة بالرابط، فزر الرجوع بالتلفون بشتغل زي التطبيق
@@ -33,9 +36,29 @@ export default function GameApp() {
 
   useEffect(() => saveProgress(progress), [progress]);
 
+  // قبل ما أحمد يظهر، عشان يعرف يتحرك أو يضل واقف
+  const motion = wantsMotion(progress);
+  useLayoutEffect(() => {
+    document.documentElement.dataset.motion = motion ? 'full' : 'less';
+  }, [motion]);
+
+  // الانتقال: المرحلة بتنفتح من حجرها على الخريطة، والباقي بيدوب ببعضه
+  const show = (to) => {
+    const change = () => {
+      stopClip();
+      window.location.hash = to;
+      flushSync(() => setRoute(to));
+    };
+    document.documentElement.dataset.move = to.startsWith('level') ? 'enter' : 'fade';
+    // كبسات ورا بعض بتلغي الانتقال اللي قبل، وهاد عادي
+    if (document.startViewTransition) document.startViewTransition(change).ready.catch(() => {});
+    else change();
+  };
   const go = (to) => {
     sfx('button');
-    window.location.hash = to;
+    setHop(null);
+    if (route === 'home' || route === 'map') setHub(route);
+    show(to);
   };
 
   const update = (changes) => {
@@ -99,15 +122,19 @@ export default function GameApp() {
         spend={spend}
         buzz={buzz}
         go={go}
+        onNext={() => {
+          setHop(level);
+          show('map');
+        }}
         onComplete={(stars) => completeLevel(level, stars)}
       />
     );
   } else if (route === 'map' || wanted) {
-    page = <MapPage progress={progress} dev={dev} go={go} onSettings={openSettings} />;
+    page = <MapPage progress={progress} dev={dev} hop={hop} go={go} onArrive={(n) => { setHop(null); show(`level-${n}`); }} />;
   } else if (route === 'album') {
-    page = <AlbumPage progress={progress} dev={dev} go={go} onSettings={openSettings} />;
+    page = <AlbumPage progress={progress} dev={dev} onBack={() => go(hub)} />;
   } else if (route === 'rank') {
-    page = <RankPage progress={progress} go={go} />;
+    page = <RankPage progress={progress} onBack={() => go(hub)} />;
   } else {
     page = <HomePage progress={progress} gift={progress.gift !== today} onGift={openGift} go={go} onSettings={openSettings} />;
   }
@@ -115,7 +142,7 @@ export default function GameApp() {
   return (
     <div className="app">
       {page}
-      {gotGift > 0 && route === 'home' && <div key={gotGift} className="toast toast-gift" role="status">+30 زمردة هدية اليوم 🎁</div>}
+      {gotGift > 0 && route === 'home' && <div key={gotGift} className="toast toast-gift" role="status">+30 زمردة هدية اليوم</div>}
       {settingsOpen && (
         <SettingsSheet
           progress={progress}
