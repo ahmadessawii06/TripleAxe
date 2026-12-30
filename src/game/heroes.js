@@ -4,3 +4,4 @@ export const HEROES = [
   { id: 'ahmad', name: 'أحمد', skin: { slim: true, cosmetics: true } },
   { id: 'akram', name: 'أكرم', skin: { ball: true } },
 ];
+export const nameOfHero = (id) => HEROES.find((h) => h.id === id)?.name ?? '';

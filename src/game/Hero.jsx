@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createHero } from './heroEngine';
-import { HEROES } from './heroes';
+import { HEROES, nameOfHero } from './heroes';
 import { sfx } from './sfx';
 
 // الشخصية الحية (أحمد إذا ما حددنا). loop: حالته الدايمة (idle / happy / walk). play: حركة أو أكثر ورا بعض، وبتنعاد كل ما يتغير cue
@@ -42,6 +42,6 @@ export function Hero({ id = 'ahmad', loop = 'idle', play, cue, yaw = -0.45, clas
     hero.current?.poke();
   };
   return tappable
-    ? <button ref={box} type="button" className={`hero ${className}`} aria-label="أحمد" onClick={tap} />
+    ? <button ref={box} type="button" className={`hero ${className}`} aria-label={nameOfHero(id)} onClick={tap} />
     : <span ref={box} className={`hero ${className}`} aria-hidden="true" />;
 }
