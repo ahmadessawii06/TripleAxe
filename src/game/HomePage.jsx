@@ -1,32 +1,22 @@
+import { Dock, Gems } from './Bars';
 import { Icon } from './Icon';
-import { LEVELS } from './levels';
 
 export function HomePage({ progress, gift, onGift, go, onSettings }) {
-  const finished = progress.level > LEVELS.length;
-  const label = finished ? 'المراحل' : progress.level === 1 ? 'ابدأ اللعب' : `المرحلة ${progress.level}`;
-
   return (
     <main className="home">
-      <div className="home-stage">
-        <img className="home-art" src="/game/home.webp" alt="" />
-        <h1 className="sr-only">منجم الكلمات، لعبة الفأس الثلاثي</h1>
-        <button className="neon neon-green home-play" onClick={() => go(finished ? 'map' : `level-${progress.level}`)}>
-          <Icon name="play" size={44} />
-          <span>{label}</span>
-        </button>
-        <button className={`home-gift${gift ? ' home-gift-ready' : ''}`} onClick={onGift} aria-label={gift ? 'افتح هدية اليوم' : 'هدية اليوم انفتحت'}>
-          <img src="/art/b-chest.webp" alt="" />
-          <span>{gift ? 'هديتك!' : 'بكرا هدية'}</span>
-        </button>
-        <button className="neon neon-blue home-settings" onClick={onSettings}>
-          <Icon name="gear" size={38} />
-          <span>الإعدادات</span>
-        </button>
-        <button className="neon neon-purple home-rank" onClick={() => go('rank')}>
-          <img src="/game/trophy.webp" alt="" width="42" height="42" />
-          <span>التصنيفات</span>
-        </button>
-      </div>
+      <picture>
+        <source media="(max-height: 760px)" srcSet="/game/home-short.webp" />
+        <img className="home-art" src="/game/home.webp" alt="" draggable="false" />
+      </picture>
+      <header className="home-top">
+        <button className="icon-btn" onClick={onSettings} aria-label="الإعدادات"><Icon name="settings" size={22} /></button>
+        <div>
+          {gift && <button className="icon-btn home-gift" onClick={onGift} aria-label="افتح هدية اليوم"><Icon name="gift" size={22} /></button>}
+          <Gems count={progress.gems} />
+        </div>
+      </header>
+      <h1>الفأس الثلاثي</h1>
+      <Dock label={progress.level === 1 ? 'ابدأ' : 'العب'} onPlay={() => go('map')} go={go} />
     </main>
   );
 }
