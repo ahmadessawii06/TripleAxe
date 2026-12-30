@@ -7,7 +7,7 @@ import { LevelPage } from './LevelPage';
 import { RankPage } from './RankPage';
 import { SettingsSheet } from './SettingsSheet';
 import { LEVELS } from './levels';
-import { dayOf, freshProgress, loadDevMode, saveDevMode, wantsMotion } from './progress';
+import { canUseDev, dayOf, freshProgress, loadDevMode, saveDevMode, wantsMotion } from './progress';
 import { useAccount } from './useAccount';
 import { setSoundEnabled, sfx, stopClip } from './sfx';
 
@@ -15,7 +15,7 @@ const readRoute = () => window.location.hash.slice(1) || 'home';
 
 export function GameApp({ player, onSignedOut, onSwitch }) {
   const { progress, setProgress, reset, send, offline } = useAccount(player, onSignedOut);
-  const [dev, setDev] = useState(loadDevMode); // كل المراحل مفتوحة، وولا إشي بنحفظ بالتقدم
+  const [dev, setDev] = useState(() => canUseDev(player) && loadDevMode()); // كل المراحل مفتوحة، وولا إشي بنحفظ بالتقدم
   const [route, setRoute] = useState(readRoute);
   const [hub, setHub] = useState('home'); // لوين بنرجع من الألبوم والترتيب
   const [hop, setHop] = useState(null); // المرحلة اللي اللاعب بنط منها
@@ -153,6 +153,7 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
           onChange={update}
           dev={dev}
           onDev={() => {
+            if (!canUseDev(player)) return;
             saveDevMode(!dev);
             setDev(!dev);
           }}

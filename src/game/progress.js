@@ -1,11 +1,11 @@
 const KEY = 'tripleaxe-progress-v1';
 const DEV_KEY = 'tripleaxe-dev-mode';
 
-// مود المطوّر موجود بس لما نشغّل المشروع بـ npm run dev، وما بيطلع بالنسخة المنشورة
-export const DEV_AVAILABLE = import.meta.env.DEV;
+// أحمد بس بيقدر يفعّله. بدون حساب: بس على جهاز التطوير
+export const canUseDev = (player) => (player ? player === 'ahmad' : import.meta.env.DEV);
 export function loadDevMode() {
   try {
-    return DEV_AVAILABLE && localStorage.getItem(DEV_KEY) === '1';
+    return localStorage.getItem(DEV_KEY) === '1';
   } catch {
     return false;
   }

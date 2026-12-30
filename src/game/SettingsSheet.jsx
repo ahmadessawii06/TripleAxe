@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { nameOfHero } from './heroes';
-import { DEV_AVAILABLE, wantsMotion } from './progress';
+import { canUseDev, wantsMotion } from './progress';
 import { sfx } from './sfx';
 
 export function SettingsSheet({ player, offline, onSwitch, progress, dev, onDev, onChange, onReset, onClose }) {
@@ -27,8 +27,10 @@ export function SettingsSheet({ player, offline, onSwitch, progress, dev, onDev,
         <button className="switch" role="switch" aria-checked={progress.sound} onClick={() => toggle('sound')}>الأصوات<i /></button>
         <button className="switch" role="switch" aria-checked={progress.vibrate} onClick={() => toggle('vibrate')}>الاهتزاز<i /></button>
         <button className="switch" role="switch" aria-checked={wantsMotion(progress)} onClick={() => { onChange({ motion: !wantsMotion(progress) }); sfx('button'); }}>الحركات<i /></button>
-        {DEV_AVAILABLE && (
+        {canUseDev(player) ? (
           <button className="switch" role="switch" aria-checked={dev} onClick={() => { onDev(); sfx('button'); }}>مود المطوّر<i /></button>
+        ) : player && (
+          <button className="switch switch-locked" role="switch" aria-checked={false} aria-disabled="true" onClick={() => sfx('locked')}><span>مود المطوّر <small>لأحمد بس</small></span><i /></button>
         )}
         <button
           className="danger"

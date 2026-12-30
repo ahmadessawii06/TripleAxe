@@ -286,6 +286,9 @@ img, svg { display: block; flex: none; }
 .switch i::after { content: ''; display: block; width: 22px; height: 22px; background: #fff; transition: translate .25s var(--out); }
 .switch[aria-checked='true'] i { background: var(--leaf); }
 .switch[aria-checked='true'] i::after { translate: -26px; }
+.switch-locked { color: var(--soft); cursor: default; }
+.switch-locked small { margin-inline-start: 6px; font-size: 14px; font-weight: 500; }
+.switch-locked i { opacity: .45; }
 .danger { min-height: 46px; color: var(--bad); font-size: 15px; font-weight: 600; }
 
 /* الألبوم */
