@@ -90,6 +90,7 @@ function meshOf({ slim, plain, feathers, ball, cosmetics }) {
     });
   }
   if (ball) add('ball', () => box(data, [-2.5, -2.5, -2.5], [5, 5, 5], 0, () => [56, 0, 8, 8]));
+  add('cube', () => box(data, [-0.5, -0.5, -0.5], [1, 1, 1], 0, () => [0, 0, 0, 0])); // للغبار والشرار والظل
   if (feathers) add('feathers', () => wingFeathers(box, data));
   if (cosmetics) {
     const flat = () => [0, 0, 0, 0];
@@ -100,7 +101,6 @@ function meshOf({ slim, plain, feathers, ball, cosmetics }) {
     add('bones', () => wingBones(box, data));
     add('skin', () => [-0.12, 0.12].forEach((z) => wingSkin(data, ART.wing, z)));
     add('edge', () => [-0.2, 0.2].forEach((z) => wingSkin(data, ART.glow, z)));
-    add('cube', () => box(data, [-0.5, -0.5, -0.5], [1, 1, 1], 0, flat));
     add('tnt', () => [[-0.5, 1, 0, 0], [-0.5, 0, 0, 1], [0.5, 1, 1, 0], [0.5, 1, 1, 0], [-0.5, 0, 0, 1], [0.5, 0, 1, 1]].forEach(([x, y, u, v]) => data.push(x, y, 0, u, v, 0, 0, 1)));
     for (const [kind, { parts }] of Object.entries(MATES)) parts.forEach(([, , boxes], i) => add(`${kind}:${i}`, () => boxes.forEach((b) => solid(box, data, b))));
   }
