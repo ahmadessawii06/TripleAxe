@@ -24,7 +24,7 @@ img, svg { display: block; flex: none; }
 .app { position: relative; height: 100dvh; max-width: 480px; margin: auto; overflow: hidden; background: var(--page); container-type: size; }
 .app > main { position: absolute; inset: 0; display: flex; flex-direction: column; }
 
-.btn, .option, .pic, .match-card, .card, .tile, .note, .mob, .squad li, .game-start, .word-grid, .craft-grid, .number, .rank-row, .album-count, .field input, .toast, .peek, .puzzle, .odd, .bridge, .catch, .mob-big img { border-radius: 18px; }
+.btn, .option, .pic, .match-card, .card, .tile, .note, .mob, .squad li, .game-start, .word-grid, .craft-grid, .number, .rank-row, .album-count, .toast, .peek, .puzzle, .odd, .bridge, .catch, .mob-big img { border-radius: 18px; }
 .icon-btn, .gems, .item, .cell, .slot, .help, .word-list li, .rock, .plank, .mob img, .win-note, .clip-again, .pic .art, .match-card .art { border-radius: 13px; }
 .letter, .item .art, .card .art, .odd button, .peek-covers button { border-radius: 7px; }
 .sheet, .mob-big, .bubble { border-radius: 26px; }
@@ -95,6 +95,10 @@ img, svg { display: block; flex: none; }
 
 /* راس اللاعب من سكنه نفسه */
 .face, .map-friend i { flex: none; display: block; width: 48px; height: 48px; border-radius: 12px; background: var(--skin) -240px -48px / 384px, var(--skin) -48px -48px / 384px; image-rendering: pixelated; }
+.account { display: flex; align-items: center; gap: 12px; padding-bottom: 6px; }
+.account p { flex: 1; color: var(--soft); font-size: 14px; line-height: 1.35; }
+.account b { display: block; color: var(--ink); font-size: 20px; }
+.sheet .account .btn { width: auto; min-height: 48px; margin: 0; padding-inline: 16px; font-size: 16px; }
 
 /* الخريطة: الرسمة نفسها فيها الحجار، والأزرار بتقعد عليها */
 .map .topbar { position: absolute; inset: 0 0 auto; }
@@ -274,9 +278,6 @@ img, svg { display: block; flex: none; }
 .sheet { width: calc(100% - 20px); margin: 10px 10px calc(10px + env(safe-area-inset-bottom)); display: grid; gap: 10px; padding: 22px 18px 18px; background: var(--card); animation: lift .4s var(--out); }
 .sheet h2 { margin-bottom: 4px; font-size: 36px; text-align: center; }
 .sheet .btn { margin-top: 4px; }
-.field { display: grid; gap: 4px; font-weight: 600; }
-.field input { height: 52px; padding: 0 16px; border: 0; background: var(--page); font-weight: 600; user-select: text; }
-.field input::placeholder { color: var(--soft); }
 .switch { display: flex; align-items: center; justify-content: space-between; height: 50px; font-weight: 600; }
 .switch i { width: 58px; height: 32px; padding: 5px; background: #93a9b9; transition: background .2s; }
 .switch i::after { content: ''; display: block; width: 22px; height: 22px; background: #fff; transition: translate .25s var(--out); }
