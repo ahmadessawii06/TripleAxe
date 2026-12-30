@@ -1,4 +1,4 @@
-const COLORS = { w: '#fff', k: '#0a1210', y: '#ffd23f', Y: '#d9921a', c: '#5cecf0', C: '#23a6b5', b: '#a06a35', B: '#6b431d', r: '#ff5a5a', g: '#6fdc4a', G: '#2f8f37', n: '#3f9dff', s: '#d5dedb' };
+const COLORS = { w: 'currentColor', y: '#ffc531', Y: '#d08f1c', c: '#5cecf0', C: '#23a6b5', b: '#a06a35', B: '#6b431d', r: '#ff5a5a', g: '#6fdc4a', G: '#2f8f37', n: '#3f9dff', s: '#d5dedb' };
 
 const ART = {
   question: ['..wwwwww..', '.ww....ww.', '.......ww.', '......ww..', '....www...', '....ww....', '..........', '....ww....', '....ww....'],
@@ -14,28 +14,21 @@ const ART = {
   grid: ['www.ww.www', 'www.ww.www', 'www.ww.www', '..........', 'www.ww.www', 'www.ww.www', '..........', 'www.ww.www', 'www.ww.www', 'www.ww.www'],
   number: ['..ww..ww..', '..ww..ww..', 'wwwwwwwwww', '..ww..ww..', '..ww..ww..', 'wwwwwwwwww', '..ww..ww..', '..ww..ww..'],
   star: ['....yy....', '....yy....', '...yyyy...', 'yyyyyyyyyy', '.yyyyyyyy.', '..yyyyyy..', '..yyyyyy..', '.yyy..yyy.', '.yy....yy.'],
-  home: ['....ss....', '...ssss...', '..ssssss..', '.ssssssss.', 'ssssssssss', '.ssssssss.', '.sss..sss.', '.sss..sss.', '.sss..sss.'],
-  map: ['gggggyyggg', 'gngggyyggg', 'nnngggyggg', 'gnngyyyggg', 'ggggyggggg', 'gyyyyggnng', 'gyggggnnng', 'GGGGGGGGGG'],
+  home: ['....ww....', '...wwww...', '..wwwwww..', '.wwwwwwww.', 'wwwwwwwwww', '.wwwwwwww.', '.www..www.', '.www..www.', '.www..www.'],
+  map: ['.ww.......', '.wwwwwww..', '.wwwwwwwww', '.wwwwwwwww', '.wwwwwww..', '.ww.......', '.ww.......', '.ww.......', 'wwww......'],
+  album: ['..wwwwwwww', '..w......w', 'wwwwwwww.w', 'wwwwwwww.w', 'ww.ww.ww.w', 'wwwwwwww.w', 'w......w.w', 'ww....wwww', 'wwwwwwww..'],
+  rank: ['...wwww...', '...wwww...', '...wwww...', 'wwwwwww...', 'wwwwwww...', 'wwwwwwwwww', 'wwwwwwwwww', 'wwwwwwwwww', 'wwwwwwwwww'],
+  gift: ['.www..www.', '.w.wwww.w.', 'wwwwwwwwww', 'wwwwwwwwww', '..........', 'wwww..wwww', 'wwww..wwww', 'wwww..wwww', 'wwww..wwww'],
+  settings: ['..ww......', 'wwwwwwwwww', '..ww......', '......ww..', 'wwwwwwwwww', '......ww..', '...ww.....', 'wwwwwwwwww', '...ww.....'],
+  heart: ['.ww....ww.', 'wwww..wwww', 'wwwwwwwwww', 'wwwwwwwwww', '.wwwwwwww.', '..wwwwww..', '...wwww...', '....ww....'],
+  note: ['...wwwwwww', '...wwwwwww', '...ww...ww', '...ww...ww', '...ww...ww', '.wwww.wwww', 'wwwwwwwwww', 'wwww.wwww.', '.ww...ww..'],
+  play: ['.www......', '.wwwww....', '.wwwwwww..', '.wwwwwwwww', '.wwwwwwwww', '.wwwwwww..', '.wwwww....', '.www......'],
   trash: ['...wwww...', '.wwwwwwww.', '..........', '.wwwwwwww.', '.w.w..w.w.', '.w.w..w.w.', '.w.w..w.w.', '.w.w..w.w.', '.wwwwwwww.'],
   search: ['..wwww....', '.w....w...', 'w......w..', 'w......w..', 'w......w..', '.w....w...', '..wwwwww..', '......www.', '.......www', '........ww'],
   back: ['...ww.....', '...www....', '....www...', '.....www..', '......www.', '.....www..', '....www...', '...www....', '...ww.....'],
 };
 
-// أيقونات بأشكال مايلة، ما بتزبط على شبكة البكسل
-const SHAPES = {
-  play: <><path d="M2 1 9 5 2 9Z" fill="#ffd21f" stroke="#ffd21f" strokeLinejoin="round" /><path d="M2 5h7L2 9Z" fill="#e8a300" /></>,
-  gear: (
-    <g fill="none" stroke="#fff">
-      <circle cx="5" cy="5" r="2.5" strokeWidth="1.9" />
-      {[0, 45, 90, 135].map((a) => <path key={a} d="M5 .3v1.6M5 8.1v1.6" strokeWidth="1.9" transform={`rotate(${a} 5 5)`} />)}
-    </g>
-  ),
-};
-
 export function Icon({ name, size = 24, className = '' }) {
-  if (SHAPES[name]) {
-    return <svg className={className} width={size} height={size} viewBox="0 0 10 10" aria-hidden="true">{SHAPES[name]}</svg>;
-  }
   const rows = ART[name];
   return (
     <svg className={className} width={size} height={size} viewBox={`0 ${(rows.length - 10) / 2} 10 10`} shapeRendering="crispEdges" aria-hidden="true">
