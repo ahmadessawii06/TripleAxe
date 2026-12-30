@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { TabBar, TopBar } from './Bars';
+import { TopBar } from './Bars';
 import { CARDS, CARD_EVERY, cardsAt } from './album';
 import { artSrc, nameOf } from './levels';
 import { sfx } from './sfx';
 
-export function AlbumPage({ progress, dev, go, onSettings }) {
+export function AlbumPage({ progress, dev, onBack }) {
   const have = dev ? CARDS.length : cardsAt(progress.level);
   const [open, setOpen] = useState(null);
   const left = CARD_EVERY - ((progress.level - 1) % CARD_EVERY);
@@ -16,7 +16,7 @@ export function AlbumPage({ progress, dev, go, onSettings }) {
 
   return (
     <main className="album">
-      <TopBar title="الألبوم" gems={progress.gems} button="gear" buttonLabel="الإعدادات" onButton={onSettings} />
+      <TopBar title="الألبوم" gems={progress.gems} button="back" buttonLabel="رجوع" onButton={onBack} />
       <div className="album-body">
         <div className="album-count">
           <b>{have} من {CARDS.length}</b>
@@ -41,7 +41,6 @@ export function AlbumPage({ progress, dev, go, onSettings }) {
           </div>
         </div>
       )}
-      <TabBar active="album" go={go} />
     </main>
   );
 }
