@@ -1,8 +1,16 @@
+import dns from 'node:dns';
 import { MongoClient } from 'mongodb';
 
 export const PLAYERS = ['ahmad', 'akram', 'amer'];
 
+// في راوترات ما بتجاوب على عناوين mongodb+srv، وقتها بنسأل DNS عام (بس من جوا هالبرنامج)
+async function findable(uri) {
+  const host = /^mongodb\+srv:\/\/(?:[^@/]*@)?([^/?]+)/.exec(uri)?.[1];
+  if (!host) return;
+  await dns.promises.resolveSrv(`_mongodb._tcp.${host}`).catch(() => dns.setServers(['1.1.1.1', '8.8.8.8']));
+}
 async function connect(uri) {
+  await findable(uri);
   return new MongoClient(uri, { maxPoolSize: 5, serverSelectionTimeoutMS: 6000 }).connect();
 }
 
