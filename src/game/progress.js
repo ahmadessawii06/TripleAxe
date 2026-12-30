@@ -18,25 +18,71 @@ export function saveDevMode(on) {
   }
 }
 
-const FRESH = { level: 1, gems: 60, stars: {}, gift: '', name: '', sound: true, vibrate: true };
+export const FRESH = { level: 1, gems: 60, stars: {}, gift: '', name: '', sound: true, vibrate: true };
+const PLAYER_KEY = 'tripleaxe-player';
+const OLD_KEY = 'tripleaxe-progress-before-login'; // نسخة احتياط من التقدم القديم، ما بتنمسح
 
-export function loadProgress() {
+export const dayOf = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+const read = (key) => {
   try {
-    return { ...FRESH, ...JSON.parse(localStorage.getItem(KEY)) };
+    return JSON.parse(localStorage.getItem(key));
   } catch {
-    return { ...FRESH };
+    return null;
   }
+};
+const write = (key, value) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false; // التخزين مسكّر (تصفح خفي مثلاً)، بنكمل بدون حفظ
+  }
+};
+const remove = (key) => {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // ما في تخزين أصلاً
+  }
+};
+
+// التقدم اللي عالجهاز بدون حساب
+function loadLocal() {
+  const saved = { ...FRESH, ...read(KEY) };
+  // تاريخ الهدية كان ينحفظ كنص طويل
+  if (saved.gift && !/^\d{4}-/.test(saved.gift)) saved.gift = dayOf(new Date(saved.gift));
+  return saved;
+}
+export function oldProgress() {
+  const old = loadLocal();
+  return old.level > 1 || Object.keys(old.stars).length ? old : null;
 }
 
-export function saveProgress(progress) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(progress));
-  } catch {
-    // التخزين مسكّر (تصفح خفي مثلاً)، بنكمل بدون حفظ
-  }
+export const savedPlayer = () => read(PLAYER_KEY);
+export const savePlayer = (id) => (id ? write(PLAYER_KEY, id) : remove(PLAYER_KEY));
+
+const accountKey = (player) => `${KEY}-${player}`;
+export function loadAccount(player) {
+  return player ? read(accountKey(player)) : { progress: loadLocal() };
+}
+export const saveAccount = (player, account) => (player ? write(accountKey(player), account) : write(KEY, account.progress));
+
+// أول دخول عالجهاز: الإعدادات من الجهاز والتقدم من السيرفر
+export function newAccount(state) {
+  const { sound, vibrate, motion } = loadLocal();
+  return { progress: { ...FRESH, sound, vibrate, motion, ...state }, base: state, outbox: null };
+}
+// التقدم القديم صار إله صاحب: بننقله للاحتياط عشان ما ينضاف لحساب ثاني
+export function retireOld() {
+  const old = read(KEY);
+  if (write(OLD_KEY, [...(read(OLD_KEY) ?? []), old])) remove(KEY);
 }
 
 // الحركات: اختيار اللاعب من الإعدادات، وإذا ما اختار بنمشي على إعداد جهازه
 export const wantsMotion = (progress) => progress.motion ?? !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const freshProgress = (keep) => ({ ...FRESH, gift: keep.gift, name: keep.name, sound: keep.sound, vibrate: keep.vibrate, motion: keep.motion });
+
+export const loadProgress = loadLocal;
+export const saveProgress = (progress) => write(KEY, progress);

@@ -7,7 +7,7 @@ import { LevelPage } from './LevelPage';
 import { RankPage } from './RankPage';
 import { SettingsSheet } from './SettingsSheet';
 import { LEVELS } from './levels';
-import { freshProgress, loadDevMode, loadProgress, saveDevMode, saveProgress, wantsMotion } from './progress';
+import { dayOf, freshProgress, loadDevMode, loadProgress, saveDevMode, saveProgress, wantsMotion } from './progress';
 import { setSoundEnabled, sfx, stopClip } from './sfx';
 
 const readRoute = () => window.location.hash.slice(1) || 'home';
@@ -34,7 +34,7 @@ export default function GameApp() {
     return () => window.removeEventListener('hashchange', onChange);
   }, []);
 
-  useEffect(() => saveProgress(progress), [progress]);
+  useEffect(() => void saveProgress(progress), [progress]);
 
   // قبل ما أحمد يظهر، عشان يعرف يتحرك أو يضل واقف
   const motion = wantsMotion(progress);
@@ -93,7 +93,7 @@ export default function GameApp() {
   };
 
   // هدية يومية: ما في عقاب إذا نسيها يوم
-  const today = new Date().toDateString();
+  const today = dayOf(new Date());
   const [gotGift, setGotGift] = useState(0);
   const openGift = () => {
     if (progress.gift === today) return sfx('locked');
