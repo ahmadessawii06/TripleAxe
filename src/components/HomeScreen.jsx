@@ -1,5 +1,6 @@
 
 import { playSound } from '../utils/audio';
+import { LeakBlock } from '../leak/LeakBlock';
 
 export function HomeScreen({ onSelectMode, onOpenSettings }) {
   const gameModes = [
@@ -173,8 +174,8 @@ export function HomeScreen({ onSelectMode, onOpenSettings }) {
         </div>
       </div>
 
-
-
+      {/* التشويق للتحديث الجاي */}
+      <LeakBlock />
 
       {/* =========================
           شبكة الألعاب
