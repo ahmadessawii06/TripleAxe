@@ -1,15 +1,14 @@
+import { Hero } from './Hero';
 import { Icon } from './Icon';
-import { TabBar, TopBar } from './Bars';
+import { TopBar } from './Bars';
+import { HEROES } from './heroes';
 
-export function RankPage({ progress, go }) {
+export function RankPage({ progress, onBack }) {
   const stars = Object.values(progress.stars).reduce((sum, n) => sum + n, 0);
   return (
     <main className="rank">
-      <img className="side side-left" src="/game/side-left.webp" alt="" />
-      <img className="side side-right" src="/game/side-right.webp" alt="" />
-      <TopBar title="التصنيفات" gems={progress.gems} button="back" buttonLabel="رجوع للرئيسية" onButton={() => go('home')} />
+      <TopBar title="الترتيب" gems={progress.gems} button="back" buttonLabel="رجوع" onButton={onBack} />
       <div className="rank-body">
-        <img className="rank-cup" src="/game/trophy.webp" alt="" />
         <div className="rank-row">
           <div>
             <b>{progress.name || 'أنت'}</b>
@@ -17,9 +16,12 @@ export function RankPage({ progress, go }) {
           </div>
           <strong><small>المرحلة</small>{progress.level}</strong>
         </div>
-        <p>هون رح يظهر ترتيبك مع أخوك لما نشبك اللعبة أونلاين.</p>
+        <p>هون رح يظهر ترتيبك مع أصحابك لما نشبك اللعبة أونلاين.</p>
+        <h2>فريق الفأس الثلاثي</h2>
+        <ul className="squad">
+          {HEROES.map(({ id, name }) => <li key={id}><Hero id={id} tappable={false} yaw={0.25} play="wave" />{name}</li>)}
+        </ul>
       </div>
-      <TabBar active="rank" go={go} />
     </main>
   );
 }
