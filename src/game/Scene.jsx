@@ -8,7 +8,7 @@ import { playClip, sfx } from './sfx';
 const FLIGHT = { throw: [45, 1, 360], lob: [110, -1, 440], kick: [80, 2, 460], summon: [150, 0, 480] };
 
 // المشهد: أحمد بيدخل وبإيده أغراض السؤال، بيرميها وبتثبت بمكانها، وبعدها بيسأل. جنبه الأغراض أو الوحوش اللي بحكي عنها السؤال
-export function Scene({ level, art, solved, misses, enter, arrived, onArrive, step = 0 }) {
+export function Scene({ level, buddy, art, solved, misses, enter, arrived, onArrive, step = 0 }) {
   const [muted, setMuted] = useState(false);
   const [big, setBig] = useState(false);
   const shown = (solved && level.solvedArt) || art || level.art || [];
@@ -78,6 +78,7 @@ export function Scene({ level, art, solved, misses, enter, arrived, onArrive, st
   return (
     <div ref={stage} className={`scene${arrived ? '' : ' scene-wait'}`}>
       <Hero className="hero-stage" loop={solved ? 'happy' : level.bg === 'ocean' ? 'water' : 'idle'} play={solved ? 'happy' : misses ? 'sad' : step ? 'nod say' : `${enter}${hasItems ? ' toss' : ''} say`} cue={`${misses}-${step}`} onArrive={onArrive} onCarry={carry} onRelease={release} />
+      {solved && buddy && buddy !== 'ahmad' && <Hero id={buddy} className="scene-buddy" tappable={false} yaw={-0.2} loop="happy" play="cheer" />}
       {level.kind === 'puzzle' && !solved && (
         <button data-item className={`target${big ? ' target-big' : ''}`} aria-label={big ? 'صغّر الصورة' : 'كبّر الصورة الأصلية'} onClick={() => setBig(!big)}>
           <img src={level.image} alt="الصورة الأصلية" />

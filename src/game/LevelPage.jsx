@@ -51,7 +51,7 @@ function streakAt(saved, number, stars) {
   return number - n;
 }
 
-export function LevelPage({ number, progress, dev, gems, spend, buzz, go, onNext, onComplete }) {
+export function LevelPage({ player, number, progress, dev, gems, spend, buzz, go, onNext, onComplete }) {
   const level = LEVELS[number - 1];
   const boss = level.kind === 'boss';
   const [faults, setFaults] = useState(0);
@@ -197,7 +197,7 @@ export function LevelPage({ number, progress, dev, gems, spend, buzz, go, onNext
             )}
             {bubble}
           </div>
-          {(!film || result) && <Scene level={level} art={round?.art ?? level.statements?.[step].art} solved={solved} misses={misses} step={step} enter={ENTER[level.bg] ?? 'enter'} arrived={arrived} onArrive={setArrived} />}
+          {(!film || result) && <Scene buddy={player} level={level} art={round?.art ?? level.statements?.[step].art} solved={solved} misses={misses} step={step} enter={ENTER[level.bg] ?? 'enter'} arrived={arrived} onArrive={setArrived} />}
         </section>
 
         {result ? (
