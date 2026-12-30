@@ -63,11 +63,12 @@ export function TruthBoard({ level, step, setStep, onSolved, onMiss }) {
   const [mark, setMark] = useState(null);
   const later = useLater();
   const total = level.statements.length;
+  const look = (value) => (mark?.value === value && !mark.right ? ' is-wrong' : '');
 
   const answer = (value) => {
     if (mark) return;
     const right = value === level.statements[step].answer;
-    setMark(right ? 'right' : 'wrong');
+    setMark({ right, value });
     if (right && step === total - 1) return onSolved();
     if (right) sfx('good');
     else onMiss();
@@ -80,12 +81,11 @@ export function TruthBoard({ level, step, setStep, onSolved, onMiss }) {
   return (
     <>
       <div className="dots" aria-label={`${step} من ${total}`}>
-        {level.statements.map((s, i) => <i key={s.text} className={i < step || (i === step && mark === 'right') ? 'on' : ''} />)}
+        {level.statements.map((s, i) => <i key={s.text} className={i < step || (i === step && mark?.right) ? 'on' : ''} />)}
       </div>
-      <p className={`statement${mark ? ` is-${mark}` : ''}`} key={step}>{level.statements[step].text}</p>
       <div className="truth">
-        <button className="option option-yes" onClick={() => answer(true)}><Icon name="check" size={30} /><span>صح</span></button>
-        <button className="option option-no" onClick={() => answer(false)}><Icon name="cross" size={30} /><span>غلط</span></button>
+        <button className={`option option-yes${look(true)}`} onClick={() => answer(true)}><Icon name="check" size={30} /><span>صح</span></button>
+        <button className={`option option-no${look(false)}`} onClick={() => answer(false)}><Icon name="cross" size={30} /><span>غلط</span></button>
       </div>
     </>
   );
@@ -145,7 +145,7 @@ export function OrderBoard({ level, seed, onSolved, onMiss }) {
 }
 
 // توصيل أزواج
-const PAIR_COLORS = ['#46c832', '#2fa8ff', '#ff9a2e', '#dd63ff'];
+const PAIR_COLORS = ['#4c9c5e', '#3f9cc4', '#e08a35', '#9a6cc9'];
 export function MatchBoard({ level, seed, onSolved, onMiss }) {
   const { pairs } = level;
   const [left] = useState(() => shuffle(pairs.map((__, i) => i), seed));
@@ -234,7 +234,7 @@ export function MultiBoard({ level, seed, onSolved, onMiss }) {
           </button>
         ))}
       </div>
-      <button className="neon neon-green neon-small" disabled={!picked.length} onClick={check}><span>تأكيد ({picked.length})</span></button>
+      <button className="btn" disabled={!picked.length} onClick={check}><span>تأكيد ({picked.length})</span></button>
     </>
   );
 }
@@ -292,7 +292,7 @@ export function CraftBoard({ level, seed, pay, onSolved, onMiss }) {
           ))}
         </div>
       </div>
-      <button className="neon neon-green neon-small" onClick={check}><span>اصنع!</span></button>
+      <button className="btn" onClick={check}><span>اصنع!</span></button>
       <div className="helps">
         <HelpButton icon="search" label="اكشف" cost={20} onClick={reveal}>اكشف خانة</HelpButton>
       </div>
