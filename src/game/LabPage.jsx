@@ -22,7 +22,7 @@ const once = (list) => [...new Set(list)];
 const MOVES = [
   ['لما يفوز', ['siu', 'messi', ...SETS.happy.filter((m) => m !== 'siu' && m !== 'messi')]],
   ['لما يغلط', SETS.sad],
-  ['الدخلات', once([...SETS.enter, ...SETS.dive, ...SETS.heat, ...SETS.frost])],
+  ['الدخلات', once([...SETS.enter, ...SETS.dive, ...SETS.heat, ...SETS.frost, ...SETS.end])],
   ['وهو بيسأل', [...SETS.say, ...SETS.toss]],
   ['وهو بيستنى', once([...SETS.idle, ...SETS.water]).filter((m) => !SETS.happy.includes(m) && !SETS.sad.includes(m))],
 ];
