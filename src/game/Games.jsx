@@ -19,7 +19,7 @@ export function Start({ children, again, onStart }) {
   );
 }
 
-const TimeBar = ({ seconds, running, onEnd }) => (
+export const TimeBar = ({ seconds, running, onEnd }) => (
   <div className="time-bar"><i style={{ animationDuration: `${seconds}s`, animationPlayState: running ? 'running' : 'paused' }} onAnimationEnd={onEnd} /></div>
 );
 
