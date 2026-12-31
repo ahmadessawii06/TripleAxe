@@ -325,7 +325,23 @@ export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics
     if (!mate) return;
     if (act?.[0] === mate.move) Object.assign(mate, at(t, now));
     else if (mate.after === 'gone') mate.grow -= dt * 5;
-    else if (mate.after === 'leave') {
+    else if (mate.after === 'peek') {
+      // الشولكر بفتح، بتطلع، بسكّر، وبختفي
+      mate.age += dt;
+      mate.open = Math.min(1, Math.max(0, Math.min(mate.age - 0.2, 1.3 - mate.age) * 5));
+      if (mate.age > 1.5 && mate.grow === 1) {
+        burst('ender', 16, mate.x, 7, mate.z);
+        onSound?.('warp');
+      }
+      if (mate.age > 1.5) mate.grow -= dt * 7;
+    } else if (mate.after === 'fly') {
+      // التنين بكمّل طيران لبعيد
+      mate.speed += dt * 60;
+      mate.x -= mate.speed * dt * mate.side;
+      mate.y += mate.speed * dt * 0.9;
+      mate.gait = 1.6;
+      mate.grow -= dt * 0.95;
+    } else if (mate.after === 'leave') {
       mate.speed = Math.min(52, mate.speed + dt * 95);
       // بترجع من الجهة اللي إجت منها
       mate.yaw += (1.3 * mate.side - mate.yaw) * (1 - Math.exp(-dt * 7));
