@@ -14,7 +14,7 @@ export function DragonNews({ player, dragon, stars, players, onClose }) {
   const { holder, from } = dragon;
   const gap = (players.find(({ id }) => id === holder)?.stars ?? 0) - stars + 1;
   let title = `التنين الجليدي مع ${nameOfHero(holder)}`;
-  let text = `اسبقه بالنجوم وبطير لعندك. باقيلك ${starsText(gap)}`;
+  let text = `اسبقه بالقلوب وبطير لعندك. باقيلك ${starsText(gap)}`;
   if (holder === player) {
     text = from ? `أخذته من ${nameOfHero(from)}. ضلك قدامهم عشان ما يطير` : 'معك أكثر نجوم. ضلك قدامهم عشان ما يطير';
   } else if (from === player) {
