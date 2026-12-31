@@ -52,6 +52,7 @@ const BOARDS = {
   redstone: RedstoneBoard,
   code: CodeBoard,
   recipe: RecipeBoard,
+  ears: EarsBoard,
 };
 
 // كم مرحلة ورا بعض بـ3 قلوب لحد هاي
