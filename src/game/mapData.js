@@ -23,3 +23,10 @@ export const NODES = LEVELS.map((level, i) => ({
 
 // الثلج بغطي الموسم كله
 export const ICE_END = LEVELS.length;
+
+// كل منطقة إلها رسمتين بيتكرروا وبيركبوا على بعض. السهول مقسومة لخمس مناطق صغيرة
+const PLAINS = ['meadow', 'farm', 'village', 'river', 'tower'];
+const FAR = ['forest', 'desert', 'savanna', 'jungle', 'swamp', 'ocean', 'snow', 'cave', 'city'];
+export const landOf = (t) => (t < 10 ? PLAINS[Math.floor(t / 2)] : FAR[Math.min(FAR.length, Math.floor(t / 10)) - 1]);
+export const LAST_TILE = Math.floor(TILES);
+export const BLEND = 0.05; // المنطقة بتدوب بهالقد باللي بعدها
