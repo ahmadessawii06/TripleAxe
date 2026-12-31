@@ -1,0 +1,7 @@
+/* لوح الثلج وقطعه */
+.ice-pane { display: block; width: 100%; height: 100%; overflow: visible; }
+.ice-pane g { transform-box: fill-box; transform-origin: center; }
+.pane-ghost { opacity: .3; filter: brightness(.55) saturate(.6); }
+.pane-full { filter: drop-shadow(0 0 14px #bdf0ff); }
+.piece-in { animation: piece-in .75s cubic-bezier(.5, 0, .9, .6) .55s backwards; }
+@keyframes piece-in { from { transform: translateY(-46px) scale(2.1) rotate(24deg); opacity: 0; } 30% { opacity: 1; } }
