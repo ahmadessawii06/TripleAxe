@@ -25,6 +25,7 @@ const ART = {
   play: ['.www......', '.wwwww....', '.wwwwwww..', '.wwwwwwwww', '.wwwwwwwww', '.wwwwwww..', '.wwwww....', '.www......'],
   trash: ['...wwww...', '.wwwwwwww.', '..........', '.wwwwwwww.', '.w.w..w.w.', '.w.w..w.w.', '.w.w..w.w.', '.w.w..w.w.', '.wwwwwwww.'],
   search: ['..wwww....', '.w....w...', 'w......w..', 'w......w..', 'w......w..', '.w....w...', '..wwwwww..', '......www.', '.......www', '........ww'],
+  retry: ['...www..ww', '.wwwwwwwww', '.ww...wwww', 'ww....wwww', 'ww........', 'ww......ww', '.ww....ww.', '.wwwwwwww.', '...wwww...'],
   lamp: ['...wwww...', '..wwwwww..', '.wwww..ww.', '.wwwww.ww.', '.wwwwwwww.', '..wwwwww..', '...wwww...', '..........', '...wwww...', '....ww....'],
   back: ['...ww.....', '...www....', '....www...', '.....www..', '......www.', '.....www..', '....www...', '...www....', '...ww.....'],
 };
