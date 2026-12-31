@@ -210,3 +210,13 @@ export function albumOf(owner, { opened, legacy }) {
   }
   return { levels: { ...levels, ...ice }, copies, shards: target ? shards : 0, need: target ? costOf(target) : ICE_LEVEL_COST, target };
 }
+// كل ما كرت يرتفع مستوى بعطي زمرد، والأفخم والأعلى بعطي أكثر
+const LEVEL_GEMS = { common: 5, rare: 10, legend: 25, ice: 50 };
+export const levelGems = (id, level) => LEVEL_GEMS[cardOf(id)[1]] * (level - 1);
+export function gemsOf(owner, progress, chest) {
+  const before = albumOf(owner, progress).levels;
+  const after = albumOf(owner, { ...progress, opened: [...progress.opened, chest] }).levels;
+  let gems = 0;
+  for (const id of Object.keys(before)) for (let level = before[id] + 1; level <= after[id]; level++) gems += levelGems(id, level);
+  return gems;
+}
