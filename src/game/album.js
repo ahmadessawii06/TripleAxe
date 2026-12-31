@@ -96,7 +96,7 @@ export const CARDS = [
   ['m:creaking', 'legend', 'ما بتحرك طول ما إنت بتطلع عليه'],
   ['m:happy_ghast', 'legend', 'بتركبوه 4 سوا وبطير فيكم'],
 ];
-export const DRAGON = 'ice:dragon'; // نسخة وحدة، مع صاحب أكثر نجوم
+export const DRAGON = 'ice:dragon'; // نسخة وحدة، مع صاحب أكثر قلوب
 export const ICE = [
   ['ice:warden', 'ice', 'تجمّد من آلاف السنين، ولسا بسمع دقة قلبك'],
   ['ice:wither', 'ice', '3 روس، وكل راس بنفخ برد من جهة'],
