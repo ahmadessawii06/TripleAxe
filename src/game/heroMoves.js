@@ -288,7 +288,7 @@ export const SETS = {
   enter: Object.values(SIDES).flat(),
   // دخلات على قد المكان: بحر، نذر، ثلج
   dive: ['swim-in', 'left-swim-in', 'boat-in', 'left-boat-in', 'launch-in', 'spiral-in'],
-  heat: ['portal-in', 'tnt-in', 'meteor-in', 'rocket-in', 'left-cart-in', 'swoop-in', 'dash-in', 'close-in'],
+  heat: ['strider-in', 'left-ghast-in', 'portal-in', 'left-strider-in', 'ghast-in', 'meteor-in', 'rocket-in', 'tnt-in'],
   frost: ['slide-in', 'left-board-in', 'dig-in', 'bounce-in', 'drop-in', 'left-slide-in', 'launch-in', 'glitch-in'],
   toss: ['throw', 'lob', 'kick', 'summon'],
   say: ['talk', 'talk-point', 'talk-wide', 'talk-sit', 'talk-lean'],
