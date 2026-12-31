@@ -365,6 +365,7 @@ export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics
         tentacle: () => rotX(0.25 + sin(step * 0.4 + n) * 0.22),
         jaw: () => rotX(0.18 + Math.max(0, sin(step * 0.35)) * 0.3),
         tail: () => move(sin(step * 0.45 - n * 0.7) * n * 0.55, sin(step * 0.6 - n * 0.6) * n * 0.45, 0),
+        wing: () => mul(size(n, 1, 1), rotZ(flap)),
         oarR: () => mul(rotZ(-0.6), rotX(sin(step) * 0.6)),
         oarL: () => mul(rotZ(0.6), rotX(sin(step) * 0.6)),
       }[role]?.() ?? null;
