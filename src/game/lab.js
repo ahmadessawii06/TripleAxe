@@ -12,3 +12,15 @@ export const JOKES = [['meme-siu', 'رونالدو'], ['meme-wawa', 'ميسي'],
 export const CHEST_SOUNDS = [['open-n', 'فتح الخشب'], ['open-g', 'فتح الشولكر'], ['open-e', 'فتح الإندر'], ['bed-n-5', 'موسيقى الخشب'], ['bed-g-5', 'موسيقى الشولكر'], ['bed-e-5', 'موسيقى الإندر'], ['hit-common', 'كرت عادي'], ['hit-rare', 'كرت نادر'], ['hit-legend', 'كرت أسطوري'], ['hit-ice', 'كرت جليدي'], ['ice-break', 'تكسير الثلج'], ['levelup', 'ارتفع مستواه']];
 export const UI_SOUNDS = [['correct', 'جواب صح'], ['wrong', 'جواب غلط'], ['win', 'فوز'], ['star', 'نجمة'], ['gem', 'زمرد'], ['good', 'خطوة صح'], ['hint', 'مساعدة'], ['button', 'كبسة زر'], ['letter', 'حرف'], ['remove', 'شيل حرف'], ['flip', 'قلب كرت'], ['locked', 'مقفول'], ['dig', 'حفر'], ['pickup', 'التقاط'], ['boom', 'انفجار'], ['fit', 'اللوح كمل'], ['xp', 'خبرة']];
 export const QUESTION_SOUNDS = [['anvil', 'سندان'], ['cat', 'قطة'], ['chestOpen', 'صندوق'], ['creeper', 'كريبر'], ['dog', 'كلب'], ['doorOpen', 'باب'], ['eat', 'أكل'], ['fire', 'نار'], ['glassBreak', 'زجاج'], ['horse', 'حصان'], ['llama', 'لاما'], ['skeleton', 'سكيلتون'], ['spider', 'عنكبوت'], ['tnt', 'TNT'], ['villager', 'قروي'], ['water', 'مي'], ['zombie', 'زومبي']];
+
+export const WINS = [
+  ['3 نجوم', { stars: 3, gems: 25 }],
+  ['نجمتين', { stars: 2, gems: 20 }],
+  ['نجمة وحدة', { stars: 1, gems: 15 }],
+  ['5 مراحل ورا بعض', { stars: 3, gems: 25, streak: 5 }],
+  ['بعد مساعدة', { stars: 2, gems: 0, helped: true }],
+  ['ومعه صندوق خشب', { stars: 3, gems: 25, chests: ['n901'] }],
+  ['ومعه شولكر', { stars: 3, gems: 25, chests: ['g901'] }],
+  ['ومعه إندر تشست', { stars: 3, gems: 25, chests: ['e901'] }],
+  ['ومعه 3 صناديق', { stars: 3, gems: 25, chests: ['e902', 'g902', 'n902'] }],
+];
