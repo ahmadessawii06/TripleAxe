@@ -65,6 +65,10 @@ export function oldProgress() {
 export const savedPlayer = () => read(PLAYER_KEY);
 export const savePlayer = (id) => (id ? write(PLAYER_KEY, id) : remove(PLAYER_KEY));
 
+// آخر مرة عرفنا فيها مع مين التنين
+export const seenDragon = (player) => read(`tripleaxe-dragon-${player}`);
+export const sawDragon = (player, at) => write(`tripleaxe-dragon-${player}`, at);
+
 const accountKey = (player) => `${KEY}-${player}`;
 export function loadAccount(player) {
   if (!player) return { progress: loadLocal() };
