@@ -42,3 +42,6 @@ export function AlbumCard({ id, level, note, art, onClick }) {
     </button>
   );
 }
+
+// الكرت المعروض جنب اسم اللاعب
+export const ShowCard = ({ show }) => <span className="show-card" title={nameOf(show.id)}><CardArt id={show.id} level={show.level} /></span>;

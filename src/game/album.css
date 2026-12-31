@@ -31,6 +31,13 @@
 .pips { display: flex; gap: 4px; }
 .pips i { width: 9px; height: 9px; border-radius: 3px; background: #9db3c266; }
 .pips .on { background: var(--sun); box-shadow: 0 0 0 1px #8a5a0d; }
+
+/* الكرت المعروض جنب اسم صاحبه، والنقطة على زر الألبوم */
+.show-card { display: block; }
+.show-card .card-art { width: 46px; height: 46px; border-radius: 12px; box-shadow: 0 0 0 2px #fff; }
+.show-card .snow i { width: 2px; height: 2px; }
+.map-friend .show-card .card-art { width: 30px; height: 30px; border-radius: 8px; }
+.podium .show-card { margin-bottom: -4px; }
 .xp-gems { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; color: #fff; }
 
 /* لوحة «جديد»: ذهب بحواف بكسل، بتنزل على حرف الكرت */
