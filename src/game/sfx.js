@@ -133,6 +133,10 @@ export function playSound(name, { from = 0, vol = 1, rate = 1 } = {}) {
     playing = null;
   };
 }
+
+// صوت الموب نفسه: m:pig بصير voice-m-pig
+export const voiceOf = (id) => `voice-${id.replace(':', '-')}`;
+
 export function stopClip() {
   clip?.pause();
   clip = null;
