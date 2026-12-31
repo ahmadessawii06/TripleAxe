@@ -170,6 +170,7 @@ export function MapPage({ player, progress, dev, hop, onArrive, go, onSecret, tr
 
       {toast && <div key={toast.id} className={`toast${toast.good ? ' toast-gift' : ''}`} role="status">{toast.text}</div>}
       <Dock label={progress.level > LEVELS.length ? 'خلّصتهم كلهم!' : `المرحلة ${progress.level}`} onPlay={() => open(target)} go={go} chests={waitingChests(progress).length} />
+      {story && <MapStory key={story.id} story={story} onClose={closeStory} />}
     </main>
   );
 }
