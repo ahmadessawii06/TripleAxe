@@ -92,6 +92,7 @@ const OBSIDIAN = 'b:obsidian';
 //   steps   كذا سؤال ورا بعض بنفس المرحلة (kind: clips)
 // بالخيارات: الجواب الصح دايماً أول واحد، واللعبة بتخلطهم
 const WORLD1 = [
+  // كل 4 مراحل وحدة صعبة كثير (hard)
   { kind: 'pics', bg: 'desert', art: ['i:sun'], q: 'مين فيهم الشمس ما بتحرقه؟', options: ['m:husk', 'm:zombie', 'm:skeleton', 'm:stray'], why: 'الهاسك زومبي الصحراء، والشمس ما بتأثر عليه' },
   { kind: 'craft', bg: 'forest', art: ['i:bow'], q: 'اصنع القوس', grid: [_, STICK, 'i:string', STICK, _, 'i:string', _, STICK, 'i:string'], extra: ['i:iron_ingot', 'i:slime_ball'] },
   {
