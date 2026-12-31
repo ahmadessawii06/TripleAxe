@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { HelpButton } from './HelpButton';
+import { HelpButton, Helps } from './HelpButton';
 import { makeTiles } from './levels';
 import { sfx } from './sfx';
 
@@ -83,10 +83,10 @@ export function LetterBoard({ level, seed, pay, onSolved, onMiss }) {
           </button>
         ))}
       </div>
-      <div className="helps">
-        <HelpButton icon="search" label="حرف" cost={REVEAL_COST} onClick={reveal}>اكشف حرف</HelpButton>
-        <HelpButton icon="trash" label="احذف" cost={REMOVE_COST} onClick={removeExtras} disabled={removed}>احذف حروف</HelpButton>
-      </div>
+      <Helps>
+        <HelpButton icon="search" cost={REVEAL_COST} about="حرف صح بمكانه" onClick={reveal}>اكشف حرف</HelpButton>
+        <HelpButton icon="trash" cost={REMOVE_COST} about="بنشيل الحروف الزايدة" onClick={removeExtras} disabled={removed}>احذف حروف غلط</HelpButton>
+      </Helps>
     </>
   );
 }

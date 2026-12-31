@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { HelpButton } from './HelpButton';
+import { HelpButton, Helps } from './HelpButton';
 import { Icon } from './Icon';
 import { ChoiceBoard } from './Boards';
 import { artSrc, shuffle } from './levels';
@@ -158,7 +158,7 @@ export function WordsBoard({ level, seed, pay, onSolved, onFault }) {
           return <span key={i} data-cell={i} className={`letter${state}`}>{char}</span>;
         })}
       </div>
-      <div className="helps"><HelpButton icon="search" label="دلّني" cost={20} onClick={hint}>وين بتبدأ كلمة؟</HelpButton></div>
+      <Helps><HelpButton icon="search" cost={20} about="بنضوي أول حرف منها" onClick={hint}>اكشف بداية كلمة</HelpButton></Helps>
     </>
   );
 }

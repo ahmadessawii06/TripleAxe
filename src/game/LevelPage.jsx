@@ -4,6 +4,7 @@ import { ChoiceBoard, CraftBoard, MatchBoard, MemoryBoard, MultiBoard, NumberBoa
 import { BridgeBoard, CatchBoard, MineBoard, OddBoard, PeekBoard, PuzzleBoard, SimonBoard, WordsBoard } from './Games';
 import { Clip } from './Clip';
 import { DevBar } from './DevBar';
+import { HelpSlot } from './helpSlot';
 import { LetterBoard } from './LetterBoard';
 import { Scene } from './Scene';
 import { Confetti, WinChest, WinPanel, WinStars } from './WinPanel';
@@ -68,6 +69,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
   const [asked, setAsked] = useState(false); // المقطع وصل لوقت السؤال
   const [answered, setAnswered] = useState(false);
   const [arrived, setArrived] = useState(() => Boolean(filmOf(level.steps?.[0] ?? level))); // السؤال بطلع لما يوصل اللاعب مكانه
+  const [helpSlot, setHelpSlot] = useState(null);
   const timer = useRef();
 
   // لو تعلّق الرسم لأي سبب، السؤال بطلع لحاله
@@ -184,7 +186,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
     <main ref={page} className={`level world-${worldOf(number)}`}>
       <img className="level-bg" src={`/art/bg-${level.bg ?? 'forest'}.webp`} alt="" draggable="false" />
       {result && <Confetti />}
-      <TopBar title={boss ? 'الزعيم' : `المرحلة ${number}`} gems={gems} button="back" buttonLabel="رجوع للخريطة" onButton={() => go('map')} />
+      <TopBar title={boss ? 'الزعيم' : `المرحلة ${number}`} gems={gems} button="back" buttonLabel="رجوع للخريطة" onButton={() => go('map')}><span ref={setHelpSlot} /></TopBar>
 
       <div className={`level-body board-${level.kind}${watching ? ' watching' : ''}${arrived ? '' : ' arriving'}${result ? ' won' : ''}`}>
         <section className={`stage${film && !result ? ' stage-film' : ''}`} ref={stage}>
@@ -204,21 +206,23 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
           {result && !dev && <WinChest chests={waitingChests(progress)} owner={ownerKey(player, epoch)} progress={progress} onOpenChest={onOpenChest} />}
         </section>
 
-        {result ? (
-          <WinPanel number={number} result={result} go={go} onNext={onNext} />
-        ) : scene ? (
-          <div className="answers" inert={watching || answered || !arrived} key={step}>
-            <ChoiceBoard level={scene} seed={number * 10 + step} pay={pay} onSolved={stepSolved} onMiss={miss} />
-          </div>
-        ) : boss ? (
-          <div className="answers" inert={!arrived}>
-            <ChoiceBoard key={`${attempt}-${step}`} level={round} seed={number * 10 + step + attempt} onSolved={bossHit} onMiss={bossMiss} />
-          </div>
-        ) : (
-          <div className="answers" inert={watching || !arrived}>
-            <Board key={String(arrived)} level={level} seed={number} step={step} setStep={setStep} pay={pay} onSolved={win} onMiss={miss} onFault={() => setFaults((f) => f + 1)} />
-          </div>
-        )}
+        <HelpSlot value={watching || answered || solved || !arrived ? null : helpSlot}>
+          {result ? (
+            <WinPanel number={number} result={result} go={go} onNext={onNext} />
+          ) : scene ? (
+            <div className="answers" inert={watching || answered || !arrived} key={step}>
+              <ChoiceBoard level={scene} seed={number * 10 + step} pay={pay} onSolved={stepSolved} onMiss={miss} />
+            </div>
+          ) : boss ? (
+            <div className="answers" inert={!arrived}>
+              <ChoiceBoard key={`${attempt}-${step}`} level={round} seed={number * 10 + step + attempt} onSolved={bossHit} onMiss={bossMiss} />
+            </div>
+          ) : (
+            <div className="answers" inert={watching || !arrived}>
+              <Board key={String(arrived)} level={level} seed={number} step={step} setStep={setStep} pay={pay} onSolved={win} onMiss={miss} onFault={() => setFaults((f) => f + 1)} />
+            </div>
+          )}
+        </HelpSlot>
       </div>
 
       {dev && <DevBar number={number} go={go} onSkip={skip} />}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { HelpButton } from './HelpButton';
+import { HelpButton, Helps } from './HelpButton';
 import { Icon } from './Icon';
 import { artSrc, nameOf, sameRecipe, shuffle } from './levels';
 import { sfx } from './sfx';
@@ -53,7 +53,7 @@ export function ChoiceBoard({ level, seed, pay, onSolved, onMiss }) {
           </button>
         ))}
       </div>
-      {pay && list.length > 2 && <div className="helps"><HelpButton icon="trash" label="احذف 2" cost={30} disabled={halved} onClick={halve}>احذف خيارين غلط</HelpButton></div>}
+      {pay && list.length > 2 && <Helps><HelpButton icon="trash" cost={30} about="بضل خيارات أقل" disabled={halved} onClick={halve}>احذف جوابين غلط</HelpButton></Helps>}
     </>
   );
 }
@@ -293,9 +293,9 @@ export function CraftBoard({ level, seed, pay, onSolved, onMiss }) {
         </div>
       </div>
       <button className="btn" onClick={check}><span>اصنع!</span></button>
-      <div className="helps">
-        <HelpButton icon="search" label="اكشف" cost={20} onClick={reveal}>اكشف خانة</HelpButton>
-      </div>
+      <Helps>
+        <HelpButton icon="search" cost={20} about="غرض صح بمكانه" onClick={reveal}>اكشف خانة</HelpButton>
+      </Helps>
     </>
   );
 }

@@ -173,10 +173,20 @@ img, svg { display: block; flex: none; }
 .target-big { position: fixed; z-index: 50; top: 50%; bottom: auto; left: 50%; translate: -50% -50%; height: auto; width: min(92cqw, 80cqh); box-shadow: 0 0 0 200cqh #0f2436cc; }
 .scene-play { left: 16%; bottom: 10%; display: grid; place-items: center; width: 116px; height: min(88%, 104px); padding-bottom: 7px; border-radius: 26px; background: var(--sun); box-shadow: inset 0 -8px 0 var(--sun-edge); }
 .scene-muted { left: 5%; bottom: 0; padding: 3px 14px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 14px; white-space: nowrap; }
-.helps { order: -1; display: flex; justify-content: center; gap: 8px; }
-.help { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 13px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 600; white-space: nowrap; }
-.help b { display: flex; align-items: center; gap: 4px; font: 800 16px/1 var(--block); }
 .topbar-side { display: flex; gap: 6px; }
+.level .topbar { grid-template-columns: 102px 1fr 102px; }
+.lamp .icon-btn { position: relative; background: var(--sun); box-shadow: inset 0 -5px 0 var(--sun-edge); }
+.helps-back { position: absolute; inset: 0 0 auto; height: 100cqh; background: #0f2436a6; animation: fade .2s; }
+.helps { position: absolute; top: calc(100% + 4px); inset-inline: 14px; display: grid; gap: 8px; padding: 14px 12px 12px; border-radius: 22px; background: var(--card); transform-origin: calc(100% - 76px) 0; animation: helps-in .22s var(--out); }
+.helps::before { content: ''; position: absolute; top: -10px; right: 66px; border: solid transparent; border-width: 0 11px 11px; border-bottom-color: var(--card); }
+.helps h2 { font-size: 21px; text-align: center; }
+.help { display: flex; align-items: center; gap: 9px; min-height: 76px; padding-block: 9px; padding-inline: 13px 9px; background: var(--page); text-align: start; }
+.help > svg { flex: none; }
+.help-text { flex: 1; display: grid; gap: 1px; line-height: 1.3; }
+.help-text b { font-size: 16px; white-space: nowrap; }
+.help-text small { font-size: 14px; font-weight: 500; }
+.help-price { flex: none; display: flex; align-items: center; gap: 4px; height: 50px; padding: 0 10px 5px; border-radius: 13px; background: var(--ink); box-shadow: inset 0 -5px 0 #0a1f31; color: #fff; font: 800 18px/1 var(--block); }
+.help-price i { margin-inline: 2px; font-style: normal; }
 .help:disabled { opacity: .45; }
 .tip { align-self: center; padding: 4px 16px; border-radius: 99px; background: #ffffffe0; font-size: 15.5px; text-align: center; }
 .options { display: grid; gap: 9px; }
@@ -406,6 +416,7 @@ img, svg { display: block; flex: none; }
 @keyframes grow { from { transform: scale(.2); } }
 @keyframes nod { 50% { transform: translateY(-5px); } }
 @keyframes chest-drop { from { transform: translateY(-110cqh); } 55% { transform: none; } 72% { transform: translateY(-16px); } 86% { transform: none; } 93% { transform: translateY(-5px); } }
+@keyframes helps-in { from { transform: scale(.6); opacity: 0; } }
 @keyframes star { from { transform: scale(0) rotate(-120deg); } 60% { transform: scale(1.25); } }
 @keyframes fall { to { transform: translateY(calc(100cqh + 30px)) rotate(540deg); } }
 @keyframes drain { from { width: 100%; } to { width: 0; } }
@@ -434,7 +445,6 @@ img, svg { display: block; flex: none; }
   .clip video { object-fit: cover; }
   .board-clips .option { min-height: 52px; font-size: 15.5px; }
   .option { min-height: 48px; font-size: 17px; }
-  .help { height: 34px; }
   .pic { height: 98px; font-size: 14px; }
   .pics-3 .pic { height: 92px; font-size: 13px; }
   .match-card { height: 62px; }
