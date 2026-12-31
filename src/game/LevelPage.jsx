@@ -213,7 +213,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
     <main ref={page} className={`level world-${worldOf(number)}`}>
       <img className="level-bg" src={`/art/bg-${level.bg ?? 'forest'}.webp`} alt="" draggable="false" />
       {result && <Confetti />}
-      <TopBar title={boss ? 'الزعيم' : `المرحلة ${number}`} gems={gems} button="back" buttonLabel="رجوع للخريطة" onButton={() => go('map')}><span ref={setHelpSlot} /></TopBar>
+      <TopBar title={<>{boss ? 'الزعيم' : `المرحلة ${number}`}{level.hard && <span className="hard-tag">صعبة</span>}</>} gems={gems} button="back" buttonLabel="رجوع للخريطة" onButton={() => go('map')}><span ref={setHelpSlot} /></TopBar>
 
       <div className={`level-body board-${level.kind}${watching ? ' watching' : ''}${arrived ? '' : ' arriving'}${result ? ' won' : ''}`}>
         <section className={`stage${film && !result ? ' stage-film' : ''}`} ref={stage}>
