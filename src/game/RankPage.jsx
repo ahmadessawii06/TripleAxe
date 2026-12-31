@@ -16,7 +16,7 @@ function chaseText(rows, player) {
 }
 
 export function RankPage({ player, progress, offline, onBack }) {
-  const online = usePlayers(player);
+  const { players: online } = usePlayers(player);
   const rows = HEROES.map(({ id }) => {
     if (id === player) return { id, ready: true, stars: starsOf(progress.stars), level: progress.level };
     return online.find((p) => p.id === id) ?? { id, ready: false, stars: 0, level: 0 };

@@ -27,7 +27,7 @@ const nodes = LEVELS.map((level, i) => ({
 export function MapPage({ player, progress, dev, hop, onArrive, go }) {
   const scroller = useRef(null);
   const current = useRef(null);
-  const others = usePlayers(player).filter(({ id, ready }) => ready && id !== player);
+  const others = usePlayers(player).players.filter(({ id, ready }) => ready && id !== player);
   const [toast, setToast] = useState(null);
 
   useLayoutEffect(() => {

@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { ask } from './online';
 
-let known = []; // آخر ترتيب وصلنا، بيبين لحد ما يوصل الجديد
+let known = { players: [], dragon: null }; // آخر ترتيب وصلنا، بيبين لحد ما يوصل الجديد
 
-// اللاعبين الثلاثة ونجومهم، وبيتحدثوا لحالهم طول ما الشاشة مفتوحة
+const NOBODY = { players: [], dragon: null };
+
+// اللاعبين الثلاثة ونجومهم، ومع مين التنين، وبيتحدثوا لحالهم طول ما الشاشة مفتوحة
 export function usePlayers(player) {
-  const [players, setPlayers] = useState(known);
+  const [seen, setSeen] = useState(known);
   useEffect(() => {
     if (!player) return undefined;
     let open = true;
@@ -13,8 +15,8 @@ export function usePlayers(player) {
       if (document.hidden) return;
       const answer = await ask();
       if (!open || answer.me !== player) return;
-      known = answer.players;
-      setPlayers(known);
+      known = { players: answer.players, dragon: answer.dragon };
+      setSeen(known);
     };
     look();
     const timer = setInterval(look, 6000);
@@ -25,5 +27,5 @@ export function usePlayers(player) {
       document.removeEventListener('visibilitychange', look);
     };
   }, [player]);
-  return player ? players : [];
+  return player ? seen : NOBODY;
 }
