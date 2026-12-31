@@ -117,6 +117,10 @@ export const CHESTS = {
 };
 export const ENDER_EVERY = 10;
 
+export const countOf = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n < 11 ? `${n} ${few}` : `${n} ${many}`);
+export const starsText = (n) => countOf(n, 'نجمة وحدة', 'نجمتين', 'نجوم', 'نجمة');
+export const chestsText = (n) => countOf(n, 'صندوق', 'صندوقين', 'صناديق', 'صندوق');
+
 // أرقام عشوائية ثابتة من نص
 function diceOf(text) {
   let h = 1779033703 ^ text.length;
