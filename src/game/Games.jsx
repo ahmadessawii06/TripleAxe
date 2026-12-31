@@ -470,7 +470,7 @@ export function PuzzleBoard({ level, seed, onSolved, onFault }) {
   const how = spin ? 'اكبس على القطعة لتلفها' : 'اكبس على قطعتين لتبدّلهم';
   return (
     <>
-      <p className="tip">{look ? 'احفظ الصورة...' : moves === 0 ? how : moves <= free ? `باقيلك ${free - moves} حركة للـ3 نجوم` : `حركاتك: ${moves}`}</p>
+      <p className="tip">{look ? 'احفظ الصورة...' : moves === 0 ? how : moves <= free ? `باقيلك ${free - moves} حركة للـ3 قلوب` : `حركاتك: ${moves}`}</p>
       <div className={`puzzle${done || look ? ' puzzle-done' : ''}`} dir="ltr" style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}>
         {tiles.map((value, i) => {
           const tile = spin || look ? i : value;
