@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
+import { ShowCard } from './AlbumCard';
 import { Hero } from './Hero';
 import { waitingChests } from './album';
 import { nameOfHero } from './heroes';
@@ -95,10 +96,10 @@ export function MapPage({ player, progress, dev, hop, onArrive, go }) {
           <span className="map-hero" style={{ left: `${(here.x + (here.x > 0.5 ? -0.17 : 0.17)) * 100}%`, bottom: up(here.y - 0.045) }}>
             <span className={hop && at !== hop ? 'hopping' : ''}><Hero id={player ?? 'ahmad'} tappable={false} yaw={here.x > 0.5 ? 0.5 : -0.5} play={hop ? (at === hop ? 'nod' : 'jump cheer') : 'wave'} cue={at} /></span>
           </span>
-          {others.map(({ id, level }, i) => {
+          {others.map(({ id, level, show }, i) => {
             const stone = nodes[Math.min(level, LEVELS.length) - 1];
             const twin = i && others[0].level === level;
-            return <span key={id} className="map-friend" style={{ left: `${stone.x * 100}%`, bottom: up(stone.y + (twin ? 0.036 : 0)) }}><i style={{ '--skin': `url(/game/skin-${id}.png)` }} />{nameOfHero(id)}</span>;
+            return <span key={id} className="map-friend" style={{ left: `${stone.x * 100}%`, bottom: up(stone.y + (twin ? 0.036 : 0)) }}><i style={{ '--skin': `url(/game/skin-${id}.png)` }} />{nameOfHero(id)}{show && <ShowCard show={show} />}</span>;
           })}
           {nodes.map(({ n, badge, boss, x, y }) => {
             const state = n < progress.level ? 'done' : n === progress.level ? 'now' : dev ? 'done' : 'locked';
