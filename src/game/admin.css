@@ -3,3 +3,7 @@
 .band-1 { background: #9068d6; color: #fff; }
 .band-2 { background: #6a3cb5; color: #fff; }
 .band-3 { background: #3f1d7d; color: #fff; }
+
+.admin .lab-tabs { grid-template-columns: repeat(4, 1fr); }
+.adm-where { flex: none; display: flex; align-items: center; gap: 10px; padding: 0 12px 12px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 700; }
+.adm-where select { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; }
