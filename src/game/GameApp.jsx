@@ -8,7 +8,7 @@ import { LevelPage } from './LevelPage';
 import { RankPage } from './RankPage';
 import { SettingsSheet } from './SettingsSheet';
 import { LEVELS } from './levels';
-import { canUseDev, dayOf, freshProgress, loadDevMode, saveDevMode, wantsMotion } from './progress';
+import { canUseDev, dayOf, freshProgress, loadDevMode, saveDevMode, wantsMotion, withHelp } from './progress';
 import { useAccount } from './useAccount';
 import { setSoundEnabled, sfx, stopClip } from './sfx';
 
@@ -69,7 +69,7 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
   const spend = (cost) => {
     if (dev) return true;
     if (progress.gems < cost) return false;
-    setProgress((p) => ({ ...p, gems: p.gems - cost }));
+    setProgress((p) => withHelp({ ...p, gems: p.gems - cost }, level));
     return true;
   };
 

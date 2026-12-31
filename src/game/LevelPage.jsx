@@ -11,6 +11,7 @@ import { filmOf } from './films';
 import { ownerKey, waitingChests } from './album';
 import { LEVELS, nameOf, worldOf } from './levels';
 import { sfx, stopClip } from './sfx';
+import { helpsToday } from './progress';
 
 // اللي بيحكيه اللاعب بعد الفوز
 function winWords(level) {
@@ -55,7 +56,8 @@ function streakAt(saved, number, stars) {
 export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, gems, spend, buzz, go, onNext, onComplete }) {
   const level = LEVELS[number - 1];
   const boss = level.kind === 'boss';
-  const [faults, setFaults] = useState(0);
+  const helps = dev ? 0 : helpsToday(progress)[number] ?? 0;
+  const [faults, setFaults] = useState(helps); // مساعدات اليوم محسوبة حتى لو طلع من المرحلة ورجع
   const [misses, setMisses] = useState(0);
   const [step, setStep] = useState(0); // رقم السؤال جوا الزعيم أو سلسلة صح/غلط
   const [attempt, setAttempt] = useState(0);
@@ -116,7 +118,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
     setBusy(true);
     setSolved(true);
     const stars = Math.max(1, 3 - faults);
-    timer.current = setTimeout(() => setResult({ stars, fresh: !dev && number === progress.level, streak: streakAt(progress.stars, number, stars), gems: onComplete(stars) }), level.shadow || level.zoom || level.solvedArt ? 1300 : 750);
+    timer.current = setTimeout(() => setResult({ stars, fresh: !dev && number === progress.level, streak: streakAt(progress.stars, number, stars), gems: onComplete(stars), helped: helps > 0 && stars < 3 && (progress.stars[number] ?? 0) < 3 }), level.shadow || level.zoom || level.solvedArt ? 1300 : 750);
   };
 
   const bossHit = () => {
