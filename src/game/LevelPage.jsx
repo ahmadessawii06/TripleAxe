@@ -54,7 +54,7 @@ function streakAt(saved, number, stars) {
   return number - n;
 }
 
-export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, gems, spend, buzz, go, onNext, onComplete }) {
+export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, gems, spend, buzz, go, onNext, onRetry, onComplete }) {
   const level = LEVELS[number - 1];
   const boss = level.kind === 'boss';
   const helps = dev ? 0 : helpsToday(progress)[number] ?? 0;
@@ -208,7 +208,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
 
         <HelpSlot value={watching || answered || solved || !arrived ? null : helpSlot}>
           {result ? (
-            <WinPanel number={number} result={result} go={go} onNext={onNext} />
+            <WinPanel number={number} result={result} go={go} onNext={onNext} onRetry={onRetry} />
           ) : scene ? (
             <div className="answers" inert={watching || answered || !arrived} key={step}>
               <ChoiceBoard level={scene} seed={number * 10 + step} pay={pay} onSolved={stepSolved} onMiss={miss} />

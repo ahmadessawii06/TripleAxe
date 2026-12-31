@@ -273,6 +273,8 @@ img, svg { display: block; flex: none; }
 .win-chest { position: absolute; left: 3%; bottom: -4px; z-index: 3; display: grid; justify-items: center; animation: chest-drop .7s 1.1s backwards; }
 .win-chest > b { position: relative; z-index: 1; margin-bottom: -12px; padding: 2px 13px 4px; border-radius: 12px; background: var(--sun); font-size: 17px; font-weight: 800; }
 .win-chest .badge { z-index: 2; top: auto; right: 0; bottom: 14px; }
+.win-go { display: flex; gap: 10px; width: 100%; }
+.win-go .win-retry { flex: none; width: auto; padding-inline: 16px; background: var(--card); box-shadow: inset 0 -6px 0 var(--edge); font-size: 19px; }
 .win-stars { display: flex; align-items: flex-end; justify-content: center; gap: 6px; margin-bottom: 10px; }
 .win-stars svg { width: min(19cqw, 10cqh); height: min(19cqw, 10cqh); filter: drop-shadow(0 4px 0 #8a5a0d); }
 .win-stars svg:nth-child(2) { width: min(25cqw, 13cqh); height: min(25cqw, 13cqh); margin-bottom: 12px; }

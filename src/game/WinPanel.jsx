@@ -41,7 +41,7 @@ export function WinChest({ chests, owner, progress, onOpenChest }) {
 }
 
 // الفوز بصير بنفس المكان: هاد بس اللي بحل محل الأجوبة
-export function WinPanel({ number, result, go, onNext }) {
+export function WinPanel({ number, result, go, onNext, onRetry }) {
   const [gems, setGems] = useState(0);
 
   useEffect(() => {
@@ -59,8 +59,11 @@ export function WinPanel({ number, result, go, onNext }) {
     <div className="win" role="dialog" aria-label="نتيجة المرحلة">
       {result.gems > 0 && <p className="win-gems"><Gem size={30} /><span dir="ltr">+{gems}</span></p>}
       {result.streak > 1 && <p className="win-note"><Icon name="star" size={20} />{result.streak} مراحل ورا بعض بـ3 نجوم!</p>}
-      <button className="btn" autoFocus onClick={() => (number < LEVELS.length ? onNext() : go('map'))}>{number < LEVELS.length ? 'كمّل' : 'للخريطة'}</button>
       {result.helped && <p className="win-note">استعملت مساعدة، جرّب بكرا لـ3 نجوم</p>}
+      <div className="win-go">
+        <button className="btn" autoFocus onClick={() => (number < LEVELS.length ? onNext() : go('map'))}>{number < LEVELS.length ? 'كمّل' : 'للخريطة'}</button>
+        <button className="btn win-retry" onClick={() => { sfx('button'); onRetry(); }}><Icon name="retry" size={24} />إعادة</button>
+      </div>
     </div>
   );
 }

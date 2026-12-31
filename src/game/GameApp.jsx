@@ -20,6 +20,7 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
   const [route, setRoute] = useState(readRoute);
   const [hub, setHub] = useState('home'); // لوين بنرجع من الألبوم والترتيب
   const [hop, setHop] = useState(null); // المرحلة اللي اللاعب بنط منها
+  const [round, setRound] = useState(0); // كل إعادة للمرحلة بتبدأ من الأول
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   // الشاشة محفوظة بالرابط، فزر الرجوع بالتلفون بشتغل زي التطبيق
@@ -114,7 +115,7 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
   if (level) {
     page = (
       <LevelPage
-        key={level}
+        key={`${level}-${round}`}
         player={player}
         epoch={epoch}
         onOpenChest={openChest}
@@ -129,6 +130,7 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
           setHop(level);
           show('map');
         }}
+        onRetry={() => setRound((n) => n + 1)}
         onComplete={(stars) => completeLevel(level, stars)}
       />
     );
