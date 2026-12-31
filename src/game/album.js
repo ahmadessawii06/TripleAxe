@@ -222,3 +222,13 @@ export function gemsOf(owner, progress, chest) {
 }
 // هدول إلهم لحظة إنجاز كاملة أول مرة بيجوا
 export const isBoss = (id) => id.endsWith(':warden') || id.endsWith(':wither') || id === DRAGON;
+export const nextCopies = (level) => COPIES[level] ?? null;
+// وين واصل الكرت بشريط الخبرة: كم خانة للمستوى الجاي، وكم معبّى منها
+export function xpOf({ levels, copies, shards, need, target }, id) {
+  const level = levels[id] ?? 0;
+  if (level >= TOP) return { level, filled: 1, size: 1 };
+  if (rankOf(id) === 3) return { level, filled: id === target ? shards : 0, size: id === target ? need : ICE_LEVEL_COST };
+  const from = COPIES[level - 1] ?? 0;
+  return { level, filled: (copies[id] ?? 0) - from, size: COPIES[level] - from };
+}
+
