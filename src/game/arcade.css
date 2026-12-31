@@ -28,3 +28,12 @@
 .counts .tile { height: min(9.5cqh, 74px); font: 800 38px/1 var(--block); }
 .counts[inert] { opacity: .35; }
 .counts .is-wrong { background: var(--bad); box-shadow: inset 0 -5px 0 var(--bad-edge); color: #fff; }
+
+/* الفرز السريع */
+.sort-item { display: grid; place-items: center; height: min(27cqh, 220px); border-radius: 18px; background: var(--card); animation: sort-in .2s var(--out); }
+.sort-item .art { width: auto; height: min(20cqh, 160px); max-width: 80%; object-fit: contain; }
+.sort-bins { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sort-bins .btn { height: min(13cqh, 104px); font-size: 24px; color: #fff; }
+.sort-bins .sort-0 { background: var(--leaf); box-shadow: inset 0 -7px 0 var(--leaf-edge); }
+.sort-bins .sort-1 { background: #7a48cc; box-shadow: inset 0 -7px 0 #54309a; }
+@keyframes sort-in { from { transform: translateY(-26px) scale(.85); opacity: 0; } }
