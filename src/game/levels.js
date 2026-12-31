@@ -152,7 +152,7 @@ const WORLD1 = [
       { text: 'الواردن أعمى وبمشي على الصوت', answer: true, art: ['m:warden'] },
       { text: 'سيف الذهب ضربته أقوى من سيف الحديد', answer: false, art: ['i:gold_ingot', 'i:iron_ingot'] },
       { text: 'البيجلن بتركك إذا لابس قطعة ذهب', answer: true, art: ['m:piglin', 'i:golden_helmet'] },
-      { text: 'الشولكر بتلاقيه بقلعة النذر', answer: false, art: ['m:shulker'] },
+      { text: 'الشولكر بتلاقيه بالنذر فورترس', answer: false, art: ['m:shulker'] },
     ],
   },
   {
