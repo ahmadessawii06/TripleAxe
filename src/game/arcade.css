@@ -3,3 +3,12 @@
 .picks .pic { height: min(15cqh, 118px); }
 .picks .pic.is-done { background: color-mix(in srgb, var(--p) 42%, #fff); box-shadow: inset 0 -5px 0 var(--p); }
 .picks .pic.is-bad { animation: shake .4s; }
+
+/* شو بطلع؟ */
+.table { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 8px 12px; border-radius: 20px; background: var(--card); direction: ltr; animation: rise .3s var(--out); }
+.table .craft-grid { grid-template-columns: repeat(3, min(6.6cqh, 52px)); padding: 4px; background: none; }
+.table .cell { height: min(6.6cqh, 52px); padding: 5px; border-radius: 10px; }
+.table > svg { flex: none; color: var(--ink); opacity: .55; }
+.table-out { display: grid; place-items: center; flex: none; width: min(12cqh, 92px); aspect-ratio: 1; padding: 10px; border-radius: 16px; background: color-mix(in srgb, var(--c) 24%, var(--page)); font: 800 46px/1 var(--block); }
+.table-out .art { width: 100%; height: 100%; object-fit: contain; animation: jump .4s; }
+.table > small { position: absolute; top: 8px; right: 14px; font: 800 20px/1 var(--block); }
