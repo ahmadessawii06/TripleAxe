@@ -1,6 +1,6 @@
 import { ShowCard } from './AlbumCard';
 import { Hero } from './Hero';
-import { Icon } from './Icon';
+import { Heart } from './Icon';
 import { TopBar } from './Bars';
 import { albumOf, ownerKey, showOf } from './album';
 import { HEROES, nameOfHero } from './heroes';
@@ -39,7 +39,7 @@ export function RankPage({ player, epoch, progress, offline, onBack }) {
               <div>
                 {player && ready && <strong>{place}</strong>}
                 <b>{nameOfHero(id)}</b>
-                {ready ? <><span><Icon name="star" size={16} />{stars}</span><small>المرحلة {level}</small></> : player && <small>لسا ما بلّش</small>}
+                {ready ? <><span><Heart size={16} />{stars}</span><small>المرحلة {level}</small></> : player && <small>لسا ما بلّش</small>}
               </div>
             </li>
           ))}
