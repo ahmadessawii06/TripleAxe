@@ -286,6 +286,7 @@ img, svg { display: block; flex: none; }
 .sheet { width: calc(100% - 20px); margin: 10px 10px calc(10px + env(safe-area-inset-bottom)); display: grid; gap: 10px; padding: 22px 18px 18px; background: var(--card); animation: lift .4s var(--out); }
 .sheet h2 { margin-bottom: 4px; font-size: 36px; text-align: center; }
 .sheet { max-height: calc(100cqh - 20px); overflow: hidden auto; }
+@container (max-height: 700px) { .sheet { gap: 6px; padding-block: 14px; } .sheet h2 { margin: 0; font-size: 28px; line-height: 1.2; } .sheet .btn { min-height: 48px; } }
 .sheet .btn { margin-top: 4px; }
 .sheet-row { display: flex; gap: 8px; }
 .sheet-row .btn { padding-inline: 8px; }
