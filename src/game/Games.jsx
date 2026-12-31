@@ -8,7 +8,7 @@ import { sfx } from './sfx';
 
 // ألعاب صغيرة. نفس نظام اللوحات: onSolved للفوز، onMiss للغلطة (مع صوت)، onFault بتنقص قلب بصمت
 
-function Start({ children, again, onStart }) {
+export function Start({ children, again, onStart }) {
   return (
     <div className="game-start">
       <p>{again ? 'قريبة! جرّب كمان مرة' : children}</p>
