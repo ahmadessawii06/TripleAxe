@@ -11,3 +11,14 @@ import './admin.css';
 
 const TABS = { all: 'الملخص', kinds: 'الأنواع', hard: 'الصعوبة', levels: 'المراحل' };
 const tap = (run) => () => { sfx('button'); run(); };
+
+// الشريط بيقارن الأعداد ببعض، فالأكبر بيعبّي السطر
+function Bar({ name, part, max, all, note, icon }) {
+  return (
+    <>
+      <span className="adm-line">{icon && <Icon name={icon} size={18} />}<b>{name}</b><span>{part}</span><em>{share(part, all)}</em></span>
+      <i className="adm-bar"><i style={{ width: `${(part / max) * 100}%` }} /></i>
+      {note && <small>{note}</small>}
+    </>
+  );
+}
