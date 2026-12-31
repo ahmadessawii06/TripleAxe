@@ -76,8 +76,6 @@ export const KINDS = {
   boss: { label: 'الزعيم', color: '#ffc72e', icon: 'crown' },
 };
 
-const _ = null;
-const STICK = 'i:stick';
 const PLANK = 'b:oak_planks';
 const COBBLE = 'b:cobblestone';
 const GLASS = 'b:glass';
@@ -94,33 +92,63 @@ const OBSIDIAN = 'b:obsidian';
 const WORLD1 = [
   // كل 4 مراحل وحدة صعبة كثير (hard)
   { kind: 'pics', bg: 'desert', art: ['i:sun'], q: 'مين فيهم الشمس ما بتحرقه؟', options: ['m:husk', 'm:zombie', 'm:skeleton', 'm:stray'], why: 'الهاسك زومبي الصحراء، والشمس ما بتأثر عليه' },
-  { kind: 'craft', bg: 'forest', art: ['i:bow'], q: 'اصنع القوس', grid: [_, STICK, 'i:string', STICK, _, 'i:string', _, STICK, 'i:string'], extra: ['i:iron_ingot', 'i:slime_ball'] },
+  { kind: 'letters', bg: 'library', art: ['m:evoker'], q: 'الإيفوكر بوقّع غرض بنقذك من الموت، شو اسمه؟', answer: 'توتم', why: 'لازم يكون بإيدك لحظة الموت' },
+  { kind: 'versus', bg: 'cave', art: ['m:iron_golem'], q: 'مين صحته أكثر؟', unit: 'نقطة', duels: [['m:warden', 'm:iron_golem', 500, 100], ['m:iron_golem', 'm:enderman', 100, 40], ['m:enderman', 'm:creeper', 40, 20], ['m:blaze', 'm:ghast', 20, 10], ['m:zombie', 'm:spider', 20, 16], ['m:cow', 'm:chicken', 10, 4]] },
+  { kind: 'redstone', hard: true, bg: 'smithy', art: ['i:redstone'], q: 'لفّ القطع ووصّل الكهربا لكل اللمبات', size: 5, seconds: 60 },
+  { kind: 'order', bg: 'cave', art: ['b:diamond_ore'], q: 'رتّب المعاول من الأسرع للأبطأ', items: ['i:golden_pickaxe', 'i:netherite_pickaxe', 'i:diamond_pickaxe', 'i:iron_pickaxe'], why: 'الذهب أسرع معول، بس بنكسر بسرعة!' },
+  { kind: 'choice', bg: 'nether', zoom: 't:ancient_debris_side', q: 'قرّبنا الصورة كثير.. شو هاد البلوك؟', options: ['نذرايت', 'خشب بلوط', 'نذراك', 'تراب'], solvedArt: ['b:ancient_debris'], why: 'هيك شكله وهو خام، قبل ما نشويه بالفرن' },
   {
-    kind: 'truth', bg: 'forest', q: '3 ورا بعض بدون غلط',
-    statements: [
-      { text: 'الاندرمان بتأذى من المي', answer: true, art: ['m:enderman', 'i:water_bucket'] },
-      { text: 'فيك تروّض الدب القطبي بالسمك', answer: false, art: ['m:polar_bear'] },
-      { text: 'الكريبر بهرب من القطط', answer: true, art: ['m:creeper', 'm:cat'] },
+    kind: 'liar', bg: 'library', art: ['m:villager'], q: 'القروي قال 4 أشياء، وين الكذبة؟',
+    rounds: [
+      ['الاندرمان بقدر يفتح الأبواب', 'الغاست صحته أقل من الزومبي', 'الفانتوم بخاف من القطط', 'الكريبر المشحون بنزّل راس الموب اللي بقتله'],
+      ['الأوبسيديان ما بنكسر إلا بنذرايت', 'الذهب أسرع معول باللعبة', 'السلحفاة بترجع تبيض وين انولدت', 'الحليب بشيل السم'],
+      ['المي بتطفي الـTNT وهو مولّع', 'السرير بنفجر بالإند', 'اليقطينة عراسك بتحميك من نظرة الاندرمان', 'الواردن ما بشوف أبداً'],
     ],
   },
-  { kind: 'letters', bg: 'library', art: ['m:evoker'], q: 'الإيفوكر بوقّع غرض بنقذك من الموت، شو اسمه؟', answer: 'توتم', why: 'لازم يكون بإيدك لحظة الموت' },
-  { kind: 'order', bg: 'cave', art: ['b:diamond_ore'], q: 'رتّب المعاول من الأسرع للأبطأ', items: ['i:golden_pickaxe', 'i:netherite_pickaxe', 'i:diamond_pickaxe', 'i:iron_pickaxe'], why: 'الذهب أسرع معول، بس بنكسر بسرعة!' },
-  { kind: 'choice', bg: 'nether', zoom: 't:ancient_debris_side', q: 'قرّبنا الصورة كثير.. شو هاد البلوك؟', options: ['حطام أثري', 'خشب بلوط', 'نذراك', 'تراب'], solvedArt: ['b:ancient_debris'], why: 'منه بنعمل النذرايت' },
-  { kind: 'pics', badge: 'sound', bg: 'cave', clip: 'skeleton', q: 'صوت مين هاد؟', options: ['m:skeleton', 'm:spider', 'm:zombie', 'm:enderman'] },
+  { kind: 'code', hard: true, bg: 'cave', art: ['b:chest'], q: 'الصندوق مقفول بشيفرة! 4 خامات بدون تكرار', length: 4 },
   { kind: 'match', bg: 'nether', art: ['i:diamond_sword'], q: 'مين بوقّع شو؟', pairs: [['m:blaze', 'i:blaze_rod'], ['m:ghast', 'i:ghast_tear'], ['m:enderman', 'i:ender_pearl'], ['m:slime', 'i:slime_ball']] },
-  { kind: 'number', bg: 'library', art: ['b:bookshelf', 'i:enchanted_book'], q: 'كم رف كتب بدك حول طاولة التسحير لأقوى مستوى؟', answer: 15 },
-  { kind: 'multi', bg: 'nether', art: ['m:portal'], q: 'مين فيهم بعيش بالنذر؟', right: ['m:ghast', 'm:strider', 'm:piglin', 'm:magma_cube'], wrong: ['m:shulker', 'm:evoker'] },
+  {
+    kind: 'boss', bg: 'cave', art: ['m:piglin'],
+    rounds: [
+      { q: 'شو بخاف منه البيجلن؟', options: ['سول فاير', 'اللافا', 'المي', 'المشعل'], art: ['m:piglin'] },
+      { q: 'كم خانة بالصندوق الكبير؟', options: ['54', '27', '48', '64'], art: ['b:chest'] },
+      { q: 'لكم بلوك بتوصل إشارة الريدستون؟', options: ['15', '16', '12', '10'], art: ['i:redstone'] },
+      { q: 'على أي ارتفاع الدايموند أكثر؟', options: ['59-', '0', '16-', '32-'], art: ['b:diamond_ore'] },
+      { q: 'مين بوقّع الترايدنت؟', options: ['الدراوند', 'الجارديان', 'الإلدر جارديان', 'الدلفين'], art: ['i:trident'] },
+      { q: 'كم ثانية بتولّع الـTNT قبل ما تنفجر؟', options: ['4', '2', '6', '8'], art: ['b:tnt'] },
+    ],
+  },
 
   { kind: 'letters', badge: 'boss_who', bg: 'end', art: ['m:shulker'], shadow: true, hints: ['ضربتي بتطيّرك لفوق', 'بتخبى جوا بيتي', 'من صدفتي بتعمل صندوق متنقل'], answer: 'شولكر' },
-  { kind: 'craft', bg: 'desert', art: ['b:tnt'], q: 'اصنع الـTNT', grid: ['i:gunpowder', 'b:sand', 'i:gunpowder', 'b:sand', 'i:gunpowder', 'b:sand', 'i:gunpowder', 'b:sand', 'i:gunpowder'], extra: ['i:redstone', 'i:coal'] },
+  { kind: 'versus', hard: true, bg: 'deepdark', art: ['m:elder_guardian'], q: 'مين صحته أكثر؟ بسرعة!', unit: 'نقطة', seconds: 5, duels: [['m:elder_guardian', 'm:piglin_brute', 80, 50], ['m:piglin_brute', 'm:enderman', 50, 40], ['m:witch', 'm:evoker', 26, 24], ['m:camel', 'm:polar_bear', 32, 30], ['m:turtle', 'm:panda', 30, 20], ['m:shulker', 'm:vindicator', 30, 24], ['m:breeze', 'm:witch', 30, 26], ['m:armadillo', 'm:fox', 12, 10], ['m:bat', 'm:snow_golem', 6, 4], ['m:villager', 'm:spider', 20, 16]] },
   { kind: 'choice', bg: 'forest', art: ['m:villager'], q: 'ضربت صاعقة قروي، شو بصير فيه؟', options: ['بصير ساحرة', 'بصير قروي زومبي', 'بصير بيلجر', 'بموت وبس'] },
-  { kind: 'memory', bg: 'cave', art: ['i:diamond', 'i:emerald', 'i:redstone'], q: 'لاقي كل زوجين', cards: ['i:diamond', 'i:emerald', 'i:redstone', 'i:lapis_lazuli', 'i:quartz', 'i:amethyst_shard'] },
-  { kind: 'number', bg: 'deepdark', art: ['m:warden'], q: 'كم نقطة صحة عند الواردن؟ (اللاعب عنده 20)', answer: 500, why: 'يعني 250 قلب، أقوى من التنين!' },
-  { kind: 'pics', bg: 'nether', art: ['i:lava_bucket'], q: 'مين فيهم بتركبه وبتمشي فوق اللافا؟', options: ['m:strider', 'm:magma_cube', 'm:blaze', 'm:piglin'] },
-  { kind: 'letters', badge: 'boss_who', bg: 'forest', art: ['m:panda'], shadow: true, hints: ['أكلي المفضل البامبو', 'بيتي بالجنغل', 'ابني الصغير بعطس فجأة وبخوّفني'], answer: 'باندا' },
   { kind: 'order', bg: 'deepdark', art: ['i:golden_apple'], q: 'رتّبهم من الأكثر صحة للأقل', items: ['m:warden', 'm:ravager', 'm:enderman', 'm:creeper'], why: '500 ثم 100 ثم 40 ثم 20' },
-  { kind: 'letters', bg: 'ocean', zoom: 't:sponge', q: 'هاد البلوك بشفط المي، شو اسمه؟', answer: 'اسفنج', solvedArt: ['b:sponge'], why: 'بتلاقيه بمعابد المحيط' },
-  { kind: 'multi', bg: 'end', art: ['i:ender_eye'], q: 'شو بنحتاج عشان نصنع عين الإندر؟', right: ['i:ender_pearl', 'i:blaze_powder'], wrong: ['i:ghast_tear', 'i:glowstone_dust', 'i:slime_ball', 'i:emerald'] },
+  { kind: 'number', bg: 'deepdark', art: ['m:warden'], q: 'كم نقطة صحة عند الواردن؟ (اللاعب عنده 20)', answer: 500, why: 'يعني 250 قلب، أقوى من التنين!' },
+  { kind: 'redstone', hard: true, bg: 'deepdark', art: ['i:redstone'], q: 'الشبكة كبرت! ضوّيهم كلهم', size: 6, seconds: 90 },
+  {
+    kind: 'liar', bg: 'end', art: ['m:evoker'], q: 'هالمرة أصعب.. وين الكذبة؟',
+    rounds: [
+      ['سهام الستراي بتسمّمك', 'البيجلن بتركك لو لابس قطعة ذهب', 'بيضة التنين بتنتقل إذا ضربتها', 'ضربة الويذر سكيلتون بتأكل من صحتك شوي شوي'],
+      ['الأكسولوتل بتلاقيه بالأنهار', 'اللاما بتبصق عليك', 'الفانتوم بطلع إذا ما نمت 3 أيام', 'الدلفين بموت إذا ضل برا المي'],
+      ['Fortune بزيد خشب الشجر', 'Mending و Infinity ما بيجوا سوا عالقوس', 'Thorns بتأذي اللي بضربك', 'Silk Touch بخليك تاخد البلوك زي ما هو'],
+      ['الشولكر بوكس بفضى إذا كسرته', 'الإليترا بتتصلّح بجلد الفانتوم', 'التوتم بنقذك حتى لو بإيدك الشمال', 'الإندر تشست فيه نفس أغراضك وين ما فتحته'],
+    ],
+  },
+  { kind: 'multi', bg: 'end', art: ['i:ender_eye'], q: 'شو بنحتاج عشان نصنع إندر آي؟', right: ['i:ender_pearl', 'i:blaze_powder'], wrong: ['i:ghast_tear', 'i:glowstone_dust', 'i:slime_ball', 'i:emerald'] },
+  { kind: 'letters', bg: 'ocean', zoom: 't:sponge', q: 'هاد البلوك بشفط المي، شو اسمه؟', answer: 'اسفنج', solvedArt: ['b:sponge'], why: 'بتلاقيه بالأوشن مونيومنت' },
+  {
+    kind: 'boss', hard: true, bg: 'nether', art: ['m:wither'],
+    rounds: [
+      { q: 'كم دقيقة اليوم الكامل بماينكرافت؟', options: ['20', '10', '24', '30'], art: ['i:clock_00'] },
+      { q: 'كم بلوك حديد بدو هرم البيكون الكامل؟', options: ['164', '144', '180', '128'], art: ['b:beacon'] },
+      { q: 'من كم بلوك ببلش الوقوع يأذيك؟', options: ['4', '3', '5', '6'], art: ['i:iron_boots'] },
+      { q: 'أي بلوك بكتم الصوت عن الواردن؟', options: ['الصوف', 'الطحلب', 'القش', 'السلايم'], art: ['m:warden'] },
+      { q: 'مشيت بلوك بالنذر، كم بصير بالعالم العادي؟', options: ['8', '4', '10', '16'], art: ['m:portal'] },
+      { q: 'كم قطعة نذرايت بدها السبيكة الوحدة؟ (غير الذهب)', options: ['4', '2', '3', '8'], art: ['b:ancient_debris'] },
+      { q: 'شو أول إشي بتحطه بقنينة المي لأغلب الجرعات؟', options: ['نذر وارت', 'بليز باودر', 'غلوستون داست', 'سكر'], art: ['i:brewing_stand'] },
+      { q: 'كم خانة بالشولكر بوكس؟', options: ['27', '18', '36', '54'], art: ['m:shulker'] },
+    ],
+  },
 
   { kind: 'choice', bg: 'end', art: ['i:elytra'], q: 'وين بتلاقي الإليترا؟', options: ['إند شيب', 'إنشنت سيتي', 'نذر فورترس', 'جنغل تمبل'] },
   { kind: 'craft', bg: 'smithy', art: ['b:piston'], q: 'اصنع البيستون', grid: [PLANK, PLANK, PLANK, COBBLE, 'i:iron_ingot', COBBLE, COBBLE, 'i:redstone', COBBLE], extra: ['i:slime_ball', 'i:gold_ingot'] },
