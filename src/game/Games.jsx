@@ -510,7 +510,7 @@ export function PeekBoard({ level, seed, onSolved, onMiss, onFault }) {
 
   return (
     <>
-      <p className="tip">{open.length < 6 ? `اكسر بلوكات واحزر. باقيلك ${5 - open.length} للـ3 نجوم` : 'كل ما كسرت أقل، نجومك أكثر'}</p>
+      <p className="tip">{open.length < 6 ? `اكسر بلوكات واحزر. باقيلك ${5 - open.length} للـ3 قلوب` : 'كل ما كسرت أقل، قلوبك أكثر'}</p>
       <div className="peek" dir="ltr">
         <img className="peek-bg" src={`/art/bg-${level.bg}.webp`} alt="" />
         <img className="peek-art" src={level.image} alt="" draggable="false" />
