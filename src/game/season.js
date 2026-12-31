@@ -106,3 +106,20 @@ const countQs = RECIPES.flatMap((recipe) => {
     .map(([id, n]) => ({ q: `كم ${nameOf(id)} بدك عشان تصنع ${nameOf(recipe.id)}؟`, answer: n, art: [recipe.id] }));
 });
 const numberLevel = ({ q, answer, art, why }, i) => () => ({ kind: 'number', bg: bgOf(i + 31), art: [art].flat(), q, answer, why });
+
+// ===== المقارنات =====
+const fixed = MOBS.filter(({ id }) => !['m:horse', 'm:donkey', 'm:llama', 'm:magma_cube', 'm:slime'].includes(id));
+const SCALES = [
+  { list: fixed.map(({ id, hp }) => [id, hp]), q: 'مين صحته أكثر؟', unit: 'نقطة', order: 'رتّبهم من الأكثر صحة للأقل', bg: 'deepdark' },
+  { list: FOOD, q: 'مين بشبّع أكثر؟', unit: 'نقاط', order: 'رتّب الأكل من الأكثر إشباع للأقل', bg: 'forest' },
+  { list: LASTS, q: 'مين بعيش أكثر قبل ما ينكسر؟', unit: 'مرة', order: 'رتّبهم من اللي بعيش أكثر للأقل', bg: 'smithy' },
+  { list: FUEL, q: 'مين بضل شغال بالفرن أكثر؟', unit: 'غرض', order: 'رتّب الوقود من الأقوى للأضعف', bg: 'smithy' },
+  { list: HITS, q: 'ضربة مين أقوى؟', unit: 'نقطة', order: 'رتّبهم من الأقوى ضربة للأضعف', bg: 'cave' },
+];
+// أغراض قيمها مختلفة، من الأكبر للأصغر
+const ladder = (list, many, seed) => {
+  const out = [];
+  for (const row of mix(list, seed)) if (out.length < many && !out.some(([, n]) => n === row[1])) out.push(row);
+  return out.sort((a, b) => b[1] - a[1]);
+};
+const duels = (list, many, seed) => times(many, (i) => ladder(list, 2, seed * 13 + i)).filter((two, i, all) => two.length === 2 && all.findIndex((o) => o[0][0] === two[0][0] && o[1][0] === two[1][0]) === i).map(([[a, x], [b, y]]) => [a, b, x, y]);
