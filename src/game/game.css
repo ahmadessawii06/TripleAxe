@@ -119,7 +119,7 @@ img, svg { display: block; flex: none; }
 .answers > * { animation: rise .35s var(--out) .12s backwards; }
 .answers > :nth-child(2) { animation-delay: .19s; }
 .answers > :nth-child(3) { animation-delay: .26s; }
-.scene { position: relative; flex: 1 0 130px; max-height: 270px; align-self: stretch; }
+.scene { position: relative; flex: 1 0 130px; max-height: max(270px, 46cqh); align-self: stretch; overflow-x: clip; }
 .scene > * { position: absolute; }
 /* الأغراض بإيد أحمد لحد ما يرميها */
 .scene-wait [data-item] { visibility: hidden; z-index: 2; pointer-events: none; }
