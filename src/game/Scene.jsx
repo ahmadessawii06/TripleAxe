@@ -13,6 +13,10 @@ export function Scene({ level, buddy, art, solved, won, misses, enter, arrived, 
   const [big, setBig] = useState(false);
   const shown = (solved && level.solvedArt) || art || level.art || [];
   const zooming = level.zoom && !solved;
+  // قديش مقرّبين ووين. كل غلطة بتبعّد شوي، إلا لما يكونوا كذا سؤال ورا بعض
+  const close = level.close;
+  const scale = Math.max(1.4, (close === undefined ? 4.2 : 4.6) - (level.steps || level.rounds ? 0 : misses * 1.2));
+  const focus = close === undefined ? undefined : `${18 + ((close * 37) % 64)}% ${18 + ((close * 53) % 64)}%`;
 
   const hasItems = zooming || level.kind === 'puzzle' || Boolean(level.clip) || shown.length > 0;
 
@@ -86,7 +90,7 @@ export function Scene({ level, buddy, art, solved, won, misses, enter, arrived, 
       )}
       {zooming && (
         <span data-item className="scene-zoom">
-          <img src={artSrc(level.zoom)} alt="" style={{ transform: `scale(${Math.max(1.4, 4.2 - misses * 1.2)})` }} />
+          <img src={artSrc(level.zoom)} alt="" key={level.zoom} style={{ transform: `scale(${scale})`, transformOrigin: focus }} />
         </span>
       )}
       {level.clip && !solved && (
