@@ -428,6 +428,8 @@ img, svg { display: block; flex: none; }
   .gems { padding-inline: 10px; font-size: 18px; }
   .dock { grid-template-columns: 66px 1fr 66px; gap: 8px; }
   .dock .btn { padding-inline: 8px; font-size: 21px; }
+  .craft-grid { grid-template-columns: repeat(3, 54px); }
+  .cell { height: 54px; }
 }
 @media (max-height: 700px) {
   .topbar { padding-block: calc(8px + env(safe-area-inset-top)) 4px; }
