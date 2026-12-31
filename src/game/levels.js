@@ -1,3 +1,4 @@
+import { BANK_NAMES } from './bank';
 import { WORLD2 } from './world2';
 
 // ===== الصور =====
@@ -34,7 +35,7 @@ const NAMES = {
   'b:end_portal_frame': 'إند بورتال فريم', 'b:vault': 'فولت', 'i:bell': 'جرس', 'i:iron_hoe': 'مجرفة زرع', 'i:potion': 'جرعة',
 };
 const ICE_NAMES = { 'ice:warden': 'الواردن الجليدي', 'ice:wither': 'الويذر الجليدي', 'ice:dragon': 'التنين الجليدي' };
-export const nameOf = (key) => NAMES[key] ?? ICE_NAMES[key] ?? '';
+export const nameOf = (key) => NAMES[key] ?? ICE_NAMES[key] ?? BANK_NAMES[key] ?? '';
 
 // ===== أنواع المراحل =====
 export const KINDS = {
