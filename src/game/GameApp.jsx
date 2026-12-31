@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { HomePage } from './HomePage';
 import { MapPage } from './MapPage';
 import { AlbumPage } from './AlbumPage';
+import { gemsOf, ownerKey } from './album';
 import { LevelPage } from './LevelPage';
 import { RankPage } from './RankPage';
 import { SettingsSheet } from './SettingsSheet';
@@ -14,7 +15,7 @@ import { setSoundEnabled, sfx, stopClip } from './sfx';
 const readRoute = () => window.location.hash.slice(1) || 'home';
 
 export function GameApp({ player, onSignedOut, onSwitch }) {
-  const { progress, setProgress, reset, send, offline } = useAccount(player, onSignedOut);
+  const { progress, epoch, setProgress, reset, send, offline } = useAccount(player, onSignedOut);
   const [dev, setDev] = useState(() => canUseDev(player) && loadDevMode()); // كل المراحل مفتوحة، وولا إشي بنحفظ بالتقدم
   const [route, setRoute] = useState(readRoute);
   const [hub, setHub] = useState('home'); // لوين بنرجع من الألبوم والترتيب
@@ -89,6 +90,8 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
     return gems;
   };
 
+  const openChest = (id) => setProgress((p) => (p.opened.includes(id) ? p : { ...p, opened: [...p.opened, id], gems: p.gems + gemsOf(ownerKey(player, epoch), p, id) }));
+
   // هدية يومية: ما في عقاب إذا نسيها يوم
   const today = dayOf(new Date());
   const [gotGift, setGotGift] = useState(0);
@@ -130,7 +133,7 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
   } else if (route === 'map' || wanted) {
     page = <MapPage player={player} progress={progress} dev={dev} hop={hop} go={go} onArrive={(n) => { setHop(null); show(`level-${n}`); }} />;
   } else if (route === 'album') {
-    page = <AlbumPage progress={progress} dev={dev} onBack={() => go(hub)} />;
+    page = <AlbumPage player={player} epoch={epoch} progress={progress} dev={dev} onOpenChest={openChest} onShow={(id) => update({ show: id })} onLevel={(n) => go(`level-${n}`)} onBack={() => go(hub)} />;
   } else if (route === 'rank') {
     page = <RankPage player={player} progress={progress} offline={offline} onBack={() => go(hub)} />;
   } else {

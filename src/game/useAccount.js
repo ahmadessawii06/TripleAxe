@@ -62,5 +62,5 @@ export function useAccount(player, onSignedOut) {
     return Boolean(answer.state);
   };
 
-  return { progress: account.progress, setProgress, reset, send, offline: failed > 0 };
+  return { progress: account.progress, epoch: account.base?.epoch, setProgress, reset, send, offline: failed > 0 };
 }

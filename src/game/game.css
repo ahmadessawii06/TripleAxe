@@ -24,7 +24,7 @@ img, svg { display: block; flex: none; }
 .app { position: relative; height: 100dvh; max-width: 480px; margin: auto; overflow: hidden; background: var(--page); container-type: size; }
 .app > main { position: absolute; inset: 0; display: flex; flex-direction: column; }
 
-.btn, .option, .pic, .match-card, .card, .tile, .note, .mob, .game-start, .word-grid, .craft-grid, .number, .album-count, .toast, .peek, .puzzle, .odd, .bridge, .catch, .mob-big img { border-radius: 18px; }
+.btn, .option, .pic, .match-card, .card, .tile, .note, .mob, .game-start, .word-grid, .craft-grid, .number, .toast, .peek, .puzzle, .odd, .bridge, .catch, .mob-big img { border-radius: 18px; }
 .icon-btn, .gems, .item, .cell, .slot, .help, .word-list li, .rock, .plank, .mob img, .win-note, .clip-again, .pic .art, .match-card .art { border-radius: 13px; }
 .letter, .item .art, .card .art, .odd button, .peek-covers button { border-radius: 7px; }
 .sheet, .mob-big, .bubble { border-radius: 26px; }
@@ -295,23 +295,12 @@ img, svg { display: block; flex: none; }
 .album, .rank { background: url(/art/bg-library.webp) 50% 40% / cover; }
 .rank { background-image: url(/art/bg-smithy.webp); }
 .album-body, .rank-body { flex: 1; overflow-y: auto; padding: 4px 14px 18px; scrollbar-width: none; }
-.album-count { display: grid; gap: 8px; margin-bottom: 12px; padding: 14px 18px; background: var(--card); text-align: center; }
-.album-count b { font: 800 32px/1 var(--block); }
-.album-count small { color: var(--soft); font-size: 14.5px; }
 .bar { height: 14px; background: var(--page); overflow: hidden; }
 .bar i { display: block; height: 100%; background: var(--leaf); }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
 .mob { display: grid; grid-template-rows: 90px auto; justify-items: center; gap: 4px; padding: 7px 7px 10px; font-size: 15px; font-weight: 600; }
-.mob img { width: 100%; height: 100%; padding: 8px; object-fit: contain; background: #a9d3e4; }
-.mob:nth-child(4n + 2) img { background: #b9dca6; }
-.mob:nth-child(4n + 3) img { background: #f3c2cb; }
-.mob:nth-child(4n) img { background: #f1dc9d; }
-.mob-locked { background: #cfdee8; box-shadow: none; color: var(--soft); }
-.mob.mob-locked img { background: none; filter: brightness(0) opacity(.22); }
 .mob-back { align-items: center; justify-content: center; }
 .mob-big { display: grid; justify-items: center; gap: 8px; width: min(82%, 330px); padding: 14px 14px 24px; background: var(--card); text-align: center; animation: lift .4s var(--out); }
-.mob-big img { width: 100%; height: 230px; padding: 18px; object-fit: contain; background: #a9d3e4; }
-.mob-big h2 { margin-top: 8px; font-size: 42px; }
 .mob-big p { color: var(--soft); font-size: 17px; text-wrap: balance; }
 
 /* التصنيفات */

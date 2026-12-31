@@ -1,46 +1,134 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { AlbumCard, CardArt, XpBar } from './AlbumCard';
 import { TopBar } from './Bars';
-import { CARDS, CARD_EVERY, cardsAt } from './album';
-import { artSrc, nameOf } from './levels';
-import { sfx } from './sfx';
+import { ChestOpening } from './ChestOpening';
+import { Crate } from './Crate';
+import { IcePane } from './IcePane';
+import { CARDS, CHESTS, CHEST_EVERY, DRAGON, DRAGON_CARD, ICE, ICE_COST, RARITIES, TOP, albumOf, cardOf, chestsText, countOf, levelGems, nearestShulker, nextCopies, ownerKey, starsText, waitingChests, xpOf } from './album';
+import { nameOfHero } from './heroes';
+import { nameOf } from './levels';
+import { playSound, sfx, voiceOf } from './sfx';
+import { usePlayers } from './usePlayers';
 
-export function AlbumPage({ progress, dev, onBack }) {
-  const have = dev ? CARDS.length : cardsAt(progress.level);
+// أرقام بعيدة، عشان التجربة ما تحرق محتوى الصناديق الحقيقية
+const DEMO = ['n901', 'g901', 'e901', 'g902', 'e902'];
+// وضع المطور: كل الكروت، وكل واحد بمستوى ومعه نسخه
+function demoOf(real) {
+  const levels = Object.fromEntries([...CARDS, ...ICE].map(([id], i) => [id, (i % TOP) + 1]));
+  const copies = Object.fromEntries(CARDS.map(([id]) => [id, nextCopies(levels[id] - 1)]));
+  return { ...real, levels, copies };
+}
+const KINDS = Object.entries(CHESTS);
+
+function dragonText(holder, player) {
+  if (!holder) return 'لصاحب أكثر نجوم';
+  return holder === player ? 'معك إنت' : `مع ${nameOfHero(holder)}`;
+}
+
+function CardSheet({ id, album, holder, player, showing, onShow, onClose }) {
+  const [, rarity, fact] = cardOf(id);
+  const level = id === DRAGON ? Number(holder === player && Boolean(player)) : album.levels[id] ?? 0;
+  const next = rarity !== 'ice' && nextCopies(level);
+  let progress = level >= TOP ? 'وصل أعلى مستوى' : next ? `كمان ${countOf(next - album.copies[id], 'نسخة', 'نسختين', 'نسخ', 'نسخة')} للمستوى ${level + 1}، وبتاخد ${levelGems(id, level + 1)} زمردة` : '';
+  if (id === DRAGON) progress = dragonText(holder, player);
+  else if (rarity === 'ice' && level < TOP) progress = id === album.target ? `معك ${album.shards} من ${album.need} قطع ${level ? 'للمستوى الجاي' : ''}` : 'دوره بعد ما تكمّل اللي قبله';
+  const pane = rarity === 'ice' && id !== DRAGON && (!level || (id === album.target && album.shards > 0));
+  return (
+    <div className="sheet-back mob-back" onClick={onClose}>
+      <div className={`mob-big big-${rarity}`} role="dialog" aria-modal="true" aria-label={nameOf(id)} onClick={(e) => e.stopPropagation()}>
+        {pane ? <span className="big-pane"><IcePane card={id} have={id === album.target ? album.shards : 0} need={level ? album.need : ICE_COST} /></span> : <CardArt id={id} level={level || 1} />}
+        <h2>{nameOf(id)}</h2>
+        <b className={`tag tag-${rarity}`}>{RARITIES[rarity].name}</b>
+        <p>{fact}</p>
+        {level > 0 && id !== DRAGON && <XpBar {...xpOf(album, id)} ice={rarity === 'ice'} />}
+        <small>{progress}</small>
+        {level > 0 && player && <button className="btn" disabled={showing} onClick={() => onShow(id)}>{showing ? 'معروض جنب اسمك' : 'اعرضه جنب اسمي'}</button>}
+        <button className="btn btn-quiet" onClick={onClose}>رجوع</button>
+      </div>
+    </div>
+  );
+}
+
+export function AlbumPage({ player, epoch, progress, dev, onOpenChest, onShow, onLevel, onBack }) {
+  const owner = ownerKey(player, epoch);
+  const { dragon } = usePlayers(player);
+  const real = albumOf(owner, progress);
+  const album = dev ? demoOf(real) : real;
+  const waiting = dev ? DEMO : waitingChests(progress);
+  const gold = nearestShulker(progress);
+  const left = CHEST_EVERY - ((progress.level - 1) % CHEST_EVERY);
   const [open, setOpen] = useState(null);
-  const left = CARD_EVERY - ((progress.level - 1) % CARD_EVERY);
+  const voice = useRef(null);
+  const [opening, setOpening] = useState(null);
 
-  const tap = (i) => {
-    sfx(i < have ? 'flip' : 'locked');
-    if (i < have) setOpen(i);
+  const holder = dragon?.holder;
+  const levelOf = (id) => (id === DRAGON ? Number(dev || (Boolean(player) && holder === player)) : album.levels[id] ?? 0);
+  const have = CARDS.filter(([id]) => levelOf(id)).length;
+  const tap = (id) => {
+    const seen = levelOf(id) || cardOf(id)[1] === 'ice';
+    sfx(seen ? 'flip' : 'locked');
+    if (levelOf(id)) voice.current = playSound(voiceOf(id), { vol: 0.8 });
+    if (seen) setOpen(id);
+  };
+  const close = () => {
+    sfx('button');
+    voice.current?.();
+    setOpen(null);
   };
 
   return (
     <main className="album">
       <TopBar title="الألبوم" gems={progress.gems} button="back" buttonLabel="رجوع" onButton={onBack} />
       <div className="album-body">
-        <div className="album-count">
-          <b>{have} من {CARDS.length}</b>
-          <div className="bar"><i style={{ width: `${(have / CARDS.length) * 100}%` }} /></div>
-          <small>{have === CARDS.length ? 'جمّعتهم كلهم، أسطورة!' : left === 1 ? 'مرحلة وحدة وبطلعلك كرت جديد' : `كمان ${left} مراحل وبطلعلك كرت جديد`}</small>
-        </div>
-        <div className="cards">
-          {CARDS.map(([id], i) => (
-            <button key={id} className={`mob${i < have ? '' : ' mob-locked'}`} aria-label={i < have ? nameOf(id) : 'كرت مقفول'} onClick={() => tap(i)}>
-              <img src={artSrc(id)} alt="" loading="lazy" />
-              <span>{i < have ? nameOf(id) : '؟'}</span>
-            </button>
+        <section className={`chest-box${waiting.length ? ' chest-ready' : ''}`}>
+          {waiting.length > 0 ? (
+            <div>
+              <h2>عندك {chestsText(waiting.length)}{waiting.length > 1 ? '، أي واحد بتفتح؟' : '! افتحه'}</h2>
+              <div className="chest-shelf">
+                {KINDS.map(([kind, { name }]) => {
+                  const mine = waiting.filter((id) => id[0] === kind);
+                  return mine.length > 0 && <button key={kind} onClick={() => { sfx('button'); setOpening(mine[0]); }}><Crate kind={kind} unit={3.9} /><b>{name}</b>{mine.length > 1 && <span className="badge" dir="ltr">×{mine.length}</span>}</button>;
+                })}
+              </div>
+            </div>
+          ) : (
+            <>
+              <Crate kind="n" unit={4.4} />
+              <div>
+                <h2>كمان {countOf(left, 'مرحلة', 'مرحلتين', 'مراحل', 'مرحلة')} وبطلعلك صندوق</h2>
+                {gold && <button className="chest-hint" onClick={() => onLevel(gold.level)}>ناقصك {starsText(gold.missing)} لشولكر. ارجع للمرحلة {gold.level}</button>}
+              </div>
+            </>
+          )}
+        </section>
+
+        <h2 className="album-title"><span>{RARITIES.ice.plural}</span><small>3 كروت بس باللعبة</small></h2>
+        <div className="cards cards-ice">
+          {[ICE[0], DRAGON_CARD, ICE[1]].map(([id]) => (
+            <AlbumCard
+              key={id}
+              id={id}
+              level={levelOf(id)}
+              onClick={() => tap(id)}
+              art={id !== DRAGON && !levelOf(id) && <span className="mob-pane"><IcePane card={id} have={id === album.target ? album.shards : 0} need={ICE_COST} /></span>}
+              note={id === DRAGON ? <small>{dragonText(holder, player)}</small> : id === album.target ? <small dir="ltr">{album.shards}/{album.need}</small> : undefined}
+            />
           ))}
         </div>
+
+        {['legend', 'rare', 'common'].map((rarity) => {
+          const cards = CARDS.filter(([, r]) => r === rarity);
+          return (
+            <section key={rarity}>
+              <h2 className="album-title"><span>{RARITIES[rarity].plural}</span><small>{cards.filter(([id]) => levelOf(id)).length} من {cards.length}</small></h2>
+              <div className="cards">{cards.map(([id]) => <AlbumCard key={id} id={id} level={levelOf(id)} onClick={() => tap(id)} />)}</div>
+            </section>
+          );
+        })}
+        {have === CARDS.length && <p className="album-done">جمّعتهم كلهم! ضايل المستويات والجليديين</p>}
       </div>
-      {open !== null && (
-        <div className="sheet-back mob-back" onClick={() => setOpen(null)}>
-          <div className="mob-big" role="dialog" aria-modal="true" aria-label={nameOf(CARDS[open][0])}>
-            <img src={artSrc(CARDS[open][0])} alt="" />
-            <h2>{nameOf(CARDS[open][0])}</h2>
-            <p>{CARDS[open][2]}</p>
-          </div>
-        </div>
-      )}
+      {open && <CardSheet id={open} album={album} holder={holder} player={player} showing={progress.show === open} onShow={(id) => { sfx('good'); onShow(id); }} onClose={close} />}
+      {opening && <ChestOpening owner={owner} progress={progress} chest={opening} onOpened={dev ? () => {} : onOpenChest} onClose={() => setOpening(null)} />}
     </main>
   );
 }
