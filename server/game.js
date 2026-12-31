@@ -93,6 +93,22 @@ async function saveAlbum(db, players, where, player, { opened, legacy, show }) {
   const mine = show === DRAGON ? (await db.collection('meta').findOne({ _id: 'dragon' }))?.holder === player._id : show === '' || Object.hasOwn(levels, show);
   if (mine) await players.updateOne(where, { $set: { show } });
 }
+
+// التنين الجليدي: نسخة وحدة. بينتقل بس لما حدا يسبق صاحبه بالنجوم، والتعادل ما بكفي
+async function dragonOf(db, all) {
+  const meta = db.collection('meta');
+  const now = await meta.findOne({ _id: 'dragon' });
+  const racing = all.filter((p) => p.pin && total(p.stars)).sort((a, b) => total(b.stars) - total(a.stars) || b.level - a.level);
+  const held = racing.find((p) => p._id === now?.holder);
+  const first = racing[0];
+  if (!first || (held && total(held.stars) >= total(first.stars))) return now;
+  const next = { holder: first._id, from: now?.holder ?? null, at: Date.now() };
+  // تلفونين سألوا بنفس اللحظة: واحد بس بينقله
+  if (!now) await meta.updateOne({ _id: 'dragon' }, { $setOnInsert: next }, { upsert: true }).catch(() => {});
+  else await meta.updateOne({ _id: 'dragon', at: now.at }, { $set: next });
+  return meta.findOne({ _id: 'dragon' });
+}
+
 const DO = {
   async login({ db, request, players, body }) {
     const pin = String(body.pin);
@@ -161,7 +177,15 @@ async function handle(request) {
   if (request.method === 'GET') {
     const all = await players.find({}, { projection: { pin: 1, level: 1, stars: 1 } }).toArray();
     // برا الحساب بنعرف بس مين مفعّل
-    return reply({ me, players: all.map(({ _id: id, pin, level, stars }) => ({ id, ready: Boolean(pin), ...(me && { level, stars: total(stars) }) })) });
+    if (!me) return reply({ me, players: all.map(({ _id: id, pin }) => ({ id, ready: Boolean(pin) })) });
+    const dragon = await dragonOf(db, all);
+    const seen = all.map((p) => ({
+      id: p._id,
+      ready: Boolean(p.pin),
+      level: p.level,
+      stars: total(p.stars),
+    }));
+    return reply({ me, players: seen, dragon: dragon && { holder: dragon.holder, from: dragon.from, at: dragon.at } });
   }
   if (request.method !== 'POST' || !request.headers.get('content-type')?.startsWith('application/json')) return fail('bad', 405);
   const text = await request.text();
