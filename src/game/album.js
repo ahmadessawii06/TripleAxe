@@ -2,6 +2,7 @@
 export const CARD_EVERY = 3;
 // محتوى كل صندوق ثابت (من اسم اللاعب ورقم الصندوق)، فبنحفظ بس أي صناديق انفتحت
 
+export const CHEST_EVERY = 3;
 export const RARITIES = {
   common: { name: 'عادي', plural: 'العاديين' },
   rare: { name: 'نادر', plural: 'النادرين' },
@@ -108,6 +109,7 @@ export const CHESTS = {
   g: { name: 'شولكر', inside: 'كرتين، ويمكن قطعة ثلج', cards: 2, odds: { common: 52, rare: 37, legend: 11 }, shard: 40, ice: 0.5 },
   e: { name: 'إندر تشست', inside: '3 كروت نادرة وفوق، وقطعة ثلج أكيد', cards: 3, odds: { common: 0, rare: 68, legend: 32 }, shard: 100, ice: 2 },
 };
+export const ENDER_EVERY = 10;
 
 // أرقام عشوائية ثابتة من نص
 function diceOf(text) {
@@ -140,3 +142,15 @@ export function lootOf(owner, id) {
   if (dice() * 100 < kind.ice) cards[cards.length - 1] = pick(ICE, dice());
   return { cards, shards };
 }
+
+export const chestsAt = (level) => Math.floor((level - 1) / CHEST_EVERY);
+const trioOf = (k) => [2, 1, 0].map((back) => k * CHEST_EVERY - back);
+const missingStars = (stars, k) => trioOf(k).reduce((sum, n) => sum + 3 - (stars[n] ?? 0), 0);
+
+// n كل 3 مراحل، g زيادة إذا الثلاثة كلهم بـ3 نجوم، e كل 10 مراحل
+export const isEarned = ({ level, stars }, id) => {
+  const k = Number(id.slice(1));
+  if (!/^[nge][1-9]\d{0,3}$/.test(id)) return false;
+  if (id[0] === 'e') return level > k * ENDER_EVERY;
+  return k <= chestsAt(level) && (id[0] === 'n' || !missingStars(stars, k));
+};
