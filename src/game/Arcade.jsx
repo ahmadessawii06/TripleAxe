@@ -105,3 +105,49 @@ export function EarsBoard({ level, seed, onSolved, onMiss }) {
     </>
   );
 }
+
+// ===== كم واحد شفت؟ rounds: [شو نعد، كم مرة، باقي الموبات، كم ثانية] =====
+const SPOTS = 20;
+export function CountBoard({ level, seed, onSolved, onMiss }) {
+  const [phase, setPhase] = useState('ready'); // ready | look | ask | done
+  const [round, setRound] = useState(0);
+  const [attempt, setAttempt] = useState(0);
+  const [picked, setPicked] = useState(null);
+  const later = useLater();
+  const [who, many, others, seconds] = level.rounds[round];
+  const salt = seed + round * 17 + attempt * 29;
+  const crowd = shuffle([...Array(many).fill(who), ...others, ...Array(SPOTS - many - others.length).fill(null)], salt);
+  const options = shuffle([many, many + 1, many - 1, many + 2], salt + 5);
+
+  const look = () => {
+    setPicked(null);
+    setPhase('look');
+    later(() => setPhase('ask'), seconds * 1000);
+  };
+  const choose = (n) => {
+    if (picked !== null) return undefined;
+    setPicked(n);
+    const right = n === many;
+    if (right && round === level.rounds.length - 1) return onSolved();
+    if (right) sfx('good');
+    else onMiss();
+    return later(() => {
+      if (right) setRound(round + 1);
+      else setAttempt(attempt + 1);
+      look();
+    }, right ? 700 : 1100);
+  };
+
+  if (phase === 'ready') return <Start onStart={look}>الموبات بتطلع ثواني وبتختفي. عدّهم بسرعة! {level.rounds.length} جولات</Start>;
+  return (
+    <>
+      <div className="score-line"><b>{round + 1} / {level.rounds.length}</b>{phase === 'look' ? <TimeBar key={salt} seconds={seconds} running /> : <span>كم {nameOf(who)} شفت؟</span>}</div>
+      <div className="crowd">
+        {phase === 'look' ? crowd.map((id, i) => <span key={`${salt}-${i}`} style={{ '--i': i % 7 }}>{id && <Pic id={id} />}</span>) : <span className="crowd-ask"><Pic id={who} /></span>}
+      </div>
+      <div className="counts" inert={phase === 'look'}>
+        {options.map((n) => <button key={n} className={`tile${picked === null || phase === 'look' ? '' : n === many ? ' is-right' : n === picked ? ' is-wrong' : ''}`} onClick={() => choose(n)}>{n}</button>)}
+      </div>
+    </>
+  );
+}
