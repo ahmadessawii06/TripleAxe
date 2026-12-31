@@ -54,3 +54,16 @@
 .range-bow { position: absolute; left: 50%; bottom: 0; width: 92px; translate: -50% 0; rotate: -45deg; image-rendering: pixelated; }
 .quiver { display: flex; align-items: center; justify-content: flex-end; gap: 6px; font: 800 28px/1 var(--block) !important; }
 .quiver img { width: 26px; image-rendering: pixelated; }
+
+/* رتّب البلوكات */
+.tubes { display: grid; grid-template-columns: repeat(var(--many), minmax(0, 62px)); justify-content: center; gap: 22px 12px; padding: 24px 12px 12px; border-radius: 20px; background: var(--card); }
+.tube { display: flex; flex-direction: column-reverse; gap: 2px; height: min(18.5cqh, 154px); padding: 5px; border-radius: 6px 6px 14px 14px; background: color-mix(in srgb, var(--c) 26%, var(--page)); box-shadow: inset 0 0 0 3px #16324a30; }
+.tube i { flex: 0 0 calc(25% - 1.5px); border-radius: 5px; background-size: cover; image-rendering: pixelated; box-shadow: inset 0 -3px 0 #0b1c2b30; animation: drop-in .18s var(--out); }
+.tube.is-up { box-shadow: inset 0 0 0 3px var(--sun-edge); background: #ffeebc; }
+.tube.is-up i:last-child { translate: 0 -16px; }
+.tube.is-full { background: #d5f2dc; box-shadow: inset 0 0 0 3px var(--leaf); }
+@keyframes drop-in { from { transform: translateY(-18px); } }
+.tube-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tube-tools .btn { height: 56px; font-size: 18px; }
+.tube-tools .btn:disabled { opacity: .45; }
+[data-motion='less'] :is(.crowd span, .sort-item, .tube i, .table) { animation: none; }
