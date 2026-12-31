@@ -358,6 +358,7 @@ export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics
     parts.forEach(([role, [x, y, z], , n], i) => {
       const turn = {
         wheel: () => rotX(step * 2),
+        lid: () => mul(move(0, mate.open * 5.5, 0), rotY(mate.open * 0.5)),
         oarR: () => mul(rotZ(-0.6), rotX(sin(step) * 0.6)),
         oarL: () => mul(rotZ(0.6), rotX(sin(step) * 0.6)),
       }[role]?.() ?? null;
