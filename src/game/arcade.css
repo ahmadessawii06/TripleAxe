@@ -1,0 +1,5 @@
+/* الألعاب الجديدة (Arcade.jsx) */
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.picks .pic { height: min(15cqh, 118px); }
+.picks .pic.is-done { background: color-mix(in srgb, var(--p) 42%, #fff); box-shadow: inset 0 -5px 0 var(--p); }
+.picks .pic.is-bad { animation: shake .4s; }
