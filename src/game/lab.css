@@ -5,6 +5,12 @@
 .lab-tabs button { height: 42px; border-radius: 12px; background: #2b4c66; color: #fff; font-size: 16px; font-weight: 700; }
 .lab-tabs [aria-pressed='true'] { background: var(--sun); color: var(--ink); }
 .lab-off { flex: none; padding: 6px 14px; background: var(--bad); color: #fff; font-size: 15px; font-weight: 600; text-align: center; }
+.lab-stage { position: relative; flex: none; height: min(30cqh, 240px); overflow: hidden; background: url(/art/bg-forest.webp) center 78% / cover; }
+.lab-stage .hero { position: absolute; left: 50%; bottom: 12px; height: 82%; translate: -50% 0; }
+.lab-heroes { position: absolute; z-index: 2; top: 10px; right: 12px; display: grid; gap: 6px; }
+.lab-heroes button { padding: 3px; border-radius: 13px; background: var(--card); }
+.lab-heroes [aria-pressed='true'] { background: var(--sun); }
+.lab-heroes .face { width: 38px; height: 38px; border-radius: 10px; background-size: 304px; background-position: -190px -38px, -38px -38px; }
 .lab-body { flex: 1; min-height: 0; padding: 14px 12px calc(20px + env(safe-area-inset-bottom)); overflow: hidden auto; }
 .lab-group + .lab-group { margin-top: 20px; }
 .lab-group h2 { font-size: 20px; }
