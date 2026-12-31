@@ -22,3 +22,11 @@ function Bar({ name, part, max, all, note, icon }) {
     </>
   );
 }
+
+function Stack({ rows }) {
+  return (
+    <span className="adm-stack">
+      {bandsOf(rows).map((many, band) => many > 0 && <i key={band} className={`band-${band}`} style={{ flexGrow: many }}>{many / rows.length > 0.05 && many}</i>)}
+    </span>
+  );
+}
