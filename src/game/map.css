@@ -1,0 +1,7 @@
+/* الخريطة: الرسمة نفسها فيها الطريق، والأزرار بتقعد على حجارها */
+@property --line { syntax: '<length-percentage>'; inherits: true; initial-value: 0px; }
+.map .topbar { position: absolute; inset: 0 0 auto; }
+.map-scroll { flex: 1; overflow: hidden auto; scrollbar-width: none; background: var(--c); }
+.map-world { position: relative; overflow: hidden; container-type: inline-size; }
+.map-lands { position: absolute; inset-inline: 0; }
+.map-land { position: absolute; inset-inline: 0; background-repeat: repeat-y; background-size: 100% auto; background-position: bottom; }
