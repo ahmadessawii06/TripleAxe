@@ -136,7 +136,7 @@ img, svg { display: block; flex: none; }
 .count-1 .prop { max-width: 92%; height: 92%; }
 .count-3 .prop { max-width: 32%; } .count-4 .prop { max-width: 24%; }
 .prop-i { width: 44%; aspect-ratio: 1; image-rendering: pixelated; }
-.count-1 .prop-i { width: auto; height: min(76%, 150px); }
+.count-1 .prop-i { width: auto; height: min(76%, max(150px, 24cqh)); }
 .prop-m { height: 88%; }
 .prop-t { width: 44%; height: auto; aspect-ratio: 1; border: 6px solid var(--card); border-radius: 18px; image-rendering: pixelated; }
 .count-1 .prop-t { height: min(80%, max(160px, 25cqh)); width: auto; }
