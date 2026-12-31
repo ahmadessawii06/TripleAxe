@@ -83,6 +83,18 @@ export function sfx(name, arg) {
   }
 }
 
+// أصوات فتح الصناديق (public/sfx): بتتحمّل قبل، عشان تشتغل على الثانية
+const loaded = {};
+export function loadSound(name) {
+  loaded[name] ??= fetch(`/sfx/${name}.mp3`)
+    .then((file) => file.arrayBuffer())
+    .then((data) => audio().decodeAudioData(data))
+    .catch(() => {
+      delete loaded[name];
+      return null;
+    });
+  return loaded[name];
+}
 export function stopClip() {
   clip?.pause();
   clip = null;
