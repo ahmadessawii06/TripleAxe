@@ -53,6 +53,7 @@ const BOARDS = {
   code: CodeBoard,
   recipe: RecipeBoard,
   ears: EarsBoard,
+  count: CountBoard,
 };
 
 // كم مرحلة ورا بعض بـ3 قلوب لحد هاي
