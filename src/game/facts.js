@@ -128,3 +128,14 @@ i:shield|336
 i:shears|238
 i:fishing_rod|64
 `).map(([id, n]) => [id, Number(n)]);
+// كم غرض بشوي بالفرن
+export const FUEL = table(`
+i:lava_bucket|100
+b:coal_block|80
+b:dried_kelp_block|20
+i:blaze_rod|12
+i:coal|8
+i:oak_boat|6
+b:oak_planks|1.5
+i:stick|0.5
+`).map(([id, n]) => [id, Number(n)]);
