@@ -220,3 +220,5 @@ export function gemsOf(owner, progress, chest) {
   for (const id of Object.keys(before)) for (let level = before[id] + 1; level <= after[id]; level++) gems += levelGems(id, level);
   return gems;
 }
+// هدول إلهم لحظة إنجاز كاملة أول مرة بيجوا
+export const isBoss = (id) => id.endsWith(':warden') || id.endsWith(':wither') || id === DRAGON;
