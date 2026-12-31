@@ -16,7 +16,7 @@ export const WORLD2 = [
     ],
     why: 'التوتم بنقذك بس إذا كان بإيدك',
   },
-  { kind: 'letters', bg: 'ocean', art: ['m:zombie', 'i:water_bucket'], q: 'زومبي ضل تحت المي كثير، شو بصير اسمه؟', answer: 'غريق', solvedArt: ['m:drowned'], why: 'وممكن يكون ماسك رمح ثلاثي!' },
+  { kind: 'letters', bg: 'ocean', art: ['m:zombie', 'i:water_bucket'], q: 'زومبي ضل تحت المي كثير، شو بصير اسمه؟', answer: 'دراوند', solvedArt: ['m:drowned'], why: 'وممكن يكون ماسك ترايدنت!' },
   { art: ['i:spyglass'], kind: 'peek', icon: 'question', bg: 'nether', q: 'مين مخبّى ورا البلوكات؟', image: '/art/m-strider.webp', options: ['سترايدر', 'ماغما كيوب', 'بيجلن', 'غاست'] },
   { kind: 'number', bg: 'smithy', art: ['i:iron_helmet', 'i:iron_chestplate', 'i:iron_leggings', 'i:iron_boots'], q: 'كم سبيكة حديد بدك لدرع كامل؟', answer: 24, why: '5 + 8 + 7 + 4' },
   { kind: 'choice', bg: 'end', zoom: 't:end_stone', q: 'قرّبنا الصورة كثير.. شو هاد البلوك؟', options: ['حجر الإند', 'رمل', 'حجر رملي', 'إسفنج'], solvedArt: ['b:end_stone'] },
