@@ -172,3 +172,32 @@ const words = (n, i, hard) => ({ kind: 'words', hard, bg: bgOf(i + 51), art: ['i
 const redstone = (n, i) => ({ kind: 'redstone', hard: true, bg: ['smithy', 'cave', 'deepdark'][i % 3], art: ['i:redstone'], q: ['لفّ القطع ووصّل الكهربا لكل اللمبات', 'اللمبات طافية! رجّعلهم الكهربا', 'الشبكة خربانة، صلّحها قبل ما يخلص الوقت'][i % 3], size: range(n, 5, 7), seconds: range(n, 60, 95) });
 const code = (n, i) => ({ kind: 'code', hard: true, bg: ['cave', 'library', 'nether'][i % 3], art: ['b:chest'], q: ['الصندوق مقفول بشيفرة! 4 خامات بدون تكرار', 'صندوق ثاني، وشيفرة جديدة', 'افتح الصندوق قبل ما يخلصوا المحاولات'][i % 3], length: 4 });
 const simon = (n, i, hard) => ({ kind: 'simon', hard, bg: 'smithy', art: ['b:note_block'], q: 'كرّر لحن النوت بلوك', length: hard ? 8 : 6 + (i % 2) });
+const versus = (n, i, hard) => {
+  const scale = SCALES[i % SCALES.length];
+  return { kind: 'versus', hard, bg: scale.bg, art: [scale.list[i % scale.list.length][0]], q: hard ? `${scale.q} بسرعة!` : scale.q, unit: scale.unit, seconds: hard ? 5 : undefined, duels: duels(scale.list, hard ? 7 : 5, i + 2) };
+};
+const order = (n, i) => {
+  const scale = SCALES[i % SCALES.length];
+  const rows = ladder(scale.list, 4, i * 3 + 1);
+  return { kind: 'order', bg: scale.bg, art: [rows[0][0]], q: scale.order, items: rows.map(([id]) => id), why: rows.map(([, v]) => v).join(' ثم ') };
+};
+const liar = (n, i, hard) => {
+  const all = claims();
+  const lies = mix(all.filter(({ answer }) => !answer), 5);
+  const truths = mix(all.filter(({ answer }) => answer), 6);
+  return { kind: 'liar', hard, bg: 'library', art: ['m:villager'], q: ['القروي قال 4 أشياء، وين الكذبة؟', 'واحد فيهم بكذب عليك.. مين؟'][i % 2], rounds: times(hard ? 4 : 3, (r) => [lies[(i * 4 + r) % lies.length].text, ...times(3, (k) => truths[(i * 12 + r * 3 + k) % truths.length].text)]) };
+};
+const truth = (n, i) => {
+  const all = mix(claims(), 9);
+  const many = i % 2 ? 4 : 3;
+  return { kind: 'truth', bg: bgOf(i + 61), q: `${many} ورا بعض بدون غلط`, statements: times(many, (k) => all[(i * 4 + k) % all.length]) };
+};
+const match = (n, i) => {
+  const sets = Object.values(PAIRS);
+  const at = i % (sets.length + 1);
+  if (at === sets.length) return { kind: 'match', bg: 'nether', art: ['i:diamond_sword'], q: 'مين بوقّع شو؟', pairs: unique(mix(droppers, i + 1).map(({ id, drop }) => [id, drop])).slice(0, 4) };
+  const [q, art, pairs] = sets[at];
+  return { kind: 'match', bg: bgOf(i + 71), art: [art], q, pairs: pick(pairs, 4, i + 5) };
+};
+// كل غرض مرة وحدة، وما في اثنين ممكن يوقّعوا نفس الغرض
+const unique = (pairs) => pairs.filter(([id, drop], i) => pairs.findIndex((p) => p[1] === drop) === i && !Object.values(ALSO).some((list) => list.includes(id)));
