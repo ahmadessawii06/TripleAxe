@@ -419,3 +419,15 @@ export const GROUPS = table(`
 
 // كلمات لمنجم الكلمات: بدون مسافات، وقصيرة
 export const WORDS = 'كريبر:m:creeper,خنزير:m:pig,زمرد:i:emerald,قوس:i:bow,واردن:m:warden,بيجلن:m:piglin,غاست:m:ghast,سلايم:m:slime,بليز:m:blaze,ذئب:m:wolf,باندا:m:panda,ماعز:m:goat,ثعلب:m:fox,ضفدع:m:frog,نحلة:m:bee,بقرة:m:cow,خروف:m:sheep,حصان:m:horse,أرنب:m:rabbit,خفاش:m:bat,شولكر:m:shulker,ساحرة:m:witch,هاسك:m:husk,ويذر:m:wither,بريز:m:breeze,ألاي:m:allay,جمل:m:camel,سندان:b:anvil,فرن:b:furnace,بيكون:b:beacon,برميل:b:barrel,توتم:i:totem_of_undying,إليترا:i:elytra,سهم:i:arrow,خبز:i:bread,كيكة:i:cake,بوصلة:i:compass,ساعة:i:clock_00,فأس:i:iron_axe,ريشة:i:feather,بارود:i:gunpowder,سنارة:i:fishing_rod,كتاب:i:book,قمح:i:wheat,جزرة:i:carrot,تفاحة:i:apple,هوبر:i:hopper,بيستون:b:piston,فحم:i:coal,عظم:i:bone,جلد:i:leather,سكر:i:sugar,بيضة:i:egg,خيط:i:string,صوان:i:flint,شمعة:i:candle'.split(',').map((pair) => { const at = pair.indexOf(':'); return [pair.slice(0, at), pair.slice(at + 1)]; });
+
+// فرز سريع: [السؤال، اسم اليمين، أغراضه، اسم الشمال، أغراضه]
+export const SORTS = table(`
+بتاكله ولا لا؟|بوكله|i:bread,i:carrot,i:apple,i:cookie,i:cooked_beef,i:melon_slice,i:pumpkin_pie,i:golden_carrot,i:baked_potato,i:sweet_berries|ما بتاكل|i:wheat,i:sugar,i:brick,i:coal,i:leather,i:feather,i:nether_wart,i:slime_ball,i:gunpowder,i:egg
+طيّب ولا شرير؟|طيّب|m:cow,m:sheep,m:villager,m:allay,m:cat,m:turtle,m:chicken,m:sniffer,m:parrot,m:horse|شرير|m:creeper,m:zombie,m:blaze,m:vex,m:ravager,m:evoker,m:ghast,m:stray,m:phantom,m:hoglin
+من النذر ولا من الأوفروورلد؟|النذر|b:netherrack,b:glowstone,b:soul_sand,b:basalt,i:quartz,i:blaze_rod,i:nether_wart,b:nether_bricks,b:ancient_debris,i:ghast_tear|الأوفروورلد|b:grass_block,b:oak_log,i:diamond,b:sand,b:andesite,i:lapis_lazuli,i:wheat,b:clay,i:emerald,b:hay_block
+بحترق بالفرن كوقود؟|وقود|i:coal,i:stick,b:oak_planks,i:lava_bucket,i:blaze_rod,b:coal_block,b:dried_kelp_block,i:oak_boat,b:bookshelf,i:bamboo|مش وقود|i:redstone,i:iron_ingot,b:stone,i:gunpowder,i:blaze_powder,b:sand,i:flint,i:diamond,i:magma_cream,b:netherrack
+بلوك ولا موب؟|بلوك|b:furnace,b:piston,b:beacon,b:tnt,b:loom,b:target,b:lodestone,b:observer,b:hay_block,b:slime_block|موب|m:slime,m:shulker,m:creeper,m:bee,m:squid,m:goat,m:magma_cube,m:bat,m:endermite,m:strider
+ريدستون ولا أكل؟|ريدستون|b:piston,i:repeater,i:comparator,b:observer,i:redstone_torch,i:hopper,b:dispenser,b:target,b:daylight_detector,b:redstone_block|أكل|i:cake,i:bread,i:apple,i:carrot,i:cookie,i:potato,i:mushroom_stew,i:honey_bottle,i:chorus_fruit,i:cooked_salmon
+بسبح ولا بمشي؟|بسبح|m:cod,m:salmon,m:squid,m:dolphin,m:guardian,m:axolotl,m:pufferfish,m:glow_squid,m:tropical_fish,m:elder_guardian|بمشي|m:cow,m:creeper,m:panda,m:piglin,m:camel,m:warden,m:ravager,m:husk,m:llama,m:wolf
+سلاح ولا أداة شغل؟|سلاح|i:diamond_sword,i:bow,i:trident,i:crossbow_standby,i:mace,i:iron_sword,i:arrow,i:golden_sword,i:netherite_sword,i:stone_sword|شغل|i:shears,i:fishing_rod,i:brush,i:bucket,i:iron_pickaxe,i:diamond_shovel,i:spyglass,i:flint_and_steel,i:lead,i:compass
+`).map(([q, a, left, b, right]) => ({ q, bins: [a, b], items: [left.split(','), right.split(',')] }));
