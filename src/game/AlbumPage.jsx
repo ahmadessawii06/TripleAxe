@@ -24,7 +24,7 @@ const KINDS = Object.entries(CHESTS);
 const sure = (n) => (n === 100 ? 'أكيد' : `${n}%`);
 
 function dragonText(holder, player) {
-  if (!holder) return 'لصاحب أكثر نجوم';
+  if (!holder) return 'لصاحب أكثر قلوب';
   return holder === player ? 'معك إنت' : `مع ${nameOfHero(holder)}`;
 }
 
