@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Gem, Icon } from './Icon';
+import { Gem, Heart, Icon } from './Icon';
 import { ChestOpening } from './ChestOpening';
 import { Crate } from './Crate';
 import { chestsText } from './album';
@@ -17,9 +17,10 @@ export const Confetti = () => (
   </div>
 );
 
+const LAYERS = [-4, -3, -2, -1, 0, 1, 2, 3, 4]; // سماكة القلب
 export const WinStars = ({ stars }) => (
-  <div className="win-stars" role="img" aria-label={`${stars} من 3 نجوم`}>
-    {[1, 2, 3].map((n) => <Icon key={n} name="star" className={n > stars ? 'star-off' : 'star-pop'} />)}
+  <div className="win-stars" role="img" aria-label={`${stars} من 3 قلوب`}>
+    {[1, 2, 3].map((n) => <span key={n} className={n > stars ? 'heart-3d heart-gone' : 'heart-3d heart-pop'}><span>{LAYERS.map((z) => <i key={z} style={{ '--z': z }} />)}</span></span>)}
   </div>
 );
 
