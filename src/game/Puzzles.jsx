@@ -103,3 +103,58 @@ export function LiarBoard({ level, seed, onSolved, onMiss }) {
     </>
   );
 }
+
+// ===== شبكة الريدستون: لفّ القطع لحد ما كل اللمبات تضوي =====
+const SIDES = [[1, 0, -1, 4], [2, 1, 0, 8], [4, 0, 1, 1], [8, -1, 0, 2]]; // [جهة، س، ص، الجهة المقابلة]
+const turned = (mask, times) => {
+  let m = mask;
+  for (let i = 0; i < times % 4; i++) m = ((m << 1) | (m >> 3)) & 15;
+  return m;
+};
+// شجرة بتوصل كل المربعات بالمصدر اللي بالنص، وبعدها كل قطعة بتنلف عشوائي
+function makeNet(size, seed) {
+  let s = (seed * 48271 + 11) % 2147483647;
+  const roll = (n) => (s = (s * 16807) % 2147483647) % n;
+  const start = Math.floor(size / 2) * size + Math.floor(size / 2);
+  const masks = Array(size * size).fill(0);
+  const seen = new Set([start]);
+  const open = [start];
+  while (open.length) {
+    const i = roll(3) ? open.length - 1 : roll(open.length);
+    const cell = open[i];
+    const ways = SIDES.filter(([, x, y]) => {
+      const cx = (cell % size) + x;
+      const cy = Math.floor(cell / size) + y;
+      return cx >= 0 && cy >= 0 && cx < size && cy < size && !seen.has(cy * size + cx);
+    });
+    const arms = SIDES.filter(([bit]) => masks[cell] & bit).length;
+    if (!ways.length || arms > 2) {
+      open.splice(i, 1);
+      continue;
+    }
+    const [bit, x, y, back] = ways[roll(ways.length)];
+    const to = cell + x + y * size;
+    masks[cell] |= bit;
+    masks[to] |= back;
+    seen.add(to);
+    open.push(to);
+  }
+  return { start, masks, turns: masks.map(() => 1 + roll(3)) };
+}
+function poweredBy({ masks, start }, turns, size) {
+  const now = masks.map((mask, i) => turned(mask, turns[i]));
+  const lit = new Set([start]);
+  const queue = [start];
+  while (queue.length) {
+    const cell = queue.pop();
+    for (const [bit, x, y, back] of SIDES) {
+      const cx = (cell % size) + x;
+      const cy = Math.floor(cell / size) + y;
+      const to = cy * size + cx;
+      if (!(now[cell] & bit) || cx < 0 || cy < 0 || cx >= size || cy >= size || lit.has(to) || !(now[to] & back)) continue;
+      lit.add(to);
+      queue.push(to);
+    }
+  }
+  return lit;
+}
