@@ -93,3 +93,16 @@ const homeQ = (mob, seed) => {
   const close = NEAR_PLACES.find((group) => group.includes(mob.home)) ?? [];
   return { q: `وين بتلاقي ${mobName(mob.id)}؟`, art: [mob.id], options: [mob.home, ...pick(PLACES.filter((p) => p !== mob.home && !close.includes(p)), 3, seed)] };
 };
+
+// ===== الأرقام =====
+const guesses = (answer, seed) => {
+  const wide = answer > 60 ? [0.5, 0.75, 1.25, 1.5, 2] : answer > 12 ? [0.5, 0.75, 1.25, 1.5] : [];
+  const near = wide.length ? wide.map((k) => Math.round(answer * k)) : [answer - 2, answer - 1, answer + 1, answer + 2, answer + 3];
+  return [answer, ...pick([...new Set(near)].filter((n) => n > 0 && n !== answer), 3, seed)].map(String);
+};
+const countQs = RECIPES.flatMap((recipe) => {
+  const used = parts(recipe);
+  return [...new Set(used)].map((id) => [id, used.filter((x) => x === id).length]).filter(([, n]) => n > 1 && n < 9).slice(0, 1)
+    .map(([id, n]) => ({ q: `كم ${nameOf(id)} بدك عشان تصنع ${nameOf(recipe.id)}؟`, answer: n, art: [recipe.id] }));
+});
+const numberLevel = ({ q, answer, art, why }, i) => () => ({ kind: 'number', bg: bgOf(i + 31), art: [art].flat(), q, answer, why });
