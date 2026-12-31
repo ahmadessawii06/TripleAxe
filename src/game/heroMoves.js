@@ -93,7 +93,7 @@ export const MOVES = {
 
   // بيطلع من بوابة النذر
   'portal-in': [1.9, (t) => { const k = ease((t - 1.1) / 0.3); const go = ease((t - 0.3) / 0.8); return { ...mix({ ...walk(t, 0.9), yaw: 0.35, wings: 0 }, breathe(t), k), z: -11 + go * 11, grow: t < 0.3 ? 0 : 1 }; }, 1.45, { mate: 'portal', after: 'gone', at: (t) => ({ x: 0, y: 0, z: -7, yaw: -0.1, grow: ease(t / 0.3), gait: 1 }), land: 1.12, fx: [[0.4, 'ender', 14], [0.7, 'ender', 10]] }],
-  // لؤلؤة إندر: خط بنفسجي وبيظهر
+  // إندر بيرل: خط بنفسجي وبيظهر
   'pearl-in': [1.6, (t) => { const go = Math.min(1, t / 0.7); const k = ease((t - 0.7) / 0.25); return { ...mix({ ra: [0, 0, 1.6], la: [0, 0, -1.6], rl: [-0.6, 0, 0], rk: 1, wings: 1 }, breathe(t), ease((t - 1) / 0.35)), x: 46 * (1 - go), h: sin(go * PI) * 14, grow: k, turn: k * PI * 2 }; }, 1.45, { land: 1.1, trail: 'ender', fx: [[0.7, 'ender', 30]] }],
   // بيطلع من تحت الأرض
   'dig-in': [1.7, (t) => { const k = ease((t - 0.35) / 0.4); const over = bump(t, 0.6, 0.55); const land = bump(t, 1.1, 0.35); return { ...mix({ ...breathe(t), ra: [-2.9, 0, 0.2], la: [-2.9, 0, -0.2], wings: 0 }, breathe(t), ease((t - 0.8) / 0.35)), ...(land ? crouch(0.5 * land) : {}), y: -44 * (1 - k) + (land ? crouch(0.5 * land).y : 0), h: over * 10 }; }, 1.45, { clip: true, land: 1.2, fx: [[0.02, 'dirt', 10], [0.2, 'dirt', 12], [0.4, 'dirt', 22], [0.55, 'dirt', 14]] }],
