@@ -232,3 +232,10 @@ export function xpOf({ levels, copies, shards, need, target }, id) {
   return { level, filled: (copies[id] ?? 0) - from, size: COPIES[level] - from };
 }
 
+// الكرت اللي بيظهر جنب الاسم: اللي اختاره، أو أفخم واحد معه
+export function showOf(levels, wanted, hasDragon) {
+  if (wanted === DRAGON ? hasDragon : levels[wanted]) return { id: wanted, level: levels[wanted] ?? 1 };
+  if (hasDragon) return { id: DRAGON, level: 1 };
+  const [best] = Object.keys(levels).sort((a, b) => rankOf(b) - rankOf(a) || levels[b] - levels[a]);
+  return best ? { id: best, level: levels[best] } : null;
+}
