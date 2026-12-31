@@ -30,3 +30,7 @@ function Stack({ rows }) {
     </span>
   );
 }
+
+function Numbers({ rows, onOpen }) {
+  return <div className="adm-grid">{rows.map(({ n, band, boss }) => <button key={n} className={`band-${band}${boss ? ' adm-boss' : ''}`} aria-label={`المرحلة ${n}، ${BANDS[band]}${boss ? '، زعيم' : ''}`} onClick={() => onOpen(n)}>{n}</button>)}</div>;
+}
