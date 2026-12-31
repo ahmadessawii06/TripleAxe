@@ -191,3 +191,79 @@ export function SortBoard({ level, seed, onSolved, onMiss }) {
     </>
   );
 }
+
+// ===== البرج: نزّل البلوك فوق اللي تحته بالزبط =====
+const TALL = 11; // ارتفاع البلوك % من الملعب
+const VISIBLE = 5;
+export function TowerBoard({ level, onSolved, onMiss }) {
+  const { goal, speed, faces } = level;
+  const base = [{ x: 50, w: 46 }];
+  const [phase, setPhase] = useState('ready');
+  const [stack, setStack] = useState(base);
+  const [perfect, setPerfect] = useState(0);
+  const swing = useRef(null);
+  const spot = useRef(0);
+  const top = stack.at(-1);
+  const high = stack.length;
+
+  useEffect(() => {
+    if (phase !== 'play') return undefined;
+    let id;
+    let last = performance.now();
+    let x = high % 2 ? 0 : 100;
+    let way = high % 2 ? 1 : -1;
+    const frame = (now) => {
+      x += way * (speed + high * 2.6) * Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (x > 100 || x < 0) {
+        way = x > 100 ? -1 : 1;
+        x = Math.min(100, Math.max(0, x));
+      }
+      spot.current = x;
+      if (swing.current) swing.current.style.left = `${x}%`;
+      id = requestAnimationFrame(frame);
+    };
+    id = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(id);
+  }, [phase, high, speed]);
+
+  const start = () => {
+    setStack(base);
+    setPhase('play');
+  };
+  const drop = () => {
+    if (phase !== 'play') return;
+    const off = spot.current - top.x;
+    const good = Math.abs(off) < 2.2;
+    const w = good ? top.w : top.w - Math.abs(off);
+    if (w <= 2) {
+      sfx('boom');
+      setPhase('lost');
+      onMiss();
+      return;
+    }
+    const next = [...stack, { x: good ? top.x : top.x + off / 2, w }];
+    setStack(next);
+    if (good) setPerfect(perfect + 1);
+    if (next.length > goal) {
+      setPhase('done');
+      onSolved();
+      return;
+    }
+    sfx(good ? 'good' : 'dig');
+  };
+
+  if (phase === 'ready' || phase === 'lost') return <Start again={phase === 'lost'} onStart={start}>اكبس لما يصير البلوك فوق اللي تحته. اللي بطلع برا بنقص! بدنا {goal} طوابق</Start>;
+  const lift = Math.max(0, high - VISIBLE) * TALL;
+  return (
+    <>
+      <div className="score-line"><b>{high - 1} / {goal}</b><span key={perfect} className={perfect ? 'tower-good' : ''}>{perfect ? 'بالزبط!' : 'اكبس وين ما كان'}</span></div>
+      <button className="tower" aria-label="نزّل البلوك" onPointerDown={drop}>
+        <span className="tower-stack" style={{ translate: `0 ${lift}%` }}>
+          {stack.map(({ x, w }, i) => <i key={i} style={{ left: `${x}%`, width: `${w}%`, bottom: `${i * TALL}%`, backgroundImage: `url(${artSrc(faces[i % faces.length])})` }} />)}
+          {phase === 'play' && <i key={`s${high}`} ref={swing} className="tower-swing" style={{ width: `${top.w}%`, bottom: `${high * TALL}%`, backgroundImage: `url(${artSrc(faces[high % faces.length])})` }} />}
+        </span>
+      </button>
+    </>
+  );
+}
