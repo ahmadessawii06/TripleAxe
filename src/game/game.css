@@ -431,6 +431,15 @@ img, svg { display: block; flex: none; }
   .craft-grid { grid-template-columns: repeat(3, 54px); }
   .cell { height: 54px; }
 }
+/* شاشة طويلة: الكلام والأجوبة بيكبروا بدل ما يضل فراغ فوق */
+@media (min-height: 740px) {
+  .level-body:not(.board-peek, .board-words, .board-tubes, .board-memory, .board-mine, .board-clips, .board-liar, .board-truth) {
+    .answers { gap: 12px; }
+    .bubble h2 { font-size: 27px; }
+    .bubble p, .bubble li { font-size: 20px; }
+    .option { min-height: 66px; font-size: 21px; }
+  }
+}
 @media (max-height: 700px) {
   .topbar { padding-block: calc(8px + env(safe-area-inset-top)) 4px; }
   .icon-btn { width: 44px; height: 44px; }
