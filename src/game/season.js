@@ -55,3 +55,12 @@ const result = (recipe, seed) => {
   const near = RECIPES.filter((other) => other.id !== recipe.id && parts(other).some((id) => used.includes(id)));
   return { grid: gridOf(recipe), options: [recipe.id, ...pick(near.length > 3 ? near : RECIPES.filter((o) => o.id !== recipe.id), 3, seed).map((o) => o.id)] };
 };
+
+// ===== البلوكات =====
+const label = (face) => nameOf(face);
+const lookalikes = ([face, family], many, seed) => {
+  const same = FACES.filter(([id, f]) => f === family && id !== face).map(([id]) => id);
+  return pick(same.length >= many ? same : FACES.map(([id]) => id).filter((id) => id !== face), many, seed);
+};
+const zoomOf = (face, seed) => ({ zoom: face[0], close: seed, options: [label(face[0]), ...lookalikes(face, 3, seed).map(label)] });
+const ZOOM_Q = ['قرّبنا الصورة كثير.. شو هاد البلوك؟', 'شو هاد البلوك؟ ركّز بالألوان', 'لو بعدنا شوي، شو البلوك اللي بطلع؟', 'شقفة من بلوك.. مين هو؟'];
