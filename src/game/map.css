@@ -7,3 +7,6 @@
 .map-land { position: absolute; inset-inline: 0; background-repeat: repeat-y; background-size: 100% auto; background-position: bottom; }
 
 .map-foot { aspect-ratio: 960 / 336; margin-top: -1px; background-size: cover; }
+
+/* الثلج فوق الخط بس، وحافته مدرّجة زي البلوكات */
+.map-ice { --y: calc(100% - var(--line)); clip-path: polygon(0 0, 100% 0, 100% calc(var(--y) + 9px), 93% calc(var(--y) + 9px), 93% calc(var(--y) - 7px), 84% calc(var(--y) - 7px), 84% calc(var(--y) + 2px), 76% calc(var(--y) + 2px), 76% calc(var(--y) + 14px), 65% calc(var(--y) + 14px), 65% var(--y), 57% var(--y), 57% calc(var(--y) - 12px), 43% calc(var(--y) - 12px), 43% calc(var(--y) + 4px), 35% calc(var(--y) + 4px), 35% calc(var(--y) + 15px), 24% calc(var(--y) + 15px), 24% calc(var(--y) - 4px), 15% calc(var(--y) - 4px), 15% calc(var(--y) + 7px), 7% calc(var(--y) + 7px), 7% calc(var(--y) - 10px), 0 calc(var(--y) - 10px)); }
