@@ -60,6 +60,7 @@ export const KINDS = {
   die: { label: 'بموت ولا بنجو؟', color: '#ff7a2e', icon: 'play' },
   build: { label: 'شو بدو يصنع؟', color: '#36c2ff', icon: 'play' },
   peek: { label: 'مين مخبّى؟', color: '#9a7bff', icon: 'eye' },
+  versus: { label: 'مين أكثر؟', color: '#ff5d5d', icon: 'rank' },
   boss: { label: 'الزعيم', color: '#ffc72e', icon: 'crown' },
 };
 
