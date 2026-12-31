@@ -174,7 +174,7 @@ export function waitingChests(progress) {
   for (let k = 1; k * ENDER_EVERY < progress.level; k++) list.push(`e${k}`);
   return list.filter((id) => isEarned(progress, id) && !progress.opened.includes(id));
 }
-// أقرب شولكر ناقصه نجوم: وين يرجع يلعب
+// أقرب شولكر ناقصه قلوب: وين يرجع يلعب
 export function nearestShulker({ level, stars }, helped = {}) {
   let best = null;
   for (let k = 1; k <= chestsAt(level); k++) {
