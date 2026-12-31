@@ -18,3 +18,15 @@ const FAMILIES = {
   زعماء: ['boss'],
 };
 const familyOf = Object.fromEntries(Object.entries(FAMILIES).flatMap(([name, kinds]) => kinds.map((kind) => [kind, name])));
+
+// تقدير الصعوبة من 10: نقاط لنوع المرحلة، وزيادة إذا معلّمة صعبة، وزيادة للألعاب اللي بتسرع أو بتكبر مع الموسم
+const BASE = {
+  choice: 2, pics: 2, mine: 2, truth: 3, letters: 3, match: 3, recipe: 3, bridge: 3, catch: 3, peek: 3, sound: 3, zoom: 3, clips: 3, die: 3, build: 3,
+  number: 4, multi: 4, craft: 4, memory: 4, words: 4, puzzle: 4, versus: 4, ears: 4, count: 4, sort: 4, tower: 4, boss_who: 4,
+  order: 5, simon: 5, odd: 5, tubes: 5, bow: 5, liar: 5, redstone: 5, code: 6, boss: 6,
+};
+const GROWS = ['mine', 'catch', 'count', 'sort', 'tower', 'bow', 'odd', 'tubes', 'redstone'];
+// 4 أسئلة ورا بعض أصعب من واحد، والوصفة بتصعب مع عدد أغراضها
+const extraOf = ({ kind, steps, grid }) => (steps ? 1 : kind === 'craft' ? Math.max(-1, Math.min(1, new Set(grid.filter(Boolean)).size - 3)) : 0);
+const scoreOf = (key, level, n) => Math.min(10, BASE[key] + extraOf(level) + (level.hard ? 3 : 0) + (GROWS.includes(key) && n > LEVELS.length / 2 ? 1 : 0));
+const bandOf = (score) => (score <= 3 ? 0 : score <= 5 ? 1 : score <= 7 ? 2 : 3);
