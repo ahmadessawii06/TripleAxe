@@ -116,6 +116,8 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
       <LevelPage
         key={level}
         player={player}
+        epoch={epoch}
+        onOpenChest={openChest}
         progress={progress}
         number={level}
         dev={dev}

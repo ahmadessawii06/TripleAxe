@@ -6,8 +6,9 @@ import { Clip } from './Clip';
 import { DevBar } from './DevBar';
 import { LetterBoard } from './LetterBoard';
 import { Scene } from './Scene';
-import { Confetti, WinPanel, WinStars } from './WinPanel';
+import { Confetti, WinChest, WinPanel, WinStars } from './WinPanel';
 import { filmOf } from './films';
+import { ownerKey, waitingChests } from './album';
 import { LEVELS, nameOf, worldOf } from './levels';
 import { sfx, stopClip } from './sfx';
 
@@ -51,7 +52,7 @@ function streakAt(saved, number, stars) {
   return number - n;
 }
 
-export function LevelPage({ player, number, progress, dev, gems, spend, buzz, go, onNext, onComplete }) {
+export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, gems, spend, buzz, go, onNext, onComplete }) {
   const level = LEVELS[number - 1];
   const boss = level.kind === 'boss';
   const [faults, setFaults] = useState(0);
@@ -198,6 +199,7 @@ export function LevelPage({ player, number, progress, dev, gems, spend, buzz, go
             {bubble}
           </div>
           {(!film || result) && <Scene buddy={player} level={level} art={round?.art ?? level.statements?.[step].art} solved={solved} misses={misses} step={step} enter={ENTER[level.bg] ?? 'enter'} arrived={arrived} onArrive={setArrived} />}
+          {result && !dev && <WinChest chests={waitingChests(progress)} owner={ownerKey(player, epoch)} progress={progress} onOpenChest={onOpenChest} />}
         </section>
 
         {result ? (
