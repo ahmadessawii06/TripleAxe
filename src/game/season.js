@@ -123,3 +123,11 @@ const ladder = (list, many, seed) => {
   return out.sort((a, b) => b[1] - a[1]);
 };
 const duels = (list, many, seed) => times(many, (i) => ladder(list, 2, seed * 13 + i)).filter((two, i, all) => two.length === 2 && all.findIndex((o) => o[0][0] === two[0][0] && o[1][0] === two[1][0]) === i).map(([[a, x], [b, y]]) => [a, b, x, y]);
+
+// ===== جمل صح وغلط =====
+const saying = (mob, seed) => {
+  const right = seed % 2 === 0;
+  const drop = right ? mob.drop : pick(droppers.filter((m) => m.drop !== mob.drop && !(ALSO[m.drop] ?? []).includes(mob.id)), 1, seed)[0].drop;
+  return { text: `${mobName(mob.id)} بوقّع ${nameOf(drop)}`, answer: right, art: [mob.id] };
+};
+const claims = () => [...CLAIMS, ...droppers.map((mob, i) => saying(mob, i))];
