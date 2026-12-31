@@ -168,7 +168,7 @@ export function MapPage({ player, progress, dev, hop, onArrive, go, onSecret, tr
         <div className="map-foot" style={{ backgroundImage: `url(/game/map-meadow-foot${night ? '-night' : ''}.webp)` }} />
       </div>
 
-      {toast && <div key={toast.id} className="toast" role="status">{toast.text}</div>}
+      {toast && <div key={toast.id} className={`toast${toast.good ? ' toast-gift' : ''}`} role="status">{toast.text}</div>}
       <Dock label={progress.level > LEVELS.length ? 'خلّصتهم كلهم!' : `المرحلة ${progress.level}`} onPlay={() => open(target)} go={go} chests={waitingChests(progress).length} />
     </main>
   );
