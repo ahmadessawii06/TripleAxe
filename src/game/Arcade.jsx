@@ -55,3 +55,53 @@ export function RecipeBoard({ level, seed, onSolved, onMiss }) {
     </>
   );
 }
+
+// ===== كل صوت لمين؟ sounds: [ملف الصوت، الصورة، الاسم] =====
+const EAR_COLORS = ['#e8554e', '#f0a91c', '#3fa45c', '#3f93d4'];
+export function EarsBoard({ level, seed, onSolved, onMiss }) {
+  const { sounds } = level;
+  const [on, setOn] = useState(null);
+  const [heard, setHeard] = useState([]);
+  const [done, setDone] = useState({}); // الصورة: رقم السماعة
+  const [bad, setBad] = useState(null);
+  const later = useLater();
+  const speakers = shuffle(sounds, seed + 3);
+  const cards = shuffle(sounds, seed + 8);
+
+  const listen = (i) => {
+    setOn(i);
+    if (!heard.includes(i)) setHeard([...heard, i]);
+    if (!playClip(speakers[i][0])) sfx('locked');
+  };
+  const choose = (art) => {
+    if (on === null || art in done || Object.values(done).includes(on)) return undefined;
+    if (speakers[on][1] !== art) {
+      setBad(art);
+      later(() => setBad(null), 450);
+      return onMiss();
+    }
+    const next = { ...done, [art]: on };
+    setDone(next);
+    setOn(null);
+    if (Object.keys(next).length === sounds.length) return onSolved();
+    return sfx('good');
+  };
+
+  return (
+    <>
+      <div className="ears" dir="ltr">
+        {speakers.map(([file], i) => (
+          <button key={file} className={`ear${on === i ? ' is-on' : ''}${Object.values(done).includes(i) ? ' is-done' : ''}`} style={{ '--p': EAR_COLORS[i] }} aria-label={`سماعة ${i + 1}`} aria-pressed={on === i} onClick={() => listen(i)}>
+            <Icon name="sound" size={34} />
+          </button>
+        ))}
+      </div>
+      <p className="tip">{on === null ? 'اكبس سماعة واسمع' : 'هلأ اختار صاحب الصوت'}</p>
+      <div className="picks">
+        {cards.map(([, art, name]) => (
+          <button key={art} className={`pic${art in done ? ' is-done' : ''}${bad === art ? ' is-bad' : ''}`} style={art in done ? { '--p': EAR_COLORS[done[art]] } : undefined} onClick={() => choose(art)}><Pic id={art} /><span>{name}</span></button>
+        ))}
+      </div>
+    </>
+  );
+}
