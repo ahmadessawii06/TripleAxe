@@ -40,3 +40,8 @@ export const areaOf = (n) => AREAS.findLast(({ from }) => n >= from) ?? AREAS[0]
 // فراشات بالنهار ويراعات بالليل
 const GREEN = Array.from({ length: 232 }, (_, i) => [0.2 + ((i * 37) % 60) / 100, 21 + i * 2.5]).filter(([, f]) => !['desert', 'savanna'].includes(landOf(Math.floor(f / 10))));
 export const FLIERS = [[0.55, 1.6], [0.66, 2.2], [0.28, 6.7], [0.62, 7.8], [0.4, 11.6], [0.3, 13.4], [0.6, 16.4], [0.42, 17.4], [0.24, 18.6], ...GREEN].map(([x, f], i) => ({ x, f, y: ground(f), color: ['#ff9ecb', '#ffd54a', '#8fc7ff'][i % 3] }));
+
+export const HIDDEN = [
+  { id: 's1', x: 0.16, f: 5.6, sound: 'voice-m-bee', name: 'خلية نحل' },
+  { id: 's2', x: 0.87, f: 14.6, sound: 'hit-common', name: 'جذع شجرة' },
+].map((s) => ({ ...s, y: yOf(s.f), after: SECRETS[s.id] }));
