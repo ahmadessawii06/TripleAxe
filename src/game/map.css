@@ -61,3 +61,12 @@
 .map-sign b { position: absolute; left: 50%; top: -30%; display: grid; place-items: center; width: 34px; height: 34px; margin-left: -17px; padding-bottom: 3px; border-radius: 9px; background: var(--sun); box-shadow: 0 4px 0 var(--sun-edge); font: 800 25px/1 var(--block); animation: nod 1.2s ease-in-out infinite; }
 .map-secret { position: absolute; z-index: 2; width: 17%; aspect-ratio: 1; translate: -50% 50%; }
 .map-secret i { position: absolute; left: 50%; top: 40%; width: 10px; height: 10px; background: var(--sun); opacity: 0; animation: ice-bit .8s ease-out; }
+
+.butterfly, .firefly { position: absolute; z-index: 2; display: flex; pointer-events: none; animation: flutter 7s ease-in-out infinite; }
+.butterfly i { width: 8px; height: 11px; background: var(--wing); box-shadow: inset 0 -4px 0 #ffffff80; transform-origin: 100% 50%; animation: flap .22s linear infinite alternate; }
+.butterfly i + i { transform-origin: 0 50%; }
+.firefly i { width: 5px; height: 5px; background: #fff3a0; box-shadow: 0 0 9px 4px #ffe45e99; animation: glow 1.8s ease-in-out infinite alternate; }
+.firefly i + i { margin: 24px 18px 0; animation-delay: -.9s; }
+@keyframes flutter { 0%, 100% { transform: none; } 20% { transform: translate(18px, -22px); } 45% { transform: translate(38px, -4px); } 65% { transform: translate(12px, 14px); } 85% { transform: translate(-16px, -8px); } }
+@keyframes flap { to { transform: scaleX(.25); } }
+@keyframes glow { to { opacity: .1; } }
