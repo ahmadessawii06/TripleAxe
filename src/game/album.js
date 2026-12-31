@@ -139,6 +139,8 @@ function drawCard({ odds }, dice, taken) {
   const rarity = Object.keys(odds).find((name) => (left -= odds[name]) < 0) ?? 'rare';
   return pick(CARDS.filter(([id, r]) => r === rarity && !taken.includes(id)), dice());
 }
+// كرت للشريط، بنفس نسب الصندوق وبدون ما ينحسب لحدا
+export const randomCard = (kind) => (Math.random() * 100 < kind.ice ? pick(ICE, Math.random()) : drawCard(kind, Math.random, []));
 
 export function lootOf(owner, id) {
   const kind = CHESTS[id[0]];
