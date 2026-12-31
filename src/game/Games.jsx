@@ -326,7 +326,7 @@ export function OddBoard({ level, seed, onSolved, onMiss }) {
     next(round + 1, 350);
   };
 
-  if (phase === 'ready') return <Start onStart={() => setPhase('play')}>في بلوكة وحدة مختلفة عن الباقي، لاقيها بسرعة! {level.rounds.length} جولات</Start>;
+  if (phase === 'ready') return <Start onStart={() => setPhase('play')}>في بلوكة وحدة مختلفة أو مقلوبة. معك {seconds.toFixed(1)} ثانية بس! {level.rounds.length} جولات</Start>;
   return (
     <>
       <div className="score-line"><b>{round + 1} / {level.rounds.length}</b><TimeBar key={attempt} seconds={seconds} running={!pause} onEnd={miss} /></div>
