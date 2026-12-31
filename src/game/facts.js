@@ -83,3 +83,9 @@ zombie|20|i:rotten_flesh||بكسر الأبواب بالصعب|الشمس بتح
 zombie_villager|20|i:rotten_flesh||تفاحة ذهبية وجرعة ضعف وبرجع زي قبل|كنت ببيع وبشتري|انفي طويل وجلدي أخضر
 zpiglin|20|i:gold_nugget|النذر|لو ضربت واحد منا كلنا بنهجم|نصي عظم ونصي زهري|معي سيف ذهب
 `).map(([name, hp, drop, home, ...hints]) => ({ id: `m:${name}`, hp: Number(hp), drop, home, hints }));
+
+// مين كمان ممكن يوقّع نفس الغرض، عشان السؤال ما يصير إله جوابين
+export const ALSO = {
+  'i:gunpowder': ['m:ghast', 'm:witch'], 'i:emerald': ['m:evoker', 'm:villager', 'm:pillager'], 'i:iron_ingot': ['m:zombie', 'm:husk', 'm:zombie_villager'],
+  'i:prismarine_shard': ['m:elder_guardian'], 'i:glowstone_dust': ['m:witch'], 'i:coal': [], 'i:gold_nugget': ['m:zpiglin'], 'i:slime_ball': ['m:panda'],
+};
