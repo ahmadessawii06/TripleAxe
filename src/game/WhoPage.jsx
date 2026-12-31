@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useState } from 'react';
 import { Hero } from './Hero';
-import { Icon } from './Icon';
+import { Heart, Icon } from './Icon';
 import { HEROES, nameOfHero } from './heroes';
 import { adopt, ask, isDown, starsOf } from './online';
 import { FRESH, loadAccount, newAccount, oldProgress, retireOld, saveAccount, wantsMotion } from './progress';
@@ -204,7 +204,7 @@ export function WhoPage({ onEnter, onGuest }) {
             <p>لقينا لعب قديم على هالتلفون، قبل ما يصير في حسابات.</p>
             <div>
               <span><Icon name="map" size={22} />المرحلة {claim.old.level}</span>
-              <span><Icon name="star" size={22} />{starsOf(claim.old.stars)} نجمة</span>
+              <span><Heart size={22} />{starsOf(claim.old.stars)} قلب</span>
             </div>
             <button className="btn" onClick={() => answerClaim(true)}>آه، ضيفه لحسابي</button>
             <button className="btn btn-quiet" onClick={() => answerClaim(false)}>لأ، لغيري</button>
