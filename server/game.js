@@ -1,3 +1,4 @@
+import { withAlbum } from '../src/game/album.js';
 import { PLAYERS, START, database } from './db.js';
 import { fingerprint, lock, newToken, opens } from './secrets.js';
 
@@ -14,7 +15,10 @@ const reply = (body, status = 200, headers = {}) => Response.json(body, { status
 const fail = (error, status, more) => reply({ error, ...more }, status);
 
 const total = (stars) => Object.values(stars).reduce((sum, n) => sum + n, 0);
-const stateOf = ({ epoch, level, gems, stars, gift }) => ({ epoch, level, gems: Math.max(0, gems), stars, gift });
+const stateOf = (player) => {
+  const { epoch, level, gems, stars, gift, opened, legacy, show } = withAlbum(player);
+  return { epoch, level, gems: Math.max(0, gems), stars, gift, opened, legacy, show };
+};
 
 function cookie(request, value, age) {
   const secure = process.env.VERCEL || request.url.startsWith('https:') ? '; Secure' : '';
