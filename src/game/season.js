@@ -224,3 +224,111 @@ const LEAN = {
   craft: -0.2, number: -0.4, multi: -0.5, zooms: -0.6, sounds: -0.6, ears: -0.4, puzzle: -0.3, words: -0.4, memory: -0.4, versus: -0.4, count: -0.5, sort: -0.6, tower: -0.6,
   order: -0.7, odd: -0.7, tubes: -0.7, bow: -0.7, simon: -0.7, liar: -0.7,
 };
+// old: المراحل المكتوبة بالإيد. من from لآخر الموسم
+export function buildSeason(old, from, names) {
+  nameOf = names;
+  const ready = (...kinds) => old.filter((level) => kinds.includes(level.badge ?? level.kind) && level.kind !== 'boss').map((level) => () => level);
+  const taken = new Set(old.map(({ zoom }) => zoom).filter(Boolean));
+  const crafted = new Set(old.filter(({ kind }) => kind === 'craft').map(({ art }) => art[0]));
+
+  const faces = mix(FACES.filter(([id]) => !taken.has(id)), 1);
+  const [zoomed, rowed, left] = [faces.slice(0, 40), faces.slice(40, 124), faces.slice(124)];
+  const mobs = mix(MOBS, 2);
+  const hinted = new Set(old.filter(({ badge }) => badge === 'boss_who').map(({ art }) => art[0]));
+  const sounds = mix(SOUNDS, 3);
+  const voices = mix(MOBS, 4).map(mobSound);
+  const recipes = mix(RECIPES.filter(({ id }) => !crafted.has(id)), 5);
+  const steps = (badge, kind, q, rows, bg) => () => ({ kind: 'clips', badge, bg, art: rows[0].art ?? [], steps: rows.map((row) => ({ q, kind, ...row })) });
+
+  // القوائم الأساسية: لازم كلها تطلع. بعدها الألعاب بتعبّي الباقي
+  const core = {
+    craft: [...ready('craft'), ...byParts(recipes.filter((r) => !isEasy(r))).map(craft)],
+    recipe: chunk(recipes.filter(isEasy), 4).map((rows, i) => () => ({ kind: 'recipe', bg: 'smithy', art: ['b:crafting_table'], q: 'شو بطلع من الطاولة؟', rounds: rows.map((r, k) => result(r, i * 7 + k)) })),
+    zoom: [...old.filter(({ zoom }) => zoom).map((level) => () => level), ...zoomed.map((face, i) => () => ({ kind: 'choice', badge: 'zoom', bg: FACE_BG[face[1]] ?? 'forest', q: ZOOM_Q[i % ZOOM_Q.length], solvedArt: [face[0]], ...zoomOf(face, i) }))],
+    zooms: chunk(rowed, 4).map((rows, i) => steps('zoom', 'choice', '4 بلوكات ورا بعض.. شو هاد؟', rows.map((face, k) => zoomOf(face, i * 9 + k + 200)), FACE_BG[rows[0][1]] ?? 'forest')),
+    sound: [...ready('sound'), ...sounds.slice(0, 32).map((row, i) => () => ({ kind: 'choice', badge: 'sound', bg: bgOf(i + 90), clip: row[0], q: SOUND_Q[i % SOUND_Q.length], options: soundOptions(row, i), solvedArt: [row[2]] }))],
+    sounds: chunk(sounds.slice(32), 4).map((rows, i) => steps('sound', 'choice', '4 أصوات ورا بعض.. شو هاد؟', rows.map((row, k) => ({ clip: row[0], options: soundOptions(row, i * 5 + k) })), bgOf(i + 95))),
+    ears: chunk([...voices, ...pick(voices, 4 - (voices.length % 4 || 4), 8)], 4).map((rows, i) => () => ({ kind: 'ears', bg: bgOf(i + 80), art: ['b:jukebox'], q: 'كل صوت لمين؟', sounds: rows.map(([file, name, art]) => [file, art, name]) })),
+    who: [...ready('boss_who'), ...mobs.filter(({ id }) => !hinted.has(id)).slice(0, 48).map(who)],
+    peek: [...ready('peek'), ...mobs.filter(({ id }) => !hinted.has(id)).slice(48).map(peek)],
+    number: [...ready('number'), ...mix(NUMBERS.filter(({ answer }) => answer > 4), 7).slice(0, 44).map(numberLevel)],
+    choice: [...old.filter(({ kind, badge, zoom }) => ['choice', 'pics'].includes(kind) && !badge && !zoom).map((level) => () => level), ...pick(TRIVIA, 16, 9).map((round, i) => () => ({ kind: 'choice', bg: bgOf(i + 33), ...round })), ...pick(droppers, 10, 10).map((mob, i) => () => ({ kind: 'pics', bg: 'cave', ...dropQ(mob, i) }))],
+    letters: ready('letters'),
+    clips: ready('clips', 'die', 'build'),
+    multi: [...ready('multi'), ...mix(GROUPS, 11).map((group, i) => () => ({ kind: 'multi', bg: bgOf(i + 17), ...group }))],
+    puzzle: ready('puzzle'),
+  };
+  const play = { match: ready('match'), order: ready('order'), truth: ready('truth'), words: ready('words'), memory: ready('memory'), odd: ready('odd'), simon: ready('simon'), mine: ready('mine'), bridge: ready('bridge'), catch: ready('catch') };
+  const extra = {
+    match: [match, 16], order: [order, 14], truth: [truth, 14], words: [words, 12], memory: [memory, 9], versus: [versus, 12], count: [crowd, 12], sort: [sort, 12], tubes: [tubes, 13], tower: [tower, 10], bow: [bow, 9], odd: [odd, 12], liar: [liar, 5], simon: [simon, 5],
+    mine: [(n, i) => ({ kind: 'mine', bg: 'cave', art: ['b:diamond_ore', 'i:diamond_pickaxe'], q: ['كسّر الدايموند بسرعة!', 'عرق دايموند جديد، يلا!'][i % 2], goal: range(n, 18, 24) }), 5],
+    bridge: [(n, i) => ({ kind: 'bridge', bg: 'nether', art: ['i:lava_bucket'], q: ['اعبر بحر اللافا', 'جسر جديد، طريق جديد!'][i % 2] }), 5],
+    catch: [(n) => ({ kind: 'catch', bg: 'forest', art: ['i:chest_minecart', 'i:emerald'], q: 'جمّع الزمرد وابعد عن الـTNT', goal: range(n, 20, 28) }), 5],
+  };
+  const tough = { redstone: 36, code: 26, odd: 34, tubes: 20, tower: 14, count: 16, versus: 14, sort: 12, bow: 12, memory: 8, liar: 8, simon: 6 };
+  const makers = { ...Object.fromEntries(Object.entries(extra).map(([kind, [build]]) => [kind, build])), redstone, code };
+
+  // مكان كل مرحلة: كل 10 زعيم. والصعبة كثير بتبدأ وحدة كل 6 تقريباً (عشان البداية ما تكون كلها سهلة) وبتصير نص المراحل بآخر الموسم
+  const slots = Array.from({ length: SEASON - from + 1 }, (_, i) => from + i);
+  const isBoss = (n) => n % 10 === 0;
+  const hardAt = new Set();
+  let due = 0.5;
+  for (const n of slots) {
+    if (isBoss(n)) continue;
+    due += HARD_FROM + (HARD_TO - HARD_FROM) * (n / SEASON);
+    if (due >= 1) { hardAt.add(n); due -= 1; }
+  }
+  const isHard = (n) => hardAt.has(n);
+  const plain = slots.filter((n) => !isBoss(n) && !isHard(n)).length;
+  const rough = slots.filter((n) => !isBoss(n) && isHard(n)).length;
+
+  const fixedMany = Object.values(core).reduce((sum, list) => sum + list.length, 0) + Object.values(play).reduce((sum, list) => sum + list.length, 0);
+  const share = (weights, total) => {
+    const sum = Object.values(weights).reduce((a, b) => a + b, 0);
+    const out = Object.fromEntries(Object.entries(weights).map(([k, w]) => [k, Math.floor((w / sum) * total)]));
+    const keys = Object.keys(out);
+    for (let i = 0, missing = total - Object.values(out).reduce((a, b) => a + b, 0); i < missing; i++) out[keys[i % keys.length]] += 1;
+    return out;
+  };
+  const added = share(Object.fromEntries(Object.entries(extra).map(([kind, [, many]]) => [kind, many])), Math.max(0, plain - fixedMany));
+  const easy = { ...core };
+  for (const [kind, [build]] of Object.entries(extra)) easy[kind] = [...(play[kind] ?? []), ...times(added[kind], (i) => (n) => build(n, i, false))];
+  const hard = Object.fromEntries(Object.entries(share(tough, rough)).map(([kind, many]) => [kind, times(many, (i) => (n) => ({ ...makers[kind](n, i + 100, true), hard: true }))]));
+
+  // وين بتيجي كل مرحلة من قائمتها. lean موجب = أكثرهم بأول الموسم، وسالب = أكثرهم بآخره، بس دايماً في منهم بكل مكان
+  const place = (q, lean) => (lean ? (1 + lean - Math.sqrt((1 + lean) ** 2 - 4 * lean * q)) / (2 * lean) : q);
+  const spread = (pools) => {
+    const at = Object.fromEntries(Object.keys(pools).map((kind) => [kind, 0]));
+    return (last) => {
+      const open = Object.keys(pools).filter((kind) => at[kind] < pools[kind].length);
+      const fresh = open.filter((kind) => !last.includes(kind));
+      const next = (fresh.length ? fresh : open).reduce((best, kind) => {
+        const when = place((at[kind] + 0.5) / pools[kind].length, LEAN[kind] ?? 0);
+        return !best || when < best[1] ? [kind, when] : best;
+      }, null);
+      const [kind] = next;
+      return [kind, pools[kind][at[kind]++]];
+    };
+  };
+  const nextEasy = spread(easy);
+  const nextHard = spread(hard);
+  const oldBosses = old.filter(({ kind }) => kind === 'boss');
+  const ask = bossRounds(left);
+  let asked = 0;
+  const TWINS = { zooms: 'zoom', sounds: 'sound', ears: 'sound', recipe: 'craft', peek: 'who' };
+  const twin = (kind) => TWINS[kind] ?? kind;
+  let last = [];
+  return slots.map((n) => {
+    if (isBoss(n)) {
+      // الزعماء القدام موزعين على كل الموسم
+      const turn = n / 10 - from / 10;
+      if (turn > 0 && Math.floor(turn) % 20 === 5 && oldBosses.length) return oldBosses.shift();
+      const big = n > SEASON * 0.7 || n % (n > SEASON * 0.3 ? 20 : 40) === 0; // الزعيم الصعب بكثر مع الوقت
+      return { kind: 'boss', hard: big, bg: bgOf(n), art: [BOSSES[(n / 10) % BOSSES.length]], rounds: times(big ? 8 : 6, () => ask(asked++)) };
+    }
+    const banned = last.flatMap((kind) => [kind, ...Object.keys(TWINS).filter((k) => TWINS[k] === kind)]);
+    const [kind, build] = (isHard(n) ? nextHard : nextEasy)(banned);
+    last = [...last, twin(kind)].slice(-3);
+    return build(n);
+  });
+}
