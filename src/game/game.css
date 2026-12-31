@@ -21,7 +21,7 @@ h1, h2 { font: 800 32px/1.1 var(--block); }
 ul { list-style: none; }
 img, svg { display: block; flex: none; }
 
-.app { position: relative; height: 100dvh; max-width: 480px; margin: auto; overflow: hidden; background: var(--page); container-type: size; }
+.app { position: relative; height: 100dvh; max-width: max(480px, 60dvh); margin: auto; overflow: hidden; background: var(--page); container-type: size; }
 .app > main { position: absolute; inset: 0; display: flex; flex-direction: column; }
 
 .btn, .option, .pic, .match-card, .card, .tile, .note, .mob, .game-start, .word-grid, .craft-grid, .number, .toast, .peek, .puzzle, .odd, .bridge, .catch, .mob-big img { border-radius: 18px; }
