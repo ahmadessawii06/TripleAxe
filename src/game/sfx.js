@@ -65,6 +65,7 @@ const effects = {
   pickup: (score = 0) => tone(784 * 2 ** ((score % 8) / 12), { dur: 0.13, type: 'triangle', vol: 0.3 }),
   boom: () => { knock(1, 160); tone(110, { dur: 0.4, type: 'sawtooth', vol: 0.22, to: 38 }); },
   flap: () => { knock(0.9, 190); tone(95, { dur: 0.2, type: 'sine', vol: 0.3, to: 48 }); },
+  step: () => { knock(0.55, 150); },
   win: () => {
     [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, { at: i * 0.11, dur: 0.22, vol: 0.09 }));
     [523, 659, 784, 1047].forEach((f) => tone(f, { at: 0.68, dur: 0.8, type: 'triangle', vol: 0.14 }));
