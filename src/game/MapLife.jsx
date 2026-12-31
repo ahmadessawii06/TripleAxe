@@ -23,3 +23,24 @@ function Land({ t, base, look }) {
     </>
   );
 }
+
+// الأرض، وفوقها نفس الأرض متجمدة لحد خط الثلج. بنرسم بس الرسمات القريبة من الشاشة.
+// melting: الخط بيتحرك لحاله لما يتغير line
+export function Lands({ line, night, tiles, melting }) {
+  const dark = night ? '-night' : '';
+  const ice = Math.min(line, ICE_END);
+  const base = tiles[0];
+  const down = tiles.toReversed(); // اللي تحت بينرسم آخر إشي، عشان طرفه يطلع فوق اللي بعده
+  const box = { bottom: up(base), height: tall(tiles.length) };
+  return (
+    <>
+      <div className="map-lands" style={box}>{down.map((t) => <Land key={t} t={t} base={base} look={dark} />)}</div>
+      {ice < ICE_END && yOf(ice) < base + tiles.length && (
+        <div className={`map-lands map-ice${melting ? ' map-melt' : ''}`} style={{ ...box, '--line': `${((yOf(ice) - base) / tiles.length) * 100}%` }}>
+          {down.map((t) => <Land key={t} t={t} base={base} look={`-ice${dark}`} />)}
+          {tiles.map((t) => <i key={t} className="map-snow" style={{ bottom: tall(t - base), height: tall(1) }} />)}
+        </div>
+      )}
+    </>
+  );
+}
