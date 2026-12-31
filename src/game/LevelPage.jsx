@@ -189,6 +189,8 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
   const Board = BOARDS[level.kind];
   const round = boss ? level.rounds[step] : null;
   const scene = level.steps?.[step];
+  const part = round ?? scene;
+  const view = part ? { ...level, zoom: null, clip: null, ...part } : level; // المشهد بتغير مع كل سؤال
   const film = filmOf(scene ?? level);
   const watching = Boolean(film) && !asked; // السؤال والأجوبة بطلعوا بس لما يوقف المقطع
   const question = round?.q ?? scene?.q ?? level.statements?.[step].text ?? level.q;
