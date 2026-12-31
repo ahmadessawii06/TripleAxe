@@ -47,3 +47,7 @@
 .code-ores .item { display: grid; place-items: center; height: min(7.6cqh, 58px); min-width: 0; padding: 0 0 5px; }
 .code-ores img { width: min(9cqw, 36px); image-rendering: pixelated; }
 .code-ores .item:disabled { opacity: .3; }
+
+/* وسام المرحلة الصعبة جنب الرقم */
+.hard-tag { margin-inline-start: 8px; padding: 1px 10px 3px; border-radius: 9px; background: #7a48cc; color: #fff; font-size: 16px; text-shadow: none; vertical-align: 3px; }
+@media (max-width: 370px) { .hard-tag { font-size: 14px; padding-inline: 7px; margin-inline-start: 5px; } }
