@@ -8,7 +8,7 @@ import { playClip, sfx } from './sfx';
 const FLIGHT = { throw: [45, 1, 360], lob: [110, -1, 440], kick: [80, 2, 460], summon: [150, 0, 480] };
 
 // المشهد: أحمد بيدخل وبإيده أغراض السؤال، بيرميها وبتثبت بمكانها، وبعدها بيسأل. جنبه الأغراض أو الوحوش اللي بحكي عنها السؤال
-export function Scene({ level, buddy, art, solved, misses, enter, arrived, onArrive, step = 0 }) {
+export function Scene({ level, buddy, art, solved, won, misses, enter, arrived, onArrive, step = 0 }) {
   const [muted, setMuted] = useState(false);
   const [big, setBig] = useState(false);
   const shown = (solved && level.solvedArt) || art || level.art || [];
@@ -92,7 +92,7 @@ export function Scene({ level, buddy, art, solved, misses, enter, arrived, onArr
       {level.clip && !solved && (
         <button data-item className="scene-play" aria-label="شغّل الصوت" onClick={() => setMuted(!playClip(level.clip))}><Icon name="sound" size={48} /></button>
       )}
-      {!zooming && !(level.clip && !solved) && shown.length > 0 && (
+      {!won && !zooming && !(level.clip && !solved) && shown.length > 0 && (
         <span className={`scene-props${solved || step ? ' scene-swap' : ''} count-${shown.length}${level.shadow && !solved ? ' scene-shadow' : ''}`} key={shown.join()}>
           {shown.map((id) => <img key={id} data-item className={`prop prop-${id[0]}`} src={artSrc(id)} alt="" />)}
         </span>

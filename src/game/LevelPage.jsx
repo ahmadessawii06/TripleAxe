@@ -198,7 +198,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
             )}
             {bubble}
           </div>
-          {(!film || result) && <Scene buddy={player} level={level} art={round?.art ?? level.statements?.[step].art} solved={solved} misses={misses} step={step} enter={ENTER[level.bg] ?? 'enter'} arrived={arrived} onArrive={setArrived} />}
+          {(!film || result) && <Scene buddy={player} level={level} art={round?.art ?? level.statements?.[step].art} solved={solved} won={Boolean(result)} misses={misses} step={step} enter={ENTER[level.bg] ?? 'enter'} arrived={arrived} onArrive={setArrived} />}
           {result && !dev && <WinChest chests={waitingChests(progress)} owner={ownerKey(player, epoch)} progress={progress} onOpenChest={onOpenChest} />}
         </section>
 
