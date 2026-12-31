@@ -158,3 +158,50 @@ function poweredBy({ masks, start }, turns, size) {
   }
   return lit;
 }
+export function RedstoneBoard({ level, seed, onSolved, onFault }) {
+  const { size, seconds } = level;
+  const [net] = useState(() => makeNet(size, seed));
+  const [turns, setTurns] = useState(net.turns);
+  const [lost, setLost] = useState(0); // قلوب راحت مع الوقت
+  const [done, setDone] = useState(false);
+  const lit = poweredBy(net, turns, size);
+  const all = size * size;
+
+  const turn = (i) => {
+    if (done) return;
+    const next = turns.map((t, k) => (k === i ? t + 1 : t));
+    setTurns(next);
+    const now = poweredBy(net, next, size).size;
+    if (now === all) {
+      setDone(true);
+      onSolved();
+    } else sfx(now > lit.size ? 'pickup' : 'flip', now);
+  };
+  const late = () => {
+    sfx('locked');
+    setLost(lost + 1);
+    onFault();
+  };
+
+  return (
+    <>
+      <div className="score-line">
+        <b>{lit.size} / {all}</b>
+        {lost < 2 ? <TimeBar key={lost} seconds={seconds} running={!done} onEnd={late} /> : <span>خذ راحتك، بس وصّلهم كلهم</span>}
+      </div>
+      <div className="wires" style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}>
+        {net.masks.map((mask, i) => {
+          const arms = SIDES.filter(([bit]) => mask & bit);
+          return (
+            <button key={i} className={lit.has(i) ? 'wire-on' : ''} aria-label={`قطعة ${i + 1}${lit.has(i) ? '، واصلها كهربا' : ''}`} onClick={() => turn(i)}>
+              <svg viewBox="0 0 60 60" style={{ rotate: `${turns[i] * 90}deg` }} shapeRendering="crispEdges" aria-hidden="true">
+                {arms.map(([bit, x, y]) => <rect key={bit} className="wire" x={x > 0 ? 25 : x < 0 ? 0 : 25} y={y > 0 ? 25 : y < 0 ? 0 : 25} width={x ? 35 : 10} height={y ? 35 : 10} />)}
+                {i === net.start ? <><rect className="wire-source" x="13" y="13" width="34" height="34" /><rect className="wire-core" x="22" y="22" width="16" height="16" /></> : arms.length === 1 && <><rect className="wire-lamp" x="14" y="14" width="32" height="32" /><rect className="wire-glow" x="21" y="21" width="18" height="18" /></>}
+              </svg>
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
