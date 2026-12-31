@@ -165,3 +165,13 @@ export function waitingChests(progress) {
   for (let k = 1; k * ENDER_EVERY < progress.level; k++) list.push(`e${k}`);
   return list.filter((id) => isEarned(progress, id) && !progress.opened.includes(id));
 }
+// أقرب شولكر ناقصه نجوم: وين يرجع يلعب
+export function nearestShulker({ level, stars }) {
+  let best = null;
+  for (let k = 1; k <= chestsAt(level); k++) {
+    const missing = missingStars(stars, k);
+    if (missing && (!best || missing < best.missing)) best = { missing, level: trioOf(k).find((n) => (stars[n] ?? 0) < 3) };
+  }
+  return best;
+}
+
