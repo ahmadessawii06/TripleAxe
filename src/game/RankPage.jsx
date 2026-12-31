@@ -23,7 +23,7 @@ export function RankPage({ player, epoch, progress, offline, onBack }) {
     if (id === player) return { id, ready: true, stars: starsOf(progress.stars), level: progress.level, show: showOf(albumOf(ownerKey(player, epoch), progress).levels, progress.show, dragon?.holder === player) };
     return online.find((p) => p.id === id) ?? { id, ready: false, stars: 0, level: 0 };
   }).sort((a, b) => b.ready - a.ready || b.stars - a.stars || b.level - a.level);
-  // نفس النجوم ونفس المرحلة = نفس المركز
+  // نفس القلوب ونفس المرحلة = نفس المركز
   for (const row of rows) row.place = rows.findIndex((r) => r.stars === row.stars && r.level === row.level) + 1;
 
   return (
