@@ -13,7 +13,7 @@ export const MOVE_NAMES = {
 
 export const JOKES = [['meme-siu', 'رونالدو'], ['meme-wawa', 'ميسي'], ['meme-lqm-1', 'دحومي 1'], ['meme-lqm-2', 'دحومي 2'], ['meme-lqm-3', 'دحومي 3'], ['meme-hqood', 'تريسر الحقود']];
 export const CHEST_SOUNDS = [['open-n', 'فتح الخشب'], ['open-g', 'فتح الشولكر'], ['open-e', 'فتح الإندر'], ['bed-n-5', 'موسيقى الخشب'], ['bed-g-5', 'موسيقى الشولكر'], ['bed-e-5', 'موسيقى الإندر'], ['hit-common', 'كرت عادي'], ['hit-rare', 'كرت نادر'], ['hit-legend', 'كرت أسطوري'], ['hit-ice', 'كرت جليدي'], ['ice-break', 'تكسير الثلج'], ['levelup', 'ارتفع مستواه']];
-export const UI_SOUNDS = [['correct', 'جواب صح'], ['wrong', 'جواب غلط'], ['win', 'فوز'], ['star', 'نجمة'], ['gem', 'زمرد'], ['good', 'خطوة صح'], ['hint', 'مساعدة'], ['button', 'كبسة زر'], ['letter', 'حرف'], ['remove', 'شيل حرف'], ['flip', 'قلب كرت'], ['locked', 'مقفول'], ['dig', 'حفر'], ['pickup', 'التقاط'], ['boom', 'انفجار'], ['fit', 'اللوح كمل'], ['xp', 'خبرة']];
+export const UI_SOUNDS = [['correct', 'جواب صح'], ['wrong', 'جواب غلط'], ['win', 'فوز'], ['star', 'قلب'], ['gem', 'زمرد'], ['good', 'خطوة صح'], ['hint', 'مساعدة'], ['button', 'كبسة زر'], ['letter', 'حرف'], ['remove', 'شيل حرف'], ['flip', 'قلب كرت'], ['locked', 'مقفول'], ['dig', 'حفر'], ['pickup', 'التقاط'], ['boom', 'انفجار'], ['fit', 'اللوح كمل'], ['xp', 'خبرة']];
 export const QUESTION_SOUNDS = [['anvil', 'سندان'], ['cat', 'قطة'], ['chestOpen', 'صندوق'], ['creeper', 'كريبر'], ['dog', 'كلب'], ['doorOpen', 'باب'], ['eat', 'أكل'], ['fire', 'نار'], ['glassBreak', 'زجاج'], ['horse', 'حصان'], ['llama', 'لاما'], ['skeleton', 'سكيلتون'], ['spider', 'عنكبوت'], ['tnt', 'TNT'], ['villager', 'قروي'], ['water', 'مي'], ['zombie', 'زومبي']];
 
 export const WINS = [
