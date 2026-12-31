@@ -16,7 +16,7 @@ export function DragonNews({ player, dragon, stars, players, onClose }) {
   let title = `التنين الجليدي مع ${nameOfHero(holder)}`;
   let text = `اسبقه بالقلوب وبطير لعندك. باقيلك ${starsText(gap)}`;
   if (holder === player) {
-    text = from ? `أخذته من ${nameOfHero(from)}. ضلك قدامهم عشان ما يطير` : 'معك أكثر نجوم. ضلك قدامهم عشان ما يطير';
+    text = from ? `أخذته من ${nameOfHero(from)}. ضلك قدامهم عشان ما يطير` : 'معك أكثر قلوب. ضلك قدامهم عشان ما يطير';
   } else if (from === player) {
     title = `${nameOfHero(holder)} أخذ منك التنين!`;
     text = `باقيلك ${starsText(gap)} عشان ترجعه`;
