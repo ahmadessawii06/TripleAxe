@@ -268,7 +268,7 @@ function moon(t) {
   return { rl: [s * 0.42, 0, 0], ll: [-s * 0.42, 0, 0], rk: Math.max(0, Math.cos(t * 6)) * 0.85, lk: Math.max(0, -Math.cos(t * 6)) * 0.85, ra: [-s * 0.4, 0, 0.1], la: [s * 0.4, 0, -0.1], re: -0.5, le: -0.5, pitch: 0.12, head: [0.12 + Math.abs(s) * 0.1, 0, 0], y: 0 };
 }
 // نفس الدخلة بس من اليسار: كل شي معكوس زي المراية
-for (const name of ['walk', 'swim', 'moon', 'slide', 'spin', 'board', 'dash', 'cart', 'boat', 'pearl', 'flip']) {
+for (const name of ['walk', 'swim', 'moon', 'slide', 'spin', 'board', 'dash', 'cart', 'boat', 'pearl', 'flip', 'shulker', 'dragon', 'strider', 'ghast']) {
   const [long, pose, pace, more] = MOVES[`${name}-in`];
   const flip = (p) => ({ ...p, x: -(p.x ?? 0) * 1.35, yaw: -(p.yaw ?? 0), turn: -(p.turn ?? 0), roll: -(p.roll ?? 0) });
   MOVES[`left-${name}-in`] = [long, (t) => flip(pose(t)), pace, more && { ...more, side: -1, ...(more.at && { at: (t, me) => flip(more.at(t, { ...me, x: -me.x / 1.35 })) }) }];
