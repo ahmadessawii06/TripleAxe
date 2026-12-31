@@ -1,7 +1,7 @@
 import { useContext, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { HelpSlot } from './helpSlot';
-import { Gem, Icon } from './Icon';
+import { Gem, Heart, Icon } from './Icon';
 import { sfx } from './sfx';
 
 // لمبة جنب سهم الرجوع، وبتفتح مساعدات المرحلة. اللوحة بتقرر شو المساعدات
@@ -25,10 +25,10 @@ export function Helps({ children }) {
 // كل مساعدة: اسمها، شو بتعمل (about)، وزر واحد عليه سعرها
 export function HelpButton({ icon, cost, about, children, ...rest }) {
   return (
-    <button className="help" aria-label={`${children}، بـ${cost} زمردة ونجمة`} {...rest}>
+    <button className="help" aria-label={`${children}، بـ${cost} زمردة وقلب`} {...rest}>
       <Icon name={icon} size={26} />
       <span className="help-text"><b>{children}</b><small>{about}</small></span>
-      <span className="help-price">{cost}<Gem size={19} /><i>+</i>1<Icon name="star" size={19} /></span>
+      <span className="help-price">{cost}<Gem size={19} /><i>+</i>1<Heart size={19} /></span>
     </button>
   );
 }
