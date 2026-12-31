@@ -165,6 +165,11 @@ img, svg { display: block; flex: none; }
 .prop-i { width: 44%; aspect-ratio: 1; image-rendering: pixelated; }
 .count-1 .prop-i { width: auto; height: min(76%, 150px); }
 .prop-m { height: 88%; }
+/* قلوب الحب زي لما تروّض حيوان */
+.hearts { position: absolute; inset: 0 34% 6% 4%; pointer-events: none; }
+.hearts img { position: absolute; bottom: 8%; left: var(--x); width: 26px; image-rendering: pixelated; opacity: 0; animation: love 2.1s calc(var(--i) * .23s) ease-out infinite; }
+@keyframes love { 0% { transform: translateY(0) scale(.4); opacity: 0; } 15% { opacity: 1; transform: translateY(-14px) scale(1); } 75% { opacity: 1; } 100% { transform: translateY(-120px) scale(.9); opacity: 0; } }
+[data-motion='less'] .hearts img { animation: none; opacity: 1; bottom: calc(var(--i) * 9%); }
 .prop[src*='sun.png'] { clip-path: inset(21%); transform: scale(1.5); }
 .scene-shadow .prop { filter: brightness(0) drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px #fffc); }
 .scene-zoom, .target { left: 5%; bottom: 4%; height: min(92%, 190px); aspect-ratio: 1; border: 6px solid var(--card); border-radius: 18px; background: var(--card); overflow: hidden; }
