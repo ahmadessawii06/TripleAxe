@@ -30,3 +30,13 @@ const GROWS = ['mine', 'catch', 'count', 'sort', 'tower', 'bow', 'odd', 'tubes',
 const extraOf = ({ kind, steps, grid }) => (steps ? 1 : kind === 'craft' ? Math.max(-1, Math.min(1, new Set(grid.filter(Boolean)).size - 3)) : 0);
 const scoreOf = (key, level, n) => Math.min(10, BASE[key] + extraOf(level) + (level.hard ? 3 : 0) + (GROWS.includes(key) && n > LEVELS.length / 2 ? 1 : 0));
 const bandOf = (score) => (score <= 3 ? 0 : score <= 5 ? 1 : score <= 7 ? 2 : 3);
+
+export const ROWS = LEVELS.map((level, i) => {
+  const key = level.badge ?? level.kind;
+  const score = scoreOf(key, level, i + 1);
+  return {
+    n: i + 1, level, key, score, band: bandOf(score), world: Math.min(WORLDS.length - 1, Math.floor(i / WORLD_SIZE)),
+    hard: Boolean(level.hard), boss: level.kind === 'boss', family: familyOf[key],
+    asks: (level.rounds ?? level.steps ?? level.statements ?? [0]).length,
+  };
+});
