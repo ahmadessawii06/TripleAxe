@@ -97,6 +97,8 @@ export const MOVES = {
 
   // دخلات النذر: راكب سترايدر بيمشي، أو غاست طاير
   'strider-in': mount('strider', 23.2, { bounce: 0.8, ride: (t) => ({ ...astride, ra: [-1.3, 0.3, 0.1], la: [-2.6 + sin(t * 9) * 0.25, 0, -0.35], roll: sin(t * 9) * 0.05 }), park: [7, -15, 0.7], trail: 'fire', sound: [[0.2, 'step'], [0.45, 'step'], [0.7, 'step'], [0.95, 'step']] }),
+  'ghast-in': mount('ghast', 27.3, { ride: (t) => ({ ...seat, rk: 0.8 + sin(t * 7) * 0.3, lk: 0.8 - sin(t * 7) * 0.3, ra: [-2.7 + sin(t * 9) * 0.2, 0, 0.35], la: [0.3, 0, -0.4] }), float: 1.5, high: 14, rise: 5, park: [6, -16, 0.8], trail: 'smoke', after: 'fly' }),
+
   // بيطلع من بوابة النذر
   'portal-in': [1.9, (t) => { const k = ease((t - 1.1) / 0.3); const go = ease((t - 0.3) / 0.8); return { ...mix({ ...walk(t, 0.9), yaw: 0.35, wings: 0 }, breathe(t), k), z: -11 + go * 11, grow: t < 0.3 ? 0 : 1 }; }, 1.45, { mate: 'portal', after: 'gone', at: (t) => ({ x: 0, y: 0, z: -7, yaw: -0.1, grow: ease(t / 0.3), gait: 1 }), land: 1.12, fx: [[0.4, 'ender', 14], [0.7, 'ender', 10]] }],
   // إندر بيرل: خط بنفسجي وبيظهر
