@@ -165,6 +165,8 @@ img, svg { display: block; flex: none; }
 .prop-i { width: 44%; aspect-ratio: 1; image-rendering: pixelated; }
 .count-1 .prop-i { width: auto; height: min(76%, 150px); }
 .prop-m { height: 88%; }
+.prop-t { width: 44%; height: auto; aspect-ratio: 1; border: 6px solid var(--card); border-radius: 18px; image-rendering: pixelated; }
+.count-1 .prop-t { height: min(80%, max(160px, 25cqh)); width: auto; }
 /* قلوب الحب زي لما تروّض حيوان */
 .hearts { position: absolute; inset: 0 34% 6% 4%; pointer-events: none; }
 .hearts img { position: absolute; bottom: 8%; left: var(--x); width: 26px; image-rendering: pixelated; opacity: 0; animation: love 2.1s calc(var(--i) * .23s) ease-out infinite; }
