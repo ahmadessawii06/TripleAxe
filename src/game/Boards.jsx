@@ -349,7 +349,7 @@ export function NumberBoard({ level, onSolved, onMiss }) {
   );
 }
 
-// ذاكرة: كل ما غلطت أكثر من المسموح بتخسر نجمة
+// ذاكرة: كل ما غلطت أكثر من المسموح بتخسر قلب
 export function MemoryBoard({ level, seed, onSolved, onMiss }) {
   const [deck] = useState(() => shuffle([...level.cards, ...level.cards], seed));
   const [open, setOpen] = useState([]);
