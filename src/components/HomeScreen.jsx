@@ -1,4 +1,5 @@
 import { playSound } from '../utils/audio';
+import { LeakBlock } from '../leak/LeakBlock';
 
 const CHALLENGE_SOUND = 'https://www.myinstants.com/media/sounds/challenge_complete_uHsY1YS.mp3';
 
@@ -75,6 +76,9 @@ export function HomeScreen({ onSelectMode }) {
 
   return (
     <main>
+      {/* التشويق للتحديث الجاي */}
+      <LeakBlock />
+
       <div className="game-grid">
         {readyModes.map((mode) => (
           <button

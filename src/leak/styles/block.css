@@ -1,0 +1,11 @@
+/* البلوكة الغريبة بنص الصفحة الرئيسية */
+.leak { position: relative; margin: 0 10px 8px; padding: 26px 16px 20px; display: grid; justify-items: center; gap: 4px; text-align: center; background: radial-gradient(circle at 50% 38%, rgb(255 190 70 / calc(var(--glow) * .55)), transparent 58%), #07050d; border: 3px solid #000; box-shadow: inset 0 0 0 2px #2a1d47; overflow: hidden; }
+.leak h2 { margin: 14px 0 0; font-size: 1.45rem; font-weight: 700; color: #fff; }
+.leak p { margin: 0; font-size: 1rem; color: #c3b8dc; }
+.leak-hit { --size: 116px; position: relative; display: grid; place-items: center; width: 210px; height: 190px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+.leak-hit:focus-visible, .leak-again button:focus-visible, .leak-scene button:focus-visible { outline: 3px solid #ffc94d; outline-offset: 3px; }
+.leak-shake { animation: leak-shake .22s; }
+.leak-broken .leak-cube { visibility: hidden; }
+.leak-again { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.leak-again button { min-height: 44px; padding: 0 16px; border: 2px solid #46336f; background: #150f24; color: #e6dcff; font-size: .95rem; font-weight: 500; cursor: pointer; }
+@keyframes leak-shake { 25% { transform: translate(-6px, 3px) scale(.95); } 60% { transform: translate(5px, -2px) scale(1.02); } }

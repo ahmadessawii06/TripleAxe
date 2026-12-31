@@ -1,0 +1,11 @@
+/* التوهج برا المكعب، لأن filter عليه بيسطّحه */
+.leak-hit > span { display: block; perspective: 700px; filter: drop-shadow(0 0 calc(4px + var(--glow) * 30px) rgb(255 190 70 / var(--glow))); }
+.leak-cube { position: relative; display: block; width: var(--size); height: var(--size); transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(38deg); animation: leak-turn 16s linear infinite; }
+.leak-cube i { position: absolute; inset: 0; background-size: 100% 100%; image-rendering: pixelated; backface-visibility: hidden; }
+.leak-front { transform: translateZ(58px); }
+.leak-back { transform: rotateY(180deg) translateZ(58px); }
+.leak-right { transform: rotateY(90deg) translateZ(58px); filter: brightness(.8); }
+.leak-left { transform: rotateY(-90deg) translateZ(58px); filter: brightness(.8); }
+.leak-top { transform: rotateX(90deg) translateZ(58px); filter: brightness(1.6); }
+.leak-bottom { transform: rotateX(-90deg) translateZ(58px); filter: brightness(.5); }
+@keyframes leak-turn { to { transform: rotateX(-24deg) rotateY(398deg); } }

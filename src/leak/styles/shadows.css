@@ -1,0 +1,7 @@
+.leak-trio { display: flex; align-items: flex-end; justify-content: center; gap: min(4vw, 44px); padding: 30px min(8vw, 80px) 0; background: radial-gradient(ellipse at 50% 60%, #46325f 0, #1b1229 42%, #000 70%); }
+.leak-trio svg { height: min(42vh, 46vw, 340px); fill: #000; opacity: 0; transition: opacity .9s; }
+.leak-trio svg:nth-child(2) { height: min(46vh, 51vw, 372px); }
+.leak-trio svg.awake { opacity: 1; }
+.leak-trio g { opacity: 0; }
+.leak-trio .awake g { filter: drop-shadow(0 0 1.2px currentColor); animation: leak-eyes 4.5s .7s infinite; }
+@keyframes leak-eyes { 0%, 46%, 50%, 100% { opacity: 1; } 47%, 49% { opacity: 0; } }

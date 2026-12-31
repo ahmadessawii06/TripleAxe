@@ -1,0 +1,2 @@
+.leak-hit b { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2); animation: leak-bit .9s cubic-bezier(.15, .7, .4, 1) forwards; }
+@keyframes leak-bit { to { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(.2); opacity: 0; } }
