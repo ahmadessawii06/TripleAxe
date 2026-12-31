@@ -55,21 +55,22 @@ function streakAt(saved, number, stars) {
   return number - n;
 }
 
-export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, gems, spend, buzz, go, onNext, onRetry, onComplete }) {
+// trial: غرفة التجارب بتبدأ المرحلة من حالة معينة (misses, step)، أو من شاشة الفوز (win)
+export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, gems, spend, buzz, go, onNext, onRetry, onComplete, trial = {} }) {
   const level = LEVELS[number - 1];
   const boss = level.kind === 'boss';
   const helps = dev ? 0 : helpsToday(progress)[number] ?? 0;
   const [faults, setFaults] = useState(helps); // مساعدات اليوم محسوبة حتى لو طلع من المرحلة ورجع
-  const [misses, setMisses] = useState(0);
-  const [step, setStep] = useState(0); // رقم السؤال جوا الزعيم أو سلسلة صح/غلط
+  const [misses, setMisses] = useState(trial.misses ?? 0);
+  const [step, setStep] = useState(trial.step ?? 0); // رقم السؤال جوا الزعيم أو سلسلة صح/غلط
   const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState(false); // بوقف عداد الزعيم بين الأسئلة
-  const [solved, setSolved] = useState(false);
-  const [result, setResult] = useState(null);
+  const [solved, setSolved] = useState(Boolean(trial.win));
+  const [result, setResult] = useState(trial.win ?? null);
   const [poor, setPoor] = useState(0);
   const [asked, setAsked] = useState(false); // المقطع وصل لوقت السؤال
   const [answered, setAnswered] = useState(false);
-  const [arrived, setArrived] = useState(() => Boolean(filmOf(level.steps?.[0] ?? level))); // السؤال بطلع لما يوصل اللاعب مكانه
+  const [arrived, setArrived] = useState(() => Boolean(trial.win || trial.misses || trial.step || filmOf(level.steps?.[0] ?? level))); // السؤال بطلع لما يوصل اللاعب مكانه
   const [helpSlot, setHelpSlot] = useState(null);
   const timer = useRef();
   const hush = useRef(null); // بسكّت المزحة
@@ -213,7 +214,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
             {bubble}
           </div>
           {(!film || result) && <Scene buddy={player} level={level} art={round?.art ?? level.statements?.[step].art} solved={solved} won={Boolean(result)} misses={misses} step={step} enter={ENTER[level.bg] ?? 'enter'} arrived={arrived} onArrive={setArrived} />}
-          {result && !dev && <WinChest chests={waitingChests(progress)} owner={ownerKey(player, epoch)} progress={progress} onOpenChest={onOpenChest} />}
+          {result && !dev && <WinChest chests={trial.win ? trial.win.chests ?? [] : waitingChests(progress)} owner={ownerKey(player, epoch)} progress={progress} onOpenChest={onOpenChest} />}
         </section>
 
         <HelpSlot value={watching || answered || solved || !arrived ? null : helpSlot}>
