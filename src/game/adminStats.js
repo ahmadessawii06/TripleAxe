@@ -40,3 +40,14 @@ export const ROWS = LEVELS.map((level, i) => {
     asks: (level.rounds ?? level.steps ?? level.statements ?? [0]).length,
   };
 });
+
+export const share = (part, all) => {
+  const p = (part / all) * 100;
+  return `${p > 0 && p < 10 ? Math.round(p * 10) / 10 : Math.round(p)}%`;
+};
+export const average = (rows) => Math.round((rows.reduce((sum, { score }) => sum + score, 0) / rows.length) * 10) / 10;
+export const bandsOf = (rows) => BANDS.map((_, band) => rows.filter((row) => row.band === band).length);
+const biggest = (a, b) => b.rows.length - a.rows.length;
+const groupBy = (rows, field) => [...new Set(rows.map((row) => row[field]))].map((id) => ({ id, rows: rows.filter((row) => row[field] === id) })).sort(biggest);
+export const familiesIn = (rows) => groupBy(rows, 'family');
+export const kindsIn = (rows) => groupBy(rows, 'key').map((group) => ({ ...group, ...badgeOf(group.rows[0].level) }));
