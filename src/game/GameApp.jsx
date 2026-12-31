@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import { HomePage } from './HomePage';
 import { MapPage } from './MapPage';
 import { AlbumPage } from './AlbumPage';
-import { gemsOf, ownerKey } from './album';
+import { SECRET_GEMS, gemsOf, ownerKey } from './album';
 import { LevelPage } from './LevelPage';
 import { RankPage } from './RankPage';
 import { SettingsSheet } from './SettingsSheet';
@@ -95,6 +95,8 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
 
   const openChest = (id) => setProgress((p) => (p.opened.includes(id) ? p : { ...p, opened: [...p.opened, id], gems: p.gems + gemsOf(ownerKey(player, epoch), p, id) }));
 
+  const findSecret = (id) => setProgress((p) => (p.opened.includes(id) ? p : { ...p, opened: [...p.opened, id], gems: p.gems + SECRET_GEMS }));
+
   // هدية يومية: ما في عقاب إذا نسيها يوم
   const today = dayOf(new Date());
   const [gotGift, setGotGift] = useState(0);
@@ -137,7 +139,7 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
       />
     );
   } else if (route === 'map' || wanted) {
-    page = <MapPage player={player} progress={progress} dev={dev} hop={hop} go={go} onArrive={(n) => { setHop(null); show(`level-${n}`); }} />;
+    page = <MapPage player={player} progress={progress} dev={dev} hop={hop} go={go} onSecret={findSecret} onArrive={(n) => { setHop(null); show(`level-${n}`); }} />;
   } else if (route === 'album') {
     page = <AlbumPage player={player} epoch={epoch} progress={progress} dev={dev} onOpenChest={openChest} onShow={(id) => update({ show: id })} onLevel={(n) => go(`level-${n}`)} onBack={() => go(hub)} />;
   } else if (route === 'lab' && dev) {
