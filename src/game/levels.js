@@ -62,6 +62,7 @@ export const KINDS = {
   peek: { label: 'مين مخبّى؟', color: '#9a7bff', icon: 'eye' },
   versus: { label: 'مين أكثر؟', color: '#ff5d5d', icon: 'rank' },
   liar: { label: 'وين الكذبة؟', color: '#8a5cf0', icon: 'eye' },
+  redstone: { label: 'شبكة الريدستون', color: '#e23b2f', icon: 'link' },
   boss: { label: 'الزعيم', color: '#ffc72e', icon: 'crown' },
 };
 
