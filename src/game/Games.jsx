@@ -299,6 +299,7 @@ export function OddBoard({ level, seed, onSolved, onMiss }) {
   const [size, common, odd] = level.rounds[round];
   const target = shuffle(Array.from({ length: size * size }, (_, i) => i), seed + round * 7 + attempt * 13)[0];
 
+  const seconds = level.seconds ?? 4.4;
   const next = (to, delay) => {
     setPause(true);
     timer.current = setTimeout(() => {
@@ -327,7 +328,7 @@ export function OddBoard({ level, seed, onSolved, onMiss }) {
   if (phase === 'ready') return <Start onStart={() => setPhase('play')}>في بلوكة وحدة مختلفة عن الباقي، لاقيها بسرعة! {level.rounds.length} جولات</Start>;
   return (
     <>
-      <div className="score-line"><b>{round + 1} / {level.rounds.length}</b><TimeBar key={attempt} seconds={9} running={!pause} onEnd={miss} /></div>
+      <div className="score-line"><b>{round + 1} / {level.rounds.length}</b><TimeBar key={attempt} seconds={seconds} running={!pause} onEnd={miss} /></div>
       <div className={`odd${pause ? ' odd-show' : ''}`} style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}>
         {Array.from({ length: size * size }, (_, i) => (
           <button key={i} className={i === target ? 'odd-one' : ''} data-odd={i === target || undefined} aria-label={`بلوكة ${i + 1}`} style={{ backgroundImage: `url(${artSrc(i === target ? odd : common)})` }} onClick={() => tap(i)} />
