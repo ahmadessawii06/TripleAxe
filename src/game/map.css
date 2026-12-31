@@ -5,3 +5,5 @@
 .map-world { position: relative; overflow: hidden; container-type: inline-size; }
 .map-lands { position: absolute; inset-inline: 0; }
 .map-land { position: absolute; inset-inline: 0; background-repeat: repeat-y; background-size: 100% auto; background-position: bottom; }
+
+.map-foot { aspect-ratio: 960 / 336; margin-top: -1px; background-size: cover; }
