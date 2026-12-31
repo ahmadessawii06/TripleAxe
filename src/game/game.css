@@ -132,7 +132,7 @@ img, svg { display: block; flex: none; }
 .hero-stage { position: absolute; right: 15%; bottom: 0; height: min(89%, max(240px, 38cqh)); }
 .scene-props { inset: 0 40% 0 5%; display: flex; align-items: flex-end; justify-content: center; gap: 5%; }
 .scene-swap { animation: rise .4s var(--out); }
-.prop { flex: 0 1 auto; max-width: 48%; max-height: min(92%, 210px); object-fit: contain; object-position: bottom; }
+.prop { flex: 0 1 auto; max-width: 48%; max-height: min(92%, max(210px, 32cqh)); object-fit: contain; object-position: bottom; }
 .count-1 .prop { max-width: 92%; height: 92%; }
 .count-3 .prop { max-width: 32%; } .count-4 .prop { max-width: 24%; }
 .prop-i { width: 44%; aspect-ratio: 1; image-rendering: pixelated; }
