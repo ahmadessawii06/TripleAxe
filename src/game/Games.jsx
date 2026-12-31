@@ -311,7 +311,7 @@ export function OddBoard({ level, seed, onSolved, onMiss }) {
   const miss = () => {
     if (pause) return;
     onMiss();
-    next(0, 800);
+    next(Math.max(0, round - 1), 900); // الغلطة بترجعك جولة
   };
   const tap = (i) => {
     if (pause) return;
