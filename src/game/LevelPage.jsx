@@ -7,6 +7,7 @@ import { DevBar } from './DevBar';
 import { HelpSlot } from './helpSlot';
 import { jeer, loadJeers } from './jeers';
 import { LetterBoard } from './LetterBoard';
+import { CodeBoard, LiarBoard, RedstoneBoard, VersusBoard } from './Puzzles';
 import { Scene } from './Scene';
 import { Confetti, WinChest, WinPanel, WinStars } from './WinPanel';
 import { filmOf } from './films';
@@ -45,6 +46,7 @@ const BOARDS = {
   catch: CatchBoard,
   puzzle: PuzzleBoard,
   peek: PeekBoard,
+  versus: VersusBoard,
 };
 
 // كم مرحلة ورا بعض بـ3 قلوب لحد هاي
