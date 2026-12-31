@@ -162,6 +162,7 @@ export const SECRET_GEMS = 15;
 
 // n كل 3 مراحل، g زيادة إذا الثلاثة كلهم بـ3 قلوب، e كل 10 مراحل
 export const isEarned = ({ level, stars }, id) => {
+  if (id in SECRETS) return level > SECRETS[id];
   const k = Number(id.slice(1));
   if (!/^[nge][1-9]\d{0,3}$/.test(id)) return false;
   if (id[0] === 'e') return level > k * ENDER_EVERY;
