@@ -89,3 +89,26 @@ export const ALSO = {
   'i:gunpowder': ['m:ghast', 'm:witch'], 'i:emerald': ['m:evoker', 'm:villager', 'm:pillager'], 'i:iron_ingot': ['m:zombie', 'm:husk', 'm:zombie_villager'],
   'i:prismarine_shard': ['m:elder_guardian'], 'i:glowstone_dust': ['m:witch'], 'i:coal': [], 'i:gold_nugget': ['m:zpiglin'], 'i:slime_ball': ['m:panda'],
 };
+
+// كم نقطة جوع بعبّي الأكل
+export const FOOD = table(`
+i:cooked_beef|8
+i:cooked_porkchop|8
+i:pumpkin_pie|8
+i:rabbit_stew|10
+i:golden_carrot|6
+i:cooked_chicken|6
+i:mushroom_stew|6
+i:honey_bottle|6
+i:bread|5
+i:baked_potato|5
+i:cooked_cod|5
+i:apple|4
+i:chorus_fruit|4
+i:carrot|3
+i:cookie|2
+i:melon_slice|2
+i:sweet_berries|2
+i:potato|1
+i:dried_kelp|1
+`).map(([id, n]) => [id, Number(n)]);
