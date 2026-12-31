@@ -1,3 +1,5 @@
+import { withAlbum } from './album';
+
 const KEY = 'tripleaxe-progress-v1';
 const DEV_KEY = 'tripleaxe-dev-mode';
 
@@ -18,7 +20,7 @@ export function saveDevMode(on) {
   }
 }
 
-export const FRESH = { level: 1, gems: 60, stars: {}, gift: '', name: '', sound: true, vibrate: true };
+export const FRESH = { level: 1, gems: 60, stars: {}, gift: '', opened: [], legacy: 0, show: '', name: '', sound: true, vibrate: true };
 const PLAYER_KEY = 'tripleaxe-player';
 const OLD_KEY = 'tripleaxe-progress-before-login'; // نسخة احتياط من التقدم القديم، ما بتنمسح
 
@@ -49,7 +51,8 @@ const remove = (key) => {
 
 // التقدم اللي عالجهاز بدون حساب
 function loadLocal() {
-  const saved = { ...FRESH, ...read(KEY) };
+  const old = read(KEY);
+  const saved = { ...FRESH, ...(old && withAlbum(old)) };
   // تاريخ الهدية كان ينحفظ كنص طويل
   if (saved.gift && !/^\d{4}-/.test(saved.gift)) saved.gift = dayOf(new Date(saved.gift));
   return saved;
@@ -64,7 +67,9 @@ export const savePlayer = (id) => (id ? write(PLAYER_KEY, id) : remove(PLAYER_KE
 
 const accountKey = (player) => `${KEY}-${player}`;
 export function loadAccount(player) {
-  return player ? read(accountKey(player)) : { progress: loadLocal() };
+  if (!player) return { progress: loadLocal() };
+  const account = read(accountKey(player));
+  return account && { ...account, progress: withAlbum(account.progress), base: withAlbum(account.base) };
 }
 export const saveAccount = (player, account) => (player ? write(accountKey(player), account) : write(KEY, account.progress));
 
