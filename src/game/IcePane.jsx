@@ -58,3 +58,17 @@ export function IcePane({ card, have, need, fresh = -1 }) {
     </svg>
   );
 }
+
+// القطعة لحالها بإيدك، سميكة وبتلمع
+export function LoosePiece({ card, index, need }) {
+  const id = useId();
+  const piece = PIECES[need][index];
+  const [xs, ys] = [0, 1].map((axis) => piece.map((p) => p[axis]));
+  const box = [Math.min(...xs) - 3, Math.min(...ys) - 3, Math.max(...xs) - Math.min(...xs) + 10, Math.max(...ys) - Math.min(...ys) + 11];
+  return (
+    <span className="loose-piece">
+      <svg viewBox={box.join(' ')} aria-hidden="true"><Piece card={card} piece={piece} clip={id} thick={7} /></svg>
+      {[0, 1, 2, 3].map((i) => <i key={i} />)}
+    </span>
+  );
+}

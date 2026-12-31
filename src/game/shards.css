@@ -4,4 +4,13 @@
 .pane-ghost { opacity: .3; filter: brightness(.55) saturate(.6); }
 .pane-full { filter: drop-shadow(0 0 14px #bdf0ff); }
 .piece-in { animation: piece-in .75s cubic-bezier(.5, 0, .9, .6) .55s backwards; }
+.loose-piece { position: relative; display: grid; place-items: center; width: min(56cqw, 240px); height: min(32cqh, 260px); animation: piece-float 3.4s ease-in-out infinite; filter: drop-shadow(0 0 22px #9fe6ffb0) drop-shadow(0 16px 16px #0006); }
+.loose-piece svg { width: 100%; height: 100%; overflow: visible; }
+.loose-piece i { position: absolute; width: 22px; height: 22px; background: #fff; clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); animation: glint 2.2s infinite backwards; }
+.loose-piece i:nth-of-type(1) { left: 14%; top: 16%; }
+.loose-piece i:nth-of-type(2) { right: 12%; top: 34%; animation-delay: .6s; }
+.loose-piece i:nth-of-type(3) { left: 26%; bottom: 14%; animation-delay: 1.1s; }
+.loose-piece i:nth-of-type(4) { right: 28%; bottom: 6%; animation-delay: 1.6s; }
 @keyframes piece-in { from { transform: translateY(-46px) scale(2.1) rotate(24deg); opacity: 0; } 30% { opacity: 1; } }
+@keyframes piece-float { 0%, 100% { transform: perspective(600px) rotateY(-24deg) rotateZ(-3deg); } 50% { transform: perspective(600px) translateY(-9px) rotateY(24deg) rotateZ(3deg); } }
+@keyframes glint { 0%, 55%, 100% { transform: scale(0); } 25% { transform: scale(1.15) rotate(45deg); } }
