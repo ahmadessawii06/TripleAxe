@@ -7,3 +7,13 @@
 .admin .lab-tabs { grid-template-columns: repeat(4, 1fr); }
 .adm-where { flex: none; display: flex; align-items: center; gap: 10px; padding: 0 12px 12px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 700; }
 .adm-where select { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; }
+
+.adm-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.adm-tiles p, .adm-card { border-radius: 18px; background: var(--card); box-shadow: inset 0 -5px 0 var(--edge); }
+.adm-tiles p { padding: 8px 16px 14px; color: var(--soft); font-size: 16px; font-weight: 600; }
+.adm-tiles b { display: block; color: var(--ink); font: 800 36px/1.15 var(--block); }
+.adm-card { margin-top: 12px; padding: 14px 14px 20px; }
+.adm-card:first-child { margin-top: 0; }
+.adm-card h2 { font-size: 21px; }
+.adm-card > p { color: var(--soft); font-size: 15px; line-height: 1.45; }
+.adm-card ul { display: grid; gap: 14px; margin: 12px 0 0; padding: 0; list-style: none; }
