@@ -228,7 +228,7 @@ export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics
       snap = true;
       mate = null;
     } else settle();
-    if (extra().mate) mate = { kind: extra().mate, side: extra().side ?? 1, move: name, after: extra().after, x: 99, y: 0, z: 0, yaw: 0, gait: 0, grow: 1, step: 0, speed: 0 };
+    if (extra().mate) mate = { kind: extra().mate, side: extra().side ?? 1, move: name, after: extra().after, x: 99, y: 0, z: 0, yaw: 0, gait: 0, grow: 1, step: 0, speed: 0, age: 0, open: 0 };
   };
   // وصل مكانه. لو معه أغراض، السؤال بستنى لحد ما يرميهم
   const settle = () => {
