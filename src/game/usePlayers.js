@@ -5,7 +5,7 @@ let known = { players: [], dragon: null }; // آخر ترتيب وصلنا، ب�
 
 const NOBODY = { players: [], dragon: null };
 
-// اللاعبين الثلاثة ونجومهم، ومع مين التنين، وبيتحدثوا لحالهم طول ما الشاشة مفتوحة
+// اللاعبين الثلاثة وقلوبهم، ومع مين التنين، وبيتحدثوا لحالهم طول ما الشاشة مفتوحة
 export function usePlayers(player) {
   const [seen, setSeen] = useState(known);
   useEffect(() => {
