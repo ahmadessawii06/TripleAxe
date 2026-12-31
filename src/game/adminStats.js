@@ -51,3 +51,19 @@ const biggest = (a, b) => b.rows.length - a.rows.length;
 const groupBy = (rows, field) => [...new Set(rows.map((row) => row[field]))].map((id) => ({ id, rows: rows.filter((row) => row[field] === id) })).sort(biggest);
 export const familiesIn = (rows) => groupBy(rows, 'family');
 export const kindsIn = (rows) => groupBy(rows, 'key').map((group) => ({ ...group, ...badgeOf(group.rows[0].level) }));
+
+// كم من محتوى اللعبة بيطلع بهاي المراحل
+export function coverage(rows) {
+  const text = JSON.stringify(rows.map(({ level }) => level));
+  const has = (id) => text.includes(`"${id}"`);
+  const file = (id) => id.replace(':', '-');
+  const made = new Set(rows.flatMap(({ level }) => (level.kind === 'craft' ? [level.art[0]] : level.kind === 'recipe' ? level.rounds.map(({ options }) => options[0]) : [])));
+  const lists = [
+    ['البلوكات', FACES.map(([id]) => id), has],
+    ['الموبات', MOBS.map(({ id }) => id), (id) => has(id) || text.includes(`/art/${file(id)}.webp`)],
+    ['أصوات البلوكات والأيتمات', SOUNDS.map(([id]) => id), has],
+    ['أصوات الموبات', MOBS.map(({ id }) => `voice-${file(id)}`), has],
+    ['وصفات الصناعة', RECIPES.map(({ id }) => id), (id) => made.has(id)],
+  ];
+  return lists.map(([name, all, seen]) => ({ name, all: all.length, seen: all.filter(seen).length }));
+}
