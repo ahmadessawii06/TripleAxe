@@ -37,7 +37,7 @@ export function AlbumPage({ progress, dev, onBack }) {
           <div className="mob-big" role="dialog" aria-modal="true" aria-label={nameOf(CARDS[open][0])}>
             <img src={artSrc(CARDS[open][0])} alt="" />
             <h2>{nameOf(CARDS[open][0])}</h2>
-            <p>{CARDS[open][1]}</p>
+            <p>{CARDS[open][2]}</p>
           </div>
         </div>
       )}
