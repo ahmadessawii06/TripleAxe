@@ -267,3 +267,86 @@ export function TowerBoard({ level, onSolved, onMiss }) {
     </>
   );
 }
+
+// ===== القوس: اضرب التارغت وهو ماشي =====
+const FLIGHT = 0.32; // كم ثانية بطير السهم
+export function BowBoard({ level, onSolved, onMiss }) {
+  const { goal, arrows, speed } = level;
+  const [phase, setPhase] = useState('ready');
+  const [score, setScore] = useState(0);
+  const [left, setLeft] = useState(arrows);
+  const [splash, setSplash] = useState(null);
+  const target = useRef(null);
+  const arrow = useRef(null);
+  const world = useRef({ t: 0, x: 50, shot: null });
+
+  const landed = useEffectEvent((x) => {
+    const hit = Math.abs(x - 50) < 10;
+    setSplash({ id: left, hit });
+    if (hit && score + 1 === goal) {
+      setScore(goal);
+      setPhase('done');
+      onSolved();
+    } else if (hit) {
+      sfx('good');
+      setScore(score + 1);
+    } else sfx('thud');
+    // ما بقي سهام بتكفي
+    if ((hit ? score + 1 : score) + left < goal) {
+      setPhase('lost');
+      onMiss();
+    }
+  });
+
+  useEffect(() => {
+    if (phase !== 'play') return undefined;
+    let id;
+    let last = performance.now();
+    const me = world.current;
+    const frame = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      me.t += dt * (speed + score * 0.16);
+      me.x = 50 + 38 * Math.sin(me.t) * (0.75 + 0.25 * Math.cos(me.t * 0.37));
+      if (target.current) target.current.style.left = `${me.x}%`;
+      if (me.shot !== null) {
+        me.shot += dt / FLIGHT;
+        if (arrow.current) arrow.current.style.bottom = `${12 + Math.min(1, me.shot) * 66}%`;
+        if (me.shot >= 1) {
+          me.shot = null;
+          if (arrow.current) arrow.current.style.bottom = '12%';
+          landed(me.x);
+        }
+      }
+      id = requestAnimationFrame(frame);
+    };
+    id = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(id);
+  }, [phase, speed, score]);
+
+  const start = () => {
+    world.current.shot = null;
+    setScore(0);
+    setLeft(arrows);
+    setSplash(null);
+    setPhase('play');
+  };
+  const shoot = () => {
+    if (phase !== 'play' || world.current.shot !== null || !left) return;
+    world.current.shot = 0;
+    sfx('letter', 1);
+    setLeft(left - 1);
+  };
+
+  if (phase === 'ready' || phase === 'lost') return <Start again={phase === 'lost'} onStart={start}>اكبس لترمي السهم. صيب التارغت {goal} مرات، ومعك {arrows} سهام بس!</Start>;
+  return (
+    <>
+      <div className="score-line"><b>{score} / {goal}</b><span className="quiver"><img src={artSrc('i:arrow')} alt="" />{left}</span></div>
+      <button className="range" aria-label="ارمي السهم" onPointerDown={shoot}>
+        <span ref={target} className="range-target"><img key={splash?.id} data-hit={splash?.hit || undefined} src={artSrc('b:target')} alt="" draggable="false" /></span>
+        {(left > 0 || phase === 'done') && <img ref={arrow} className="range-arrow" src={artSrc('i:arrow')} alt="" draggable="false" />}
+        <img className="range-bow" src={artSrc('i:bow')} alt="" draggable="false" />
+      </button>
+    </>
+  );
+}
