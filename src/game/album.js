@@ -1,5 +1,7 @@
 // كروت الوحوش: كل 3 مراحل كرت جديد (محسوبة من رقم المرحلة، ما بدها حفظ)
 export const CARD_EVERY = 3;
+// محتوى كل صندوق ثابت (من اسم اللاعب ورقم الصندوق)، فبنحفظ بس أي صناديق انفتحت
+
 export const RARITIES = {
   common: { name: 'عادي', plural: 'العاديين' },
   rare: { name: 'نادر', plural: 'النادرين' },
@@ -96,3 +98,10 @@ export const ICE = [
 export const DRAGON_CARD = [DRAGON, 'ice', 'منه نسخة وحدة باللعبة كلها، وبطير لعند صاحب أكثر نجوم'];
 const ALL = [...CARDS, ...ICE, DRAGON_CARD];
 export const cardOf = (id) => ALL.find((card) => card[0] === id);
+
+// كل صندوق شو ممكن يطلّع
+export const CHESTS = {
+  n: { name: 'صندوق خشب', inside: 'كرت، ويمكن قطعة ثلج', cards: 1, odds: { common: 74, rare: 22, legend: 4 }, shard: 8, ice: 0.2 },
+  g: { name: 'شولكر', inside: 'كرتين، ويمكن قطعة ثلج', cards: 2, odds: { common: 52, rare: 37, legend: 11 }, shard: 40, ice: 0.5 },
+  e: { name: 'إندر تشست', inside: '3 كروت نادرة وفوق، وقطعة ثلج أكيد', cards: 3, odds: { common: 0, rare: 68, legend: 32 }, shard: 100, ice: 2 },
+};
