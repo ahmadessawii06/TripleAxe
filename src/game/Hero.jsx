@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { createHero } from './heroEngine';
 import { HEROES, nameOfHero } from './heroes';
-import { sfx } from './sfx';
+import { playSound, sfx } from './sfx';
 
 // الشخصية الحية (أحمد إذا ما حددنا). loop: حالته الدايمة (idle / happy / walk). play: حركة أو أكثر ورا بعض، وبتنعاد كل ما يتغير cue
 // onArrive: بتنده لما يوصل مكانه بعد حركة دخول (اسمها بخلص بـ-in)
@@ -11,8 +11,9 @@ export function Hero({ id = 'ahmad', loop = 'idle', play, cue, yaw = -0.45, clas
   const box = useRef(null);
   const hero = useRef(null);
   const calls = useRef({});
+  const hush = useRef(null); // بسكّت صوت الاحتفال إذا انقطعت الحركة
   useEffect(() => {
-    calls.current = { onArrive, onCarry, onRelease };
+    calls.current = { onArrive, onCarry, onRelease, tappable };
   });
 
   // الـcanvas بننشئه هون عشان كل لاعب يبدأ بواحد نظيف
@@ -21,9 +22,14 @@ export function Hero({ id = 'ahmad', loop = 'idle', play, cue, yaw = -0.45, clas
     const shadow = document.createElement('i');
     box.current.append(shadow, canvas);
     const still = document.documentElement.dataset.motion === 'less';
-    hero.current = createHero(canvas, { src: `/game/skin-${id}.png`, still, shadow, onArrive: () => calls.current.onArrive?.(true), onCarry: (...at) => calls.current.onCarry?.(...at), onRelease: (kind) => calls.current.onRelease?.(kind), onSound: sfx, ...HEROES.find((h) => h.id === id).skin });
+    hero.current = createHero(canvas, { src: `/game/skin-${id}.png`, still, shadow, onArrive: () => calls.current.onArrive?.(true), onCarry: (...at) => calls.current.onCarry?.(...at), onRelease: (kind) => calls.current.onRelease?.(kind), onSound: (name) => {
+        if (!name?.startsWith('meme-')) return name ? sfx(name) : undefined;
+        // شخصيتين مع بعض: بس الرئيسية بتحكي
+        if (calls.current.tappable) hush.current = playSound(name, { vol: 0.9 });
+      }, onMove: () => hush.current?.(), ...HEROES.find((h) => h.id === id).skin });
     if (!hero.current) (calls.current.onRelease ?? calls.current.onArrive)?.('none');
     return () => {
+      hush.current?.();
       hero.current?.stop();
       hero.current = null;
       canvas.remove();

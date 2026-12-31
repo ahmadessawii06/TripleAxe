@@ -124,7 +124,7 @@ const EXACT = ['x', 'z', 'h', 'turn', 'flip', 'grow'];
 const SPRING = { y: [26, 1], yaw: [15, 0.9], pitch: [17, 0.75], roll: [15, 0.7], tilt: [16, 0.95], wings: [14, 0.6], board: [18, 0.8], head: [16, 0.72], ra: [21, 0.68], la: [21, 0.68], re: [17, 0.58], le: [17, 0.58], rl: [26, 0.85], ll: [26, 0.85], rk: [26, 0.85], lk: [26, 0.85] };
 const wrap = (a) => a - Math.round(a / (PI * 2)) * PI * 2;
 
-export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics, yaw = 0.45, still = false, shadow, onArrive, onCarry, onRelease, onSound }) {
+export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics, yaw = 0.45, still = false, shadow, onArrive, onCarry, onRelease, onSound, onMove }) {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
   if (!gl) return null;
   const program = gl.createProgram();
@@ -206,6 +206,7 @@ export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics
   const extra = () => (act && MOVES[act[0]][3]) || {};
   const start = (name) => {
     act = [name, clock];
+    onMove?.();
     changed = true;
     fired = 0;
     if (name.endsWith('-in')) {
