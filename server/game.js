@@ -94,7 +94,7 @@ async function saveAlbum(db, players, where, player, { opened, legacy, show }) {
   if (mine) await players.updateOne(where, { $set: { show } });
 }
 
-// التنين الجليدي: نسخة وحدة. بينتقل بس لما حدا يسبق صاحبه بالنجوم، والتعادل ما بكفي
+// التنين الجليدي: نسخة وحدة. بينتقل بس لما حدا يسبق صاحبه بالقلوب، والتعادل ما بكفي
 async function dragonOf(db, all) {
   const meta = db.collection('meta');
   const now = await meta.findOne({ _id: 'dragon' });
