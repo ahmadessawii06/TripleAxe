@@ -7,3 +7,7 @@ const STONES = 10;
 export const TILES = LEVELS.length / STONES + 0.35;
 const LIFT = 0.0091; // الحجر الأول مش بنص مربعه بالزبط
 export const up = (tiles) => `${(tiles / TILES) * 100}%`;
+
+// f = مكان على طول الطريق محسوب بالمراحل: 3 يعني بين حجر 3 وحجر 4
+export const yOf = (f) => f / STONES + LIFT;
+const ground = (f) => f / STONES + 0.018;
