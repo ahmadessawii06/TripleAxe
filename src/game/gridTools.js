@@ -46,3 +46,15 @@ export function makePath(cols, rows, seed) {
   }
   return path;
 }
+
+// ===== رتّب البلوكات: كل عمود فيه لحد 4، والأول هو اللي تحت =====
+export const DEEP = 4;
+export const sorted = (tubes) => tubes.every((tube) => !tube.length || (tube.length === DEEP && new Set(tube).size === 1));
+export function pour(tubes, from, to) {
+  const [a, b] = [tubes[from], tubes[to]];
+  const color = a.at(-1);
+  if (from === to || color === undefined || b.length === DEEP || (b.length && b.at(-1) !== color)) return null;
+  let many = 0;
+  while (many < a.length && a[a.length - 1 - many] === color && b.length + many < DEEP) many++;
+  return tubes.map((tube, i) => (i === from ? tube.slice(0, -many) : i === to ? [...tube, ...Array(many).fill(color)] : tube));
+}
