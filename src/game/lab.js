@@ -17,9 +17,9 @@ export const UI_SOUNDS = [['correct', 'جواب صح'], ['wrong', 'جواب غل
 export const QUESTION_SOUNDS = [['anvil', 'سندان'], ['cat', 'قطة'], ['chestOpen', 'صندوق'], ['creeper', 'كريبر'], ['dog', 'كلب'], ['doorOpen', 'باب'], ['eat', 'أكل'], ['fire', 'نار'], ['glassBreak', 'زجاج'], ['horse', 'حصان'], ['llama', 'لاما'], ['skeleton', 'سكيلتون'], ['spider', 'عنكبوت'], ['tnt', 'TNT'], ['villager', 'قروي'], ['water', 'مي'], ['zombie', 'زومبي']];
 
 export const WINS = [
-  ['3 نجوم', { stars: 3, gems: 25 }],
-  ['نجمتين', { stars: 2, gems: 20 }],
-  ['نجمة وحدة', { stars: 1, gems: 15 }],
+  ['3 قلوب', { stars: 3, gems: 25 }],
+  ['قلبين', { stars: 2, gems: 20 }],
+  ['قلب واحد', { stars: 1, gems: 15 }],
   ['5 مراحل ورا بعض', { stars: 3, gems: 25, streak: 5 }],
   ['بعد مساعدة', { stars: 2, gems: 0, helped: true }],
   ['ومعه صندوق خشب', { stars: 3, gems: 25, chests: ['n901'] }],
