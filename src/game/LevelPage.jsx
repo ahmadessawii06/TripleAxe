@@ -49,6 +49,7 @@ const BOARDS = {
   versus: VersusBoard,
   liar: LiarBoard,
   redstone: RedstoneBoard,
+  code: CodeBoard,
 };
 
 // كم مرحلة ورا بعض بـ3 قلوب لحد هاي
