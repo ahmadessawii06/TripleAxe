@@ -1,3 +1,6 @@
+import { CARDS, ICE, lootOf } from './album';
+import { resultOf } from './loot';
+
 // كل اللي بغرفة التجارب: أسامي الحركات والأصوات، والحالات اللي بدنا نشوفها
 
 export const MOVE_NAMES = {
@@ -24,3 +27,52 @@ export const WINS = [
   ['ومعه إندر تشست', { stars: 3, gems: 25, chests: ['e901'] }],
   ['ومعه 3 صناديق', { stars: 3, gems: 25, chests: ['e902', 'g902', 'n902'] }],
 ];
+
+// ===== الصناديق: محتوى كل صندوق ثابت من رقمه، فبندوّر على رقم بطلّع الحالة المطلوبة =====
+export const OWNER = 'lab-0';
+export const EMPTY = { level: 1, gems: 0, stars: {}, opened: [], legacy: 0, show: '' };
+const FIRST = 1000; // بعيد عن أرقام الصناديق الحقيقية
+const MAX = 9999;
+const isIce = (id) => ICE.some(([ice]) => ice === id);
+
+function find(kind, wanted, skip = []) {
+  for (let n = FIRST; n <= MAX; n++) if (!skip.includes(kind + n) && wanted(lootOf(OWNER, kind + n))) return kind + n;
+  return null;
+}
+// صناديق كل واحد فيه قطعة ثلج وبدون كرت جليدي
+function shards(count, skip = []) {
+  const list = [...skip];
+  while (list.length < count + skip.length) list.push(find('e', ({ cards }) => !cards.some(isIce), list));
+  return list;
+}
+const withCard = (card) => (kind) => ({ chest: find(kind, ({ cards, shards: ice }) => cards.includes(card) && (kind === 'e' || !ice)) });
+const rarityOf = Object.fromEntries(CARDS.map(([id, rarity]) => [id, rarity]));
+const bosses = ['m:warden', 'm:wither'];
+
+// بعد ما فتح opened: أول صندوق نتيجته بتزبط مع الشرط
+function after(opened, kind, wanted) {
+  const progress = { ...EMPTY, opened };
+  for (let n = FIRST; n <= MAX; n++) {
+    const chest = kind + n;
+    if (!opened.includes(chest) && wanted(resultOf(OWNER, progress, chest))) return { chest, progress };
+  }
+  return { chest: null, progress };
+}
+const wood = (count) => Array.from({ length: count }, (_, i) => `n${MAX - i}`);
+const iceOwned = () => ICE.map(([card]) => find('e', ({ cards }) => cards.includes(card)));
+
+export const CASES = [
+  ['كرت عادي جديد', () => ({ chest: find('n', ({ cards, shards: ice }) => rarityOf[cards[0]] === 'common' && !ice) })],
+  ['كرت نادر', () => ({ chest: find('n', ({ cards, shards: ice }) => rarityOf[cards[0]] === 'rare' && !ice) })],
+  ['كرت أسطوري', () => ({ chest: find('n', ({ cards, shards: ice }) => rarityOf[cards[0]] === 'legend' && !bosses.includes(cards[0]) && !ice) })],
+  ['طلعلك الواردن', () => withCard('m:warden')('n')],
+  ['طلعلك الويذر', () => withCard('m:wither')('n')],
+  ['كرت مكرر', () => after(wood(40), 'n', ({ cards: [card], piece }) => card.was > 0 && card.level === card.was && !piece)],
+  ['مكرر ورفع مستواه', () => after(wood(40), 'n', ({ cards: [card], piece }) => card.was > 0 && card.level > card.was && !piece)],
+  ['قطعة ثلج', () => ({ chest: find('n', ({ shards: ice }) => ice) })],
+  ['آخر قطعة باللوح', () => after(shards(9), 'e', ({ cards, piece }) => piece && piece.index + 1 === piece.need && !cards.some(({ id }) => isIce(id)))],
+  ['الواردن الجليدي', () => withCard('ice:warden')('e')],
+  ['الويذر الجليدي', () => withCard('ice:wither')('e')],
+  ['الجليدي رفع مستواه', () => after(iceOwned(), 'e', ({ cards }) => cards.some(({ id, was, level }) => isIce(id) && was > 0 && level > was))],
+];
+export const randomChest = (kind) => ({ chest: kind + (FIRST + Math.floor(Math.random() * (MAX - FIRST))) });
