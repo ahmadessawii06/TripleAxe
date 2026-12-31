@@ -148,6 +148,7 @@ export function OrderBoard({ level, seed, onSolved, onMiss }) {
 const PAIR_COLORS = ['#4c9c5e', '#3f9cc4', '#e08a35', '#9a6cc9'];
 export function MatchBoard({ level, seed, onSolved, onMiss }) {
   const { pairs } = level;
+  const named = [0, 1].map((side) => pairs.every((pair) => nameOf(pair[side]))); // يا كلهم بأسماء يا ولا واحد
   const [left] = useState(() => shuffle(pairs.map((__, i) => i), seed));
   const [right] = useState(() => shuffle(pairs.map((__, i) => i), seed + 5));
   const [done, setDone] = useState([]);
@@ -184,7 +185,7 @@ export function MatchBoard({ level, seed, onSolved, onMiss }) {
     const state = done.includes(i) ? ' is-done' : bad?.some(is) ? ' is-wrong' : is(sel) ? ' is-picked' : '';
     return (
       <button key={i} className={`match-card${state}`} style={{ '--p': PAIR_COLORS[done.indexOf(i)] }} onClick={() => tap(side, i)}>
-        {item.includes(':') ? <><Art id={item} /><span>{nameOf(item)}</span></> : <b dir="auto">{item}</b>}
+        {item.includes(':') ? <><Art id={item} />{named[side] && <span>{nameOf(item)}</span>}</> : <b dir="auto">{item}</b>}
       </button>
     );
   };
