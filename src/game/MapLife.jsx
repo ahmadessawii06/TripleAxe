@@ -44,3 +44,8 @@ export function Lands({ line, night, tiles, melting }) {
     </>
   );
 }
+
+export function Rain({ line, tiles }) {
+  const top = Math.max(0, yOf(line) - tiles[0]);
+  return <div className="map-rain" style={{ bottom: up(tiles[0]), height: tall(Math.min(top, tiles.length)) }}>{tiles.map((t) => <i key={t} style={{ bottom: tall(t - tiles[0]), height: tall(1) }} />)}</div>;
+}
