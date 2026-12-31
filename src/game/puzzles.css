@@ -1,0 +1,9 @@
+/* مين أكثر */
+.score-line > span { flex: 1; font-size: 16px; }
+.duel { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.duel .pic { display: grid; justify-items: center; align-content: end; gap: 4px; height: min(30cqh, 230px); padding: 10px 8px 14px; font-size: 18px; font-weight: 700; }
+.duel .art { width: 100%; height: auto; min-height: 0; flex: 1; max-height: min(17cqh, 130px); object-fit: contain; }
+.duel .pic > b { font: 800 26px/1.1 var(--block); }
+.duel .pic small { font-size: 14px; font-weight: 600; }
+.duel .is-right { background: #d5f2dc; box-shadow: inset 0 -5px 0 var(--leaf); }
+.duel > i { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 50px; height: 44px; translate: -50% -50%; padding-bottom: 3px; border-radius: 13px; background: var(--bad); color: #fff; font: 800 21px/1 var(--block); box-shadow: 0 4px 0 var(--bad-edge); }
