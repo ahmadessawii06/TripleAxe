@@ -204,7 +204,7 @@ export const MOVES = {
     const pose = ease((t - 1.05) / 0.15) * ease((2.5 - t) / 0.35);
     const dip = bump(t, 0, 0.45);
     return { ...mix(breathe(t), { ra: [0.35, 0, 0.75], la: [0.35, 0, -0.75], re: 0, le: 0, rl: [0, 0, 0.32], ll: [0, 0, -0.32], y: -0.6, pitch: -0.12, head: [-0.25, 0, 0], wings: 1 }, pose), ...(t < 1.05 ? { ...crouch(0.6 * dip), ra: [-2.6 * sin(a * PI), 0, 0.2], la: [-2.6 * sin(a * PI), 0, -0.2] } : {}), h: sin(a * PI) * 13, turn: ease(a) * PI * 2 };
-  }, 1, { fx: [[1.1, 'dust', 10]] }],
+  }, 1, { fx: [[1.1, 'dust', 10]], sound: [[0.95, 'meme-siu']] }],
 
   // ===== تعابير =====
   clap: during(2.6, (t) => { const s = Math.abs(sin(t * 10)); return { ra: [-1.15, 0.1 + s * 0.5, 0], la: [-1.15, -0.1 - s * 0.5, 0], re: -0.6, le: -0.6, head: [-0.05, 0, sin(t * 5) * 0.08], h: s * 0.6 }; }, 0.2, 0.3),

@@ -11,8 +11,8 @@ import { Confetti, WinChest, WinPanel, WinStars } from './WinPanel';
 import { filmOf } from './films';
 import { ownerKey, waitingChests } from './album';
 import { LEVELS, nameOf, worldOf } from './levels';
-import { sfx, stopClip } from './sfx';
 import { helpsToday } from './progress';
+import { loadSound, sfx, stopClip } from './sfx';
 
 // اللي بيحكيه اللاعب بعد الفوز
 function winWords(level) {
@@ -76,6 +76,10 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
   useEffect(() => {
     const late = setTimeout(() => setArrived(true), 4500);
     return () => clearTimeout(late);
+  }, []);
+
+  useEffect(() => {
+    ['meme-siu'].forEach(loadSound);
   }, []);
 
   useEffect(() => () => {
