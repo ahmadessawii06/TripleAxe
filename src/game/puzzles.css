@@ -7,3 +7,9 @@
 .duel .pic small { font-size: 14px; font-weight: 600; }
 .duel .is-right { background: #d5f2dc; box-shadow: inset 0 -5px 0 var(--leaf); }
 .duel > i { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 50px; height: 44px; translate: -50% -50%; padding-bottom: 3px; border-radius: 13px; background: var(--bad); color: #fff; font: 800 21px/1 var(--block); box-shadow: 0 4px 0 var(--bad-edge); }
+
+/* وين الكذبة */
+.liar { grid-template-columns: 1fr; }
+.liar .option { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: min(8.6cqh, 64px); font-size: 17.5px; text-wrap: balance; }
+.liar .is-true { background: #d5f2dc; box-shadow: inset 0 -5px 0 #8fcfa2; color: var(--leaf-edge); }
+.liar .is-lie { background: var(--bad); box-shadow: inset 0 -5px 0 var(--bad-edge); color: #fff; }
