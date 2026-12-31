@@ -289,8 +289,9 @@ img, svg { display: block; flex: none; }
 .heart-pop:nth-child(2) { animation-delay: .6s; }
 .heart-pop:nth-child(3) { animation-delay: .9s; }
 .won .hero-stage { right: 50%; translate: 50% 0; height: min(86%, 255px); }
-.won .scene-buddy { position: absolute; right: 7%; bottom: 0; z-index: 2; height: min(70%, 205px); }
-.win-gems { display: flex; align-items: center; gap: 8px; padding: 4px 20px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 27px; font-weight: 800; }
+.win-got { display: flex; justify-content: center; gap: 8px; }
+.win-got p { display: flex; align-items: center; gap: 8px; padding: 4px 20px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 27px; font-weight: 800; white-space: nowrap; }
+.win-got .win-streak { font-size: 20px; }
 .win-note { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 16px; background: var(--card); font-size: 16px; font-weight: 700; }
 .win-note img { height: 38px; }
 .confetti { position: absolute; z-index: 2; inset: 0; pointer-events: none; overflow: hidden; }
