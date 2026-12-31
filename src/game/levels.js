@@ -8,8 +8,8 @@ export const artSrc = (key) => {
 };
 
 const NAMES = {
-  'm:chicken': 'دجاجة', 'm:sheep': 'خروف', 'm:rabbit': 'أرنب', 'm:bat': 'خفاش', 'm:squid': 'حبار', 'm:cod': 'سمكة قد',
-  'm:salmon': 'سلمون', 'm:llama': 'لاما', 'm:donkey': 'حمار', 'm:silverfish': 'سمكة فضية', 'm:endermite': 'إندرمايت', 'm:cave_spider': 'عنكبوت الكهف',
+  'm:chicken': 'دجاجة', 'm:sheep': 'خروف', 'm:rabbit': 'أرنب', 'm:bat': 'خفاش', 'm:squid': 'حبار', 'm:cod': 'كود',
+  'm:salmon': 'سلمون', 'm:llama': 'لاما', 'm:donkey': 'حمار', 'm:silverfish': 'سيلفر فيش', 'm:endermite': 'إندرمايت', 'm:cave_spider': 'عنكبوت الكهف',
   'm:zombie_villager': 'قروي زومبي', 'm:tropical_fish': 'سمكة استوائية', 'm:fox': 'ثعلب', 'm:bee': 'نحلة', 'm:frog': 'ضفدع', 'm:dolphin': 'دلفين',
   'm:ocelot': 'أوسيلوت', 'm:mooshroom': 'موشروم', 'm:glow_squid': 'حبار مضيء', 'm:snow_golem': 'رجل الثلج', 'm:phantom': 'فانتوم', 'm:hoglin': 'هوجلن',
   'm:zoglin': 'زوجلن', 'm:vindicator': 'فنديكيتر', 'm:vex': 'فيكس', 'm:witch': 'ساحرة', 'm:guardian': 'جارديان', 'm:wandering_trader': 'تاجر متجول',
