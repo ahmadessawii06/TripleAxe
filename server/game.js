@@ -132,11 +132,14 @@ const DO = {
   async reset({ players, me, body }) {
     await players.updateOne({ _id: me, epoch: body.epoch }, [{
       $set: {
-        old: { $slice: [{ $concatArrays: [[{ at: '$$NOW', level: '$level', gems: '$gems', stars: '$stars' }], '$old'] }, 10] },
+        old: { $slice: [{ $concatArrays: [[{ at: '$$NOW', level: '$level', gems: '$gems', stars: '$stars', opened: '$opened', legacy: '$legacy' }], '$old'] }, 10] },
         epoch: { $add: ['$epoch', 1] },
         level: START.level,
         gems: START.gems,
         stars: { $literal: {} },
+        opened: { $literal: [] },
+        legacy: START.legacy,
+        show: START.show,
       },
     }]);
     return reply({ me, state: stateOf(await players.findOne({ _id: me })) });
