@@ -30,3 +30,9 @@ const FAR = ['forest', 'desert', 'savanna', 'jungle', 'swamp', 'ocean', 'snow', 
 export const landOf = (t) => (t < 10 ? PLAINS[Math.floor(t / 2)] : FAR[Math.min(FAR.length, Math.floor(t / 10)) - 1]);
 export const LAST_TILE = Math.floor(TILES);
 export const BLEND = 0.05; // المنطقة بتدوب بهالقد باللي بعدها
+
+export const AREAS = [
+  ...['مرج الورد', 'المزرعة', 'القرية', 'النهر والجسر', 'برج البيلجرز'].map((name, i) => ({ from: i * 20 + 1, name })),
+  ...WORLDS.slice(1).map(({ name }, i) => ({ from: (i + 1) * 100 + 1, name })),
+];
+export const areaOf = (n) => AREAS.findLast(({ from }) => n >= from) ?? AREAS[0];
