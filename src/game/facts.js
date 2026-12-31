@@ -416,3 +416,6 @@ export const GROUPS = table(`
 شو بنحتاج عشان نعمل فاير تشارج؟|i:fire_charge|i:gunpowder,i:blaze_powder,i:coal|i:blaze_rod,b:tnt,i:redstone
 شو بنحتاج عشان نعمل شولكر بوكس؟|b:shulker_box|i:shulker_shell,b:chest|b:ender_chest,i:ender_pearl,b:purpur_block,i:leather
 `).map(([q, art, right, wrong]) => ({ q, art: [art], right: right.split(','), wrong: wrong.split(',') }));
+
+// كلمات لمنجم الكلمات: بدون مسافات، وقصيرة
+export const WORDS = 'كريبر:m:creeper,خنزير:m:pig,زمرد:i:emerald,قوس:i:bow,واردن:m:warden,بيجلن:m:piglin,غاست:m:ghast,سلايم:m:slime,بليز:m:blaze,ذئب:m:wolf,باندا:m:panda,ماعز:m:goat,ثعلب:m:fox,ضفدع:m:frog,نحلة:m:bee,بقرة:m:cow,خروف:m:sheep,حصان:m:horse,أرنب:m:rabbit,خفاش:m:bat,شولكر:m:shulker,ساحرة:m:witch,هاسك:m:husk,ويذر:m:wither,بريز:m:breeze,ألاي:m:allay,جمل:m:camel,سندان:b:anvil,فرن:b:furnace,بيكون:b:beacon,برميل:b:barrel,توتم:i:totem_of_undying,إليترا:i:elytra,سهم:i:arrow,خبز:i:bread,كيكة:i:cake,بوصلة:i:compass,ساعة:i:clock_00,فأس:i:iron_axe,ريشة:i:feather,بارود:i:gunpowder,سنارة:i:fishing_rod,كتاب:i:book,قمح:i:wheat,جزرة:i:carrot,تفاحة:i:apple,هوبر:i:hopper,بيستون:b:piston,فحم:i:coal,عظم:i:bone,جلد:i:leather,سكر:i:sugar,بيضة:i:egg,خيط:i:string,صوان:i:flint,شمعة:i:candle'.split(',').map((pair) => { const at = pair.indexOf(':'); return [pair.slice(0, at), pair.slice(at + 1)]; });
