@@ -1,5 +1,3 @@
-// كروت الوحوش: كل 3 مراحل كرت جديد (محسوبة من رقم المرحلة، ما بدها حفظ)
-export const CARD_EVERY = 3;
 // الألبوم: كروت بدرجات، بتطلع من صناديق. السيرفر بيستعمل نفس الملف
 // محتوى كل صندوق ثابت (من اسم اللاعب ورقم الصندوق)، فبنحفظ بس أي صناديق انفتحت
 
@@ -98,7 +96,6 @@ export const CARDS = [
   ['m:creaking', 'legend', 'ما بتحرك طول ما إنت بتطلع عليه'],
   ['m:happy_ghast', 'legend', 'بتركبوه 4 سوا وبطير فيكم'],
 ];
-export const cardsAt = (level) => Math.min(CARDS.length, Math.floor((level - 1) / CARD_EVERY));
 export const DRAGON = 'ice:dragon'; // نسخة وحدة، مع صاحب أكثر نجوم
 export const ICE = [
   ['ice:warden', 'ice', 'تجمّد من آلاف السنين، ولسا بسمع دقة قلبك'],
