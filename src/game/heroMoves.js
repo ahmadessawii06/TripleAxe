@@ -244,14 +244,15 @@ function ride(t) {
 }
 const astride = { rl: [-1.2, 0, 0.45], ll: [-1.2, 0, -0.45], rk: 1.05, lk: 1.05, ra: [-0.95, 0.2, 0.1], la: [-0.95, -0.2, -0.1], re: -0.5, le: -0.5 };
 // at: مكان العربية بالمشهد. after: لما يخلص بتروح (leave) أو بتختفي (gone)
-function mount(mate, back, { bounce = 0, ride: pose = () => astride, lift = back - 10.4, float = 0, trail = 'dust' }) {
+// high: من وين بنزل، rise: بتضل طايرة وهو بينط عنها، park: وين بتوقف جنبه [يمين، ورا، لفّة]، after: كيف بتروح
+function mount(mate, back, { bounce = 0, ride: pose = () => astride, lift = back - 10.4, float = 0, trail = 'dust', high = 0, rise = 0, park = [5, -15, 0.5], after = 'leave', sound }) {
   const go = (t) => Math.min(1, t / 1.15);
   return [2.1, (t) => {
     const k = ease((t - 1.2) / 0.42);
     const land = bump(t, 1.58, 0.4);
     const sitting = { yaw: -0.8, pitch: 0.06, ...pose(t), y: lift + Math.abs(sin(t * 11)) * bounce * (1 - go(t)) };
-    return { ...mix(sitting, { ...breathe(t), ...(land ? crouch(0.45 * land) : {}) }, k), x: 9 + 42 * (1 - go(t)) ** 1.5 - 9 * k, h: float * Math.abs(sin(t * 4.1)) * (1 - ease((t - 0.9) / 0.3)) + sin(k * PI) * 9 };
-  }, 1.75, { mate, after: 'leave', trail, land: 1.6, fx: [[1.6, 'dust', 6]], at: (t, me) => { const off = ease((t - 1.2) / 0.4); return { x: 9 + 42 * (1 - go(t)) ** 1.5 + off * 5, y: off ? 0 : me.h + Math.abs(sin(t * 11)) * bounce * (1 - go(t)), z: -15 * off, yaw: -1.25 + off * 0.5, gait: 1.6 * (1 - go(t)) + 0.15 }; } }];
+    return { ...mix(sitting, { ...breathe(t), ...(land ? crouch(0.45 * land) : {}) }, k), x: 9 + 42 * (1 - go(t)) ** 1.5 - 9 * k, h: high * (1 - go(t)) ** 1.6 + float * Math.abs(sin(t * 4.1)) * (1 - ease((t - 0.9) / 0.3)) + sin(k * PI) * 9 };
+  }, 1.75, { mate, after, trail, sound, land: 1.6, fx: [[1.6, 'dust', 6]], at: (t, me) => { const off = ease((t - 1.2) / 0.4); return { x: 9 + 42 * (1 - go(t)) ** 1.5 + off * park[0], y: off ? rise * off : me.h + Math.abs(sin(t * 11)) * bounce * (1 - go(t)), z: park[1] * off, yaw: -1.25 + off * park[2], gait: 1.6 * (1 - go(t)) + 0.15 }; } }];
 }
 // رجل ثابتة ورجل بتزحط لورا
 function moon(t) {
