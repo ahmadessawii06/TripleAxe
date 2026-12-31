@@ -69,6 +69,11 @@ export const savePlayer = (id) => (id ? write(PLAYER_KEY, id) : remove(PLAYER_KE
 export const seenDragon = (player) => read(`tripleaxe-dragon-${player}`);
 export const sawDragon = (player, at) => write(`tripleaxe-dragon-${player}`, at);
 
+// شرح أول مرة: بس للي لسا ما لعب ولا مرحلة، وما شافه على هالجهاز
+const tourKey = (player) => `tripleaxe-tour-${player ?? 'guest'}`;
+export const needsTour = (player, { level, stars }) => level === 1 && !Object.keys(stars).length && !read(tourKey(player));
+export const sawTour = (player) => write(tourKey(player), true);
+
 // لافتات القصة اللي قرأها عالخريطة
 const storyKey = (player) => `tripleaxe-story-${player ?? 'guest'}`;
 export const readStories = (player) => read(storyKey(player)) ?? [];
