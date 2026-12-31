@@ -72,3 +72,24 @@ const soundOptions = ([, name, , family], seed) => {
   return [name, ...pick(same.length > 2 ? same : SOUNDS.filter(([, n]) => n !== name), 3, seed).map(([, n]) => n)];
 };
 const SOUND_Q = ['شو هاد الصوت؟', 'سكّر عيونك واسمع.. شو هاد؟', 'اسمع منيح، شو اللي صار؟', 'مين طلّع هاد الصوت؟'];
+
+// ===== الموبات =====
+const others = (mob, many, seed) => pick(MOBS.filter(({ id }) => id !== mob.id), many, seed);
+const who = (mob, i) => () => {
+  const name = mobName(mob.id);
+  const base = { badge: 'boss_who', bg: HOME_BG[mob.home] ?? bgOf(i + 5), art: [mob.id], shadow: true, hints: mob.hints, q: 'من أنا؟' };
+  return name.length < 9 && !name.includes(' ') ? { ...base, kind: 'letters', answer: name } : { ...base, kind: 'choice', options: [name, ...others(mob, 3, i + 9).map((m) => mobName(m.id))] };
+};
+const peek = (mob, i) => () => ({ kind: 'peek', art: ['i:spyglass'], icon: 'question', bg: HOME_BG[mob.home] ?? bgOf(i), q: 'مين مخبّى ورا البلوكات؟', image: `/art/${mob.id.replace(':', '-')}.webp`, options: [mobName(mob.id), ...others(mob, 3, i + 77).map((m) => mobName(m.id))] });
+
+const droppers = MOBS.filter(({ drop }) => drop);
+const dropQ = (mob, seed) => {
+  const safe = MOBS.filter(({ id, drop }) => drop !== mob.drop && !(ALSO[mob.drop] ?? []).includes(id));
+  return { q: `مين بوقّع ${nameOf(mob.drop)}؟`, art: [mob.drop], options: [mob.id, ...pick(safe, 3, seed).map(({ id }) => id)] };
+};
+const PLACES = [...new Set(MOBS.map(({ home }) => home).filter(Boolean))];
+const NEAR_PLACES = [['النذر', 'نذر فورترس', 'باستيون'], ['البحر', 'أوشن مونيومنت'], ['الثلج', 'جبال الثلج'], ['الكهوف', 'ماينشافت', 'لش كيف', 'سترونغ هولد', 'إنشنت سيتي', 'ترايل تشامبر'], ['الصحرا', 'السافانا'], ['القرية', 'بيلجر أوتبوست']];
+const homeQ = (mob, seed) => {
+  const close = NEAR_PLACES.find((group) => group.includes(mob.home)) ?? [];
+  return { q: `وين بتلاقي ${mobName(mob.id)}؟`, art: [mob.id], options: [mob.home, ...pick(PLACES.filter((p) => p !== mob.home && !close.includes(p)), 3, seed)] };
+};
