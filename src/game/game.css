@@ -242,6 +242,7 @@ img, svg { display: block; flex: none; }
 .match-card { display: flex; align-items: center; justify-content: center; gap: 8px; height: 72px; padding: 6px 8px 10px; font-size: 14px; font-weight: 600; line-height: 1.3; }
 .match-card .art { width: 52px; height: 100%; padding: 3px; }
 .match-card:has(.art) { justify-content: flex-start; gap: 11px; padding-inline: 11px; text-align: start; }
+.match-card:has(.art:only-child) { justify-content: center; }
 .match-card b { font-size: 17px; font-weight: 700; line-height: 1.2; }
 .match-card.is-done { background: color-mix(in srgb, var(--p) 42%, #fff); box-shadow: inset 0 -5px 0 var(--p); animation: jump .4s; }
 
