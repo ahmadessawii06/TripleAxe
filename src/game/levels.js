@@ -28,8 +28,10 @@ const NAMES = {
   'i:slime_ball': 'سلايم بول', 'i:magma_cream': 'ماغما كريم', 'i:glowstone_dust': 'غلوستون داست', 'i:golden_carrot': 'جزرة ذهبية', 'i:carrot': 'جزرة',
   'i:apple': 'تفاحة', 'i:wheat': 'قمح', 'i:sugar': 'سكر', 'i:lava_bucket': 'سطل لافا', 'b:coal_block': 'بلوك فحم', 'i:coal': 'فحم',
   'i:cooked_beef': 'ستيك', 'i:bread': 'خبز', 'i:cookie': 'كوكيز', 'i:book': 'كتاب', 'i:paper': 'ورق', 'i:lapis_lazuli': 'لابس',
-  'i:elytra': 'إليترا', 'm:portal': 'بوابة النذر', 'i:bone': 'عظم',
-  'i:golden_pickaxe': 'ذهب', 'i:netherite_pickaxe': 'نذرايت', 'i:diamond_pickaxe': 'دايموند', 'i:iron_pickaxe': 'حديد',
+  'i:elytra': 'إليترا', 'm:portal': 'نذر بورتال', 'i:bone': 'عظم',
+  'b:white_wool': 'صوف', 'i:milk_bucket': 'حليب', 'i:egg': 'بيضة', 'i:honeycomb': 'هوني كومب', 'i:saddle': 'سرج', 'i:leather': 'جلد',
+  'b:sculk_catalyst': 'سكالك كاتاليست', 'b:sculk_shrieker': 'سكالك شريكر', 'b:netherrack': 'نذراك', 'b:ancient_debris': 'نذرايت خام', 'b:grass_block': 'بلوك عشب',
+  'b:end_portal_frame': 'إند بورتال فريم', 'b:vault': 'فولت', 'i:bell': 'جرس', 'i:iron_hoe': 'مجرفة زرع', 'i:potion': 'جرعة',
 };
 const ICE_NAMES = { 'ice:warden': 'الواردن الجليدي', 'ice:wither': 'الويذر الجليدي', 'ice:dragon': 'التنين الجليدي' };
 export const nameOf = (key) => NAMES[key] ?? ICE_NAMES[key] ?? '';
