@@ -164,6 +164,8 @@ export function MapPage({ player, progress, dev, hop, onArrive, go, onSecret, tr
 
           {tiles.map((t) => <Road key={t} t={t} level={progress.level} stars={progress.stars} dev={dev} />)}
         </div>
+        {/* عشب زيادة تحت المرحلة الأولى، عشان ما تتخبى ورا الأزرار */}
+        <div className="map-foot" style={{ backgroundImage: `url(/game/map-meadow-foot${night ? '-night' : ''}.webp)` }} />
       </div>
 
       {toast && <div key={toast.id} className="toast" role="status">{toast.text}</div>}
