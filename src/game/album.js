@@ -154,3 +154,14 @@ export const isEarned = ({ level, stars }, id) => {
   if (id[0] === 'e') return level > k * ENDER_EVERY;
   return k <= chestsAt(level) && (id[0] === 'n' || !missingStars(stars, k));
 };
+export function waitingChests(progress) {
+  const list = [];
+  for (let k = 1; k <= chestsAt(progress.level); k++) {
+    if (k > progress.legacy) list.push(`n${k}`);
+    list.push(`g${k}`);
+  }
+  // الأقوى بالآخر
+  list.sort((a, b) => 'nge'.indexOf(a[0]) - 'nge'.indexOf(b[0]));
+  for (let k = 1; k * ENDER_EVERY < progress.level; k++) list.push(`e${k}`);
+  return list.filter((id) => isEarned(progress, id) && !progress.opened.includes(id));
+}
