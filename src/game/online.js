@@ -44,7 +44,7 @@ export function syncBody(player, { progress, base, outbox }) {
 export function settle(account, sent, state, shown) {
   const { progress, base, outbox } = account;
   if (state.epoch < base.epoch) return account;
-  if (state.epoch > base.epoch) return { progress: { ...progress, ...state }, base: state, outbox: null };
+  if (state.epoch > base.epoch) return { progress: { ...progress, ...state, helped: undefined }, base: state, outbox: null };
   return {
     progress: {
       ...progress,
