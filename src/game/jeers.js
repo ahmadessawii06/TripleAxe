@@ -33,4 +33,6 @@ export function jeer(painful) {
   if (!bag.length) bag = DAHOOMI.map((name) => [Math.random(), name]).sort((a, b) => a[0] - b[0]).map(([, name]) => name);
   return say(bag.pop());
 }
+// غرفة التجارب: المزحة الجاية بدون استنى
+export const readyJeer = () => { last = -GAP; };
 export const tracer = () => playSound(TRACER);
