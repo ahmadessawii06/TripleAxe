@@ -129,7 +129,7 @@ const DO = {
     return open(db, request, player);
   },
 
-  // النجوم والمرحلة والصناديق المفتوحة بيزيدوا بس. الزمرد بيوصل كفرق مع رقم عملية
+  // القلوب والمرحلة والصناديق المفتوحة بيزيدوا بس. الزمرد بيوصل كفرق مع رقم عملية
   async sync({ db, players, me, body }) {
     await moveIn(players, me);
     const where = { _id: me, epoch: body.epoch };
