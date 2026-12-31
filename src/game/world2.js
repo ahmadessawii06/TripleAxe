@@ -77,7 +77,7 @@ export const WORLD2 = [
   { kind: 'craft', bg: 'library', art: ['b:bookshelf'], q: 'اصنع رف الكتب', grid: [PLANK, PLANK, PLANK, 'i:book', 'i:book', 'i:book', PLANK, PLANK, PLANK], extra: ['i:paper', STICK] },
   { kind: 'choice', bg: 'deepdark', zoom: 't:sculk', q: 'قرّبنا الصورة كثير.. وين بتلاقي هاد البلوك؟', options: ['بالإنشنت سيتي', 'بالإند سيتي', 'بالأوشن مونيومنت', 'بالنذر فورترس'], solvedArt: ['b:sculk'], why: 'هاد السكالك، بيته الـDeep Dark' },
   { kind: 'catch', bg: 'forest', art: ['i:chest_minecart', 'i:emerald'], q: 'زمرد أكثر، وTNT أكثر!', goal: 26 },
-  { art: ['i:spyglass'], kind: 'peek', icon: 'question', bg: 'deepdark', q: 'مين مخبّى ورا البلوكات؟', image: '/art/m-warden.webp', options: ['واردن', 'ويذر سكيلتون', 'غريق', 'اندرمان'] },
+  { art: ['i:spyglass'], kind: 'peek', icon: 'question', bg: 'deepdark', q: 'مين مخبّى ورا البلوكات؟', image: '/art/m-warden.webp', options: ['واردن', 'ويذر سكيلتون', 'دراوند', 'اندرمان'] },
 
   { kind: 'clips', badge: 'die', bg: 'nether', art: ['i:ender_pearl'], steps: [{ film: 'pearl', q: 'رمى لؤلؤة إندر ونطّ فوق اللافا! بموت ولا بنجو؟', options: ['بنجو', 'بموت'] }], why: 'وصلت اللؤلؤة قبل ما يوقع، فنقلته معها' },
   { kind: 'puzzle', bg: 'snow', q: 'ركّب عالم الثلج', image: pic('snow'), size: 4 },
