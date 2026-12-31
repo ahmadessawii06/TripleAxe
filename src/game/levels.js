@@ -70,6 +70,7 @@ export const KINDS = {
   count: { label: 'كم واحد شفت؟', color: '#ff9a2e', icon: 'eye' },
   sort: { label: 'الفرز السريع', color: '#7a48cc', icon: 'order' },
   tower: { label: 'ابنِ البرج', color: '#3f9dff', icon: 'grid' },
+  bow: { label: 'صيب التارغت', color: '#e8554e', icon: 'pick' },
   boss: { label: 'الزعيم', color: '#ffc72e', icon: 'crown' },
 };
 
