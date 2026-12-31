@@ -158,6 +158,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
   };
 
   const nextStep = () => {
+    stopClip();
     if (step === level.steps.length - 1) return win();
     setStep(step + 1);
     setAsked(false);
