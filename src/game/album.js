@@ -60,7 +60,7 @@ export const CARDS = [
   ['m:llama', 'common', 'إذا ضربتها بتبزق عليك'],
   ['m:donkey', 'common', 'بتقدر تحمّله صندوق أغراض'],
   ['m:silverfish', 'common', 'بتتخبّى جوا بلوكات الحجر'],
-  ['m:endermite', 'common', 'ممكن يطلعلك لما ترمي لؤلؤة إندر'],
+  ['m:endermite', 'common', 'ممكن يطلعلك لما ترمي إندر بيرل'],
   ['m:cave_spider', 'common', 'أصغر من العنكبوت العادي، بس عضتها سامة'],
   ['m:zombie_villager', 'common', 'بتشفيه بجرعة ضعف وتفاحة ذهبية'],
   ['m:tropical_fish', 'common', 'إلها أكثر من 2000 شكل ولون'],
