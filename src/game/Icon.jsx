@@ -43,11 +43,4 @@ export function Icon({ name, size = 24, className = '' }) {
 
 export const Gem = ({ size = 22 }) => <img src="/game/gem.webp" alt="زمرد" width={size} height={size} />;
 
-export function Stars({ count, size }) {
-  return (
-    <span className="stars" role="img" aria-label={`${count} من 3 نجوم`}>
-      {[1, 2, 3].map((n) => <Icon key={n} name="star" size={size} className={n > count ? 'star-off' : ''} />)}
-    </span>
-  );
-}
 export const Heart = ({ size = 22, off }) => <img src={`/game/heart-${off ? 'off' : 'front'}.png`} alt="" width={size} height={(size * 12) / 13} />;
