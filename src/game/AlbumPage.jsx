@@ -68,7 +68,7 @@ function OddsSheet({ onClose }) {
         </table>
         <ul>
           <li><b>صندوق الخشب</b> كل {CHEST_EVERY} مراحل</li>
-          <li><b>الشولكر</b> إذا جبتهم كلهم بـ3 نجوم</li>
+          <li><b>الشولكر</b> إذا جبتهم كلهم بـ3 قلوب</li>
           <li><b>الإندر تشست</b> كل {ENDER_EVERY} مراحل</li>
         </ul>
         <button className="btn" onClick={onClose}>فهمت</button>
