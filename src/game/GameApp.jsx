@@ -141,7 +141,7 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
   } else if (route === 'rank') {
     page = <RankPage player={player} epoch={epoch} progress={progress} offline={offline} onBack={() => go(hub)} />;
   } else {
-    page = <HomePage progress={progress} gift={progress.gift !== today} onGift={openGift} go={go} onSettings={openSettings} />;
+    page = <HomePage player={player} progress={progress} gift={progress.gift !== today} onGift={openGift} go={go} onSettings={openSettings} />;
   }
 
   return (

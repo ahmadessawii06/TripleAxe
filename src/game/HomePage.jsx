@@ -1,8 +1,12 @@
 import { Dock, Gems } from './Bars';
+import { DragonNews } from './DragonNews';
 import { Icon } from './Icon';
 import { waitingChests } from './album';
+import { starsOf } from './online';
+import { usePlayers } from './usePlayers';
 
-export function HomePage({ progress, gift, onGift, go, onSettings }) {
+export function HomePage({ player, progress, gift, onGift, go, onSettings }) {
+  const { players, dragon } = usePlayers(player);
   return (
     <main className="home">
       <picture>
@@ -18,6 +22,7 @@ export function HomePage({ progress, gift, onGift, go, onSettings }) {
       </header>
       <h1>الفأس الثلاثي</h1>
       <Dock label={progress.level === 1 ? 'ابدأ' : 'العب'} onPlay={() => go('map')} go={go} chests={waitingChests(progress).length} />
+      {player && dragon && <DragonNews player={player} dragon={dragon} players={players} stars={starsOf(progress.stars)} />}
     </main>
   );
 }
