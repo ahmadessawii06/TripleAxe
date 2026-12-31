@@ -40,7 +40,7 @@ export const WORLD2 = [
   { kind: 'simon', bg: 'smithy', art: ['b:note_block'], q: 'لحن أطول.. ركّز!', length: 7 },
   { kind: 'craft', bg: 'library', art: ['i:crossbow_standby'], q: 'اصنع الكروس بو', grid: [STICK, 'i:iron_ingot', STICK, 'i:string', 'i:tripwire_hook', 'i:string', _, STICK, _], extra: ['i:redstone', PLANK] },
   { kind: 'words', bg: 'cave', art: ['i:coal'], q: 'لاقي أسماء الصور بين الحروف', words: [['اسفنج', 'b:sponge'], ['فحم', 'i:coal'], ['عظم', 'i:bone'], ['كتاب', 'i:book']] },
-  { kind: 'multi', bg: 'forest', art: ['i:bone'], q: 'مين فيهم فيك تروّضه ويصير إلك؟', right: ['m:wolf', 'm:cat', 'm:parrot', 'm:horse'], wrong: ['m:panda', 'm:polar_bear'] },
+  { kind: 'multi', bg: 'forest', love: true, art: ['i:heart'], q: 'مين فيهم فيك تروّضه ويصير إلك؟', right: ['m:wolf', 'm:cat', 'm:parrot', 'm:horse'], wrong: ['m:panda', 'm:polar_bear'] },
 
   { art: ['i:spyglass'], kind: 'peek', icon: 'question', bg: 'snow', q: 'مين مخبّى ورا البلوكات؟', image: '/art/m-goat.webp', options: ['ماعز', 'دب قطبي', 'حصان', 'ذئب'] },
   {
