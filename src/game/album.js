@@ -243,3 +243,7 @@ export function showOf(levels, wanted, hasDragon) {
   const [best] = Object.keys(levels).sort((a, b) => rankOf(b) - rankOf(a) || levels[b] - levels[a]);
   return best ? { id: best, level: levels[best] } : null;
 }
+export const ownerKey = (player, epoch) => `${player ?? 'guest'}-${epoch ?? 0}`;
+
+// تقدم من قبل الصناديق: كروته القديمة بتنحسب إله
+export const withAlbum = (progress) => (progress.opened ? progress : { ...progress, opened: [], show: '', legacy: Math.min(CARDS.length, chestsAt(progress.level)) });
