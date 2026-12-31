@@ -8,6 +8,8 @@ export const RARITIES = {
   legend: { name: 'أسطوري', plural: 'الأسطوريين' },
   ice: { name: 'جليدي', plural: 'الجليديين' },
 };
+export const RANKS = ['common', 'rare', 'legend', 'ice'];
+
 // أول كروت بالترتيب القديم، عشان كروت اللعب القديم تضل مع أصحابها
 export const CARDS = [
   ['m:pig', 'common', 'بتركبه بسرج، وبتسوقه بجزرة على عصاية'],
@@ -98,6 +100,7 @@ export const ICE = [
 export const DRAGON_CARD = [DRAGON, 'ice', 'منه نسخة وحدة باللعبة كلها، وبطير لعند صاحب أكثر نجوم'];
 const ALL = [...CARDS, ...ICE, DRAGON_CARD];
 export const cardOf = (id) => ALL.find((card) => card[0] === id);
+const rankOf = (id) => RANKS.indexOf(cardOf(id)[1]);
 
 // كل صندوق شو ممكن يطلّع
 export const CHESTS = {
@@ -105,3 +108,35 @@ export const CHESTS = {
   g: { name: 'شولكر', inside: 'كرتين، ويمكن قطعة ثلج', cards: 2, odds: { common: 52, rare: 37, legend: 11 }, shard: 40, ice: 0.5 },
   e: { name: 'إندر تشست', inside: '3 كروت نادرة وفوق، وقطعة ثلج أكيد', cards: 3, odds: { common: 0, rare: 68, legend: 32 }, shard: 100, ice: 2 },
 };
+
+// أرقام عشوائية ثابتة من نص
+function diceOf(text) {
+  let h = 1779033703 ^ text.length;
+  for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 3432918353), h = (h << 13) | (h >>> 19);
+  return () => {
+    h = (h + 0x6d2b79f5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const pick = (list, roll) => list[Math.floor(roll * list.length)][0];
+function drawCard({ odds }, dice, taken) {
+  let left = dice() * 100;
+  const rarity = Object.keys(odds).find((name) => (left -= odds[name]) < 0) ?? 'rare';
+  return pick(CARDS.filter(([id, r]) => r === rarity && !taken.includes(id)), dice());
+}
+
+export function lootOf(owner, id) {
+  const kind = CHESTS[id[0]];
+  const dice = diceOf(`${owner}/${id}`);
+  dice();
+  const cards = [];
+  while (cards.length < kind.cards) cards.push(drawCard(kind, dice, cards));
+  cards.sort((a, b) => rankOf(a) - rankOf(b));
+  const shards = dice() * 100 < kind.shard ? 1 : 0;
+  // الجليدي بياخد مكان آخر كرت
+  if (dice() * 100 < kind.ice) cards[cards.length - 1] = pick(ICE, dice());
+  return { cards, shards };
+}
