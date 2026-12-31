@@ -7,8 +7,9 @@ import { SECRET_GEMS, gemsOf, ownerKey } from './album';
 import { LevelPage } from './LevelPage';
 import { RankPage } from './RankPage';
 import { SettingsSheet } from './SettingsSheet';
+import { TourPage } from './TourPage';
 import { LEVELS } from './levels';
-import { canUseDev, dayOf, freshProgress, loadDevMode, saveDevMode, wantsMotion, withHelp } from './progress';
+import { canUseDev, dayOf, freshProgress, loadDevMode, needsTour, saveDevMode, sawTour, wantsMotion, withHelp } from './progress';
 import { useAccount } from './useAccount';
 import { setSoundEnabled, sfx, stopClip } from './sfx';
 
@@ -23,6 +24,7 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
   const [hub, setHub] = useState('home'); // لوين بنرجع من الألبوم والترتيب
   const [hop, setHop] = useState(null); // المرحلة اللي اللاعب بنط منها
   const [round, setRound] = useState(0); // كل إعادة للمرحلة بتبدأ من الأول
+  const [fresh, setFresh] = useState(() => needsTour(player, progress)); // أول مرة باللعبة: أحمد بشرح أول
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   // الشاشة محفوظة بالرابط، فزر الرجوع بالتلفون بشتغل زي التطبيق
@@ -115,8 +117,18 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
   const wanted = Number(route.match(/^level-(\d+)$/)?.[1]);
   const level = wanted >= 1 && wanted <= (dev ? LEVELS.length : Math.min(progress.level, LEVELS.length)) ? wanted : null;
 
+  const touring = route === 'tour' || (fresh && route === 'home');
+  const endTour = (to) => {
+    sfx('button');
+    sawTour(player);
+    setFresh(false);
+    show(to);
+  };
+
   let page;
-  if (level) {
+  if (touring) {
+    page = <TourPage player={player} onSkip={() => endTour('home')} onDone={() => endTour('map')} />;
+  } else if (level) {
     page = (
       <LevelPage
         key={`${level}-${round}`}
