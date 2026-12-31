@@ -59,3 +59,47 @@ export function VersusBoard({ level, seed, onSolved, onMiss }) {
     </>
   );
 }
+
+// ===== وين الكذبة؟ كل جولة 4 جمل، 3 صح ووحدة كذب (أول وحدة بالقائمة) =====
+export function LiarBoard({ level, seed, onSolved, onMiss }) {
+  const [round, setRound] = useState(0);
+  const [out, setOut] = useState([]);
+  const [caught, setCaught] = useState(false);
+  const later = useLater();
+  const facts = level.rounds[round];
+
+  const choose = (fact) => {
+    if (caught || out.includes(fact)) return;
+    if (fact !== facts[0]) {
+      setOut([...out, fact]);
+      onMiss();
+      return;
+    }
+    setCaught(true);
+    if (round === level.rounds.length - 1) {
+      onSolved();
+      return;
+    }
+    sfx('good');
+    later(() => {
+      setRound(round + 1);
+      setOut([]);
+      setCaught(false);
+    }, 1100);
+  };
+
+  return (
+    <>
+      <div className="dots">{level.rounds.map((_, i) => <i key={i} className={i < round || (i === round && caught) ? 'on' : ''} />)}</div>
+      <div className="options liar" key={round}>
+        {shuffle(facts, seed + round * 7).map((fact) => (
+          <button key={fact} className={`option${out.includes(fact) ? ' is-true' : ''}${caught && fact === facts[0] ? ' is-lie' : ''}`} onClick={() => choose(fact)}>
+            {fact}
+            {out.includes(fact) && <Icon name="check" size={20} />}
+            {caught && fact === facts[0] && <Icon name="cross" size={20} />}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
