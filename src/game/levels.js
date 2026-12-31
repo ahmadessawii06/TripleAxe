@@ -67,6 +67,7 @@ export const KINDS = {
   recipe: { label: 'شو بطلع؟', color: '#b5793a', icon: 'grid' },
   zoom: { label: 'شو هاد البلوك؟', color: '#22b8a6', icon: 'eye' },
   ears: { label: 'كل صوت لمين؟', color: '#b14dff', icon: 'sound' },
+  count: { label: 'كم واحد شفت؟', color: '#ff9a2e', icon: 'eye' },
   boss: { label: 'الزعيم', color: '#ffc72e', icon: 'crown' },
 };
 
