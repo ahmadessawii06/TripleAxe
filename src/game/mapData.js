@@ -11,3 +11,12 @@ export const up = (tiles) => `${(tiles / TILES) * 100}%`;
 // f = مكان على طول الطريق محسوب بالمراحل: 3 يعني بين حجر 3 وحجر 4
 export const yOf = (f) => f / STONES + LIFT;
 const ground = (f) => f / STONES + 0.018;
+
+export const NODES = LEVELS.map((level, i) => ({
+  n: i + 1,
+  badge: badgeOf(level),
+  boss: level.kind === 'boss',
+  hard: Boolean(level.hard),
+  x: 0.5 + 0.27 * Math.sin((2 * Math.PI * (i + 0.5)) / STONES),
+  y: (i + 0.5) / STONES + LIFT,
+}));
