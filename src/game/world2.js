@@ -79,7 +79,7 @@ export const WORLD2 = [
   { kind: 'catch', bg: 'forest', art: ['i:chest_minecart', 'i:emerald'], q: 'زمرد أكثر، وTNT أكثر!', goal: 26 },
   { art: ['i:spyglass'], kind: 'peek', icon: 'question', bg: 'deepdark', q: 'مين مخبّى ورا البلوكات؟', image: '/art/m-warden.webp', options: ['واردن', 'ويذر سكيلتون', 'دراوند', 'اندرمان'] },
 
-  { kind: 'clips', badge: 'die', bg: 'nether', art: ['i:ender_pearl'], steps: [{ film: 'pearl', q: 'رمى لؤلؤة إندر ونطّ فوق اللافا! بموت ولا بنجو؟', options: ['بنجو', 'بموت'] }], why: 'وصلت اللؤلؤة قبل ما يوقع، فنقلته معها' },
+  { kind: 'clips', badge: 'die', bg: 'nether', art: ['i:ender_pearl'], steps: [{ film: 'pearl', q: 'رمى إندر بيرل ونطّ فوق اللافا! بموت ولا بنجو؟', options: ['بنجو', 'بموت'] }], why: 'وصلت البيرل قبل ما يوقع، فنقلته معها' },
   { kind: 'puzzle', bg: 'snow', q: 'ركّب عالم الثلج', image: pic('snow'), size: 4 },
   { kind: 'number', bg: 'cave', art: ['i:gold_ingot', 'i:apple'], q: 'كم سبيكة ذهب بدك لتفاحة ذهبية وحدة؟', answer: 8 },
   { kind: 'craft', bg: 'smithy', art: ['b:furnace'], q: 'اصنع الفرن (هدية سهلة!)', grid: [COBBLE, COBBLE, COBBLE, COBBLE, _, COBBLE, COBBLE, COBBLE, COBBLE], extra: ['i:coal', PLANK] },
