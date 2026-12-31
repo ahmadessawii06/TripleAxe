@@ -406,7 +406,7 @@ img, svg { display: block; flex: none; }
 @keyframes nod { 50% { transform: translateY(-5px); } }
 @keyframes chest-drop { from { transform: translateY(-110cqh); } 55% { transform: none; } 72% { transform: translateY(-16px); } 86% { transform: none; } 93% { transform: translateY(-5px); } }
 @keyframes star { from { transform: scale(0) rotate(-120deg); } 60% { transform: scale(1.25); } }
-@keyframes fall { to { transform: translateY(80cqh) rotate(540deg); } }
+@keyframes fall { to { transform: translateY(calc(100cqh + 30px)) rotate(540deg); } }
 @keyframes drain { from { width: 100%; } to { width: 0; } }
 @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 @keyframes jump { 40% { transform: translateY(-9px); } }
