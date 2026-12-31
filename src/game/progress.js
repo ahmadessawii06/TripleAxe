@@ -69,6 +69,11 @@ export const savePlayer = (id) => (id ? write(PLAYER_KEY, id) : remove(PLAYER_KE
 export const seenDragon = (player) => read(`tripleaxe-dragon-${player}`);
 export const sawDragon = (player, at) => write(`tripleaxe-dragon-${player}`, at);
 
+// لافتات القصة اللي قرأها عالخريطة
+const storyKey = (player) => `tripleaxe-story-${player ?? 'guest'}`;
+export const readStories = (player) => read(storyKey(player)) ?? [];
+export const sawStory = (player, id) => write(storyKey(player), [...new Set([...readStories(player), id])]);
+
 const accountKey = (player) => `${KEY}-${player}`;
 export function loadAccount(player) {
   if (!player) return { progress: loadLocal() };
