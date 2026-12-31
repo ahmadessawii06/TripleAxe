@@ -78,7 +78,7 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
 
   const rewardFor = (level, stars) => {
     const before = progress.stars[level] ?? 0;
-    return (before ? 0 : 10) + Math.max(0, stars - before) * 5;
+    return ((before ? 0 : 10) + Math.max(0, stars - before) * 5) * (LEVELS[level - 1].hard ? 2 : 1);
   };
 
   const completeLevel = (level, stars) => {
