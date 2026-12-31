@@ -286,10 +286,11 @@ const sideOf = (move) => Object.keys(SIDES).find((side) => SIDES[side].includes(
 export const SETS = {
   // كل جهة لحالها، والاختيار ما بيعيد نفس الجهة مرتين ورا بعض
   enter: Object.values(SIDES).flat(),
-  // دخلات على قد المكان: بحر، نذر، ثلج
+  // دخلات على قد المكان: بحر، نذر، ثلج، إند
   dive: ['swim-in', 'left-swim-in', 'boat-in', 'left-boat-in', 'launch-in', 'spiral-in'],
   heat: ['strider-in', 'left-ghast-in', 'portal-in', 'left-strider-in', 'ghast-in', 'meteor-in', 'rocket-in', 'tnt-in'],
   frost: ['slide-in', 'left-board-in', 'dig-in', 'bounce-in', 'drop-in', 'left-slide-in', 'launch-in', 'glitch-in'],
+  end: ['dragon-in', 'left-shulker-in', 'left-dragon-in', 'shulker-in', 'left-pearl-in', 'glitch-in'],
   toss: ['throw', 'lob', 'kick', 'summon'],
   say: ['talk', 'talk-point', 'talk-wide', 'talk-sit', 'talk-lean'],
   idle: ['sit', 'sit-cross', 'sit-think', 'lie-back', 'sleep', 'think', 'look', 'tap', 'stretch', 'wave', 'dig', 'point', 'float', 'fly', 'hover', 'show', 'moonwalk', 'backflip', 'pushup', 'situp', 'jacks', 'handstand', 'karate', 'boxing', 'guitar', 'robot', 'zombie', 'sneeze', 'shiver', 'salute', 'shrug', 'floss'],
