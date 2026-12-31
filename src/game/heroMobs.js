@@ -29,3 +29,20 @@ export const cube = (skin, k, [x, y, z, w, h, d, u, v], { turn, at = [0, 0, 0], 
     for (let n = 0; n < 3; n++) out[i + n] += at[n] * k;
   }
 };
+
+const S = 0.9; // الشولكر
+const D = 0.3; // التنين
+const R = 0.8; // السترايدر
+const G = 1.05; // الغاست
+const spine = [[-5, -5, -5, 10, 10, 10, 192, 104], [-1, -9, -3, 2, 4, 6, 48, 0]];
+const dragon = (list, more) => list.map((b) => cube('dragon', D, b, more));
+// رجل التنين: فخذ وساق وقدم، مطويات تحته وهو طاير
+const leg = (side, [px, py, pz], [thigh, shin, foot], [a, b, c], [low, end]) => {
+  const at = (turn, [y, z]) => [0, y * Math.cos(turn) - z * Math.sin(turn), y * Math.sin(turn) + z * Math.cos(turn)];
+  const add = (p, q) => p.map((n, i) => n + q[i]);
+  const hip = [px * side, py, pz];
+  const knee = add(hip, at(a, low));
+  const ankle = add(knee, at(a + b, end));
+  return [cube('dragon', D, thigh, { turn: [a], at: hip }), cube('dragon', D, shin, { turn: [a + b], at: knee }), cube('dragon', D, foot, { turn: [a + b + c], at: ankle })];
+};
+const LENS = [8, 9, 11, 9, 10, 8, 12, 9, 10]; // أطوال مجسّات الغاست
