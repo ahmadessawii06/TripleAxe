@@ -3,7 +3,7 @@ import { nameOfHero } from './heroes';
 import { canUseDev, wantsMotion } from './progress';
 import { sfx } from './sfx';
 
-export function SettingsSheet({ player, offline, onSwitch, progress, dev, onDev, onChange, onReset, onClose }) {
+export function SettingsSheet({ player, offline, onSwitch, progress, dev, onDev, onChange, onReset, onClose, onLab }) {
   const [confirming, setConfirming] = useState(false);
   const [stuck, setStuck] = useState(false);
 
@@ -32,6 +32,7 @@ export function SettingsSheet({ player, offline, onSwitch, progress, dev, onDev,
         ) : player && (
           <button className="switch switch-locked" role="switch" aria-checked={false} aria-disabled="true" onClick={() => sfx('locked')}><span>مود المطوّر <small>لأحمد بس</small></span><i /></button>
         )}
+        {dev && <button className="btn btn-quiet" onClick={onLab}>غرفة التجارب</button>}
         <button
           className="danger"
           onClick={async () => {

@@ -168,6 +168,10 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
             saveDevMode(!dev);
             setDev(!dev);
           }}
+          onLab={() => {
+            setSettingsOpen(false);
+            go('lab');
+          }}
           onReset={() => (player ? reset() : setProgress((p) => freshProgress(p)))}
           onClose={() => {
             sfx('button');
