@@ -32,6 +32,7 @@ export function SettingsSheet({ player, offline, onSwitch, progress, dev, onDev,
         ) : player && (
           <button className="switch switch-locked" role="switch" aria-checked={false} aria-disabled="true" onClick={() => sfx('locked')}><span>مود المطوّر <small>لأحمد بس</small></span><i /></button>
         )}
+        {canUseDev(player) && <button className="btn btn-quiet" onClick={onAdmin}>لوحة المراحل</button>}
         <div className="sheet-row">
           <button className="btn btn-quiet" onClick={onTour}>شرح اللعبة</button>
           {dev && <button className="btn btn-quiet" onClick={onLab}>غرفة التجارب</button>}
