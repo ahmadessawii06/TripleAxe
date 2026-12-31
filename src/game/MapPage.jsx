@@ -167,6 +167,14 @@ export function MapPage({ player, progress, dev, hop, onArrive, go, onSecret, tr
         {/* عشب زيادة تحت المرحلة الأولى، عشان ما تتخبى ورا الأزرار */}
         <div className="map-foot" style={{ backgroundImage: `url(/game/map-meadow-foot${night ? '-night' : ''}.webp)` }} />
       </div>
+      {progress.level <= ICE_END && <img className="map-dragon" src="/art/ice-dragon-still.webp" alt="" />}
+
+      {/* بعيد عن مرحلتك؟ كبسة بترجعك إلها */}
+      {Math.abs(mid - target) > 8 && !hop && (
+        <button className="map-back" onClick={() => { sfx('button'); showStone(scroller.current, target); }} aria-label={`ارجع للمرحلة ${target}`}>
+          <i className={mid > target ? 'map-back-down' : ''} aria-hidden="true" />{target}
+        </button>
+      )}
 
       {toast && <div key={toast.id} className={`toast${toast.good ? ' toast-gift' : ''}`} role="status">{toast.text}</div>}
       <Dock label={progress.level > LEVELS.length ? 'خلّصتهم كلهم!' : `المرحلة ${progress.level}`} onPlay={() => open(target)} go={go} chests={waitingChests(progress).length} />
