@@ -11,6 +11,8 @@
 .boss-art .card-art { width: 92cqw; height: 46cqh; overflow: visible; background: none; box-shadow: none; }
 .boss-art .card-art::after { content: none; }
 .boss-art img { width: 100%; height: 100%; max-width: none; padding: 0; object-fit: contain; filter: drop-shadow(0 0 26px var(--c)); }
+.boss-dragon .boss-art { animation-name: boss-fly; }
+.boss-dragon .boss-art .card-art { width: 128cqw; margin: 0 -14cqw; }
 .boss-words { position: relative; display: grid; justify-items: center; gap: 4px; padding: 0 20px; animation: boss-slam .5s 3.1s backwards cubic-bezier(.2, 1.5, .5, 1); }
 .boss-words small { padding: 1px 18px 3px; background: var(--c); color: #0b1d2c; font: 800 19px/1.5 var(--block); clip-path: polygon(0 5px, 5px 5px, 5px 0, calc(100% - 5px) 0, calc(100% - 5px) 5px, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 5px calc(100% - 5px), 0 calc(100% - 5px)); }
 .boss-words h2 { font-size: min(13cqw, 58px); line-height: 1.25; text-shadow: 0 4px 0 #03080e, 0 0 30px var(--c); }
@@ -32,6 +34,14 @@
   50% { transform: scale(.62) rotate(-1deg); } 58% { transform: scale(.68) rotate(1.4deg); } 66% { transform: scale(.74) rotate(-1.8deg); } 72% { transform: scale(.78) rotate(2deg); }
   79% { transform: scale(.82); filter: brightness(0) drop-shadow(0 0 14px var(--c)); }
   81% { transform: scale(1.75); filter: brightness(4); }
+  100% { transform: none; filter: brightness(1); }
+}
+@keyframes boss-fly {
+  0% { transform: translate(60cqw, -40cqh) scale(.08) rotate(14deg); filter: brightness(0) drop-shadow(0 0 3px var(--c)); }
+  34% { transform: translate(-42cqw, -20cqh) scale(.3) rotate(-10deg); }
+  60% { transform: translate(30cqw, 6cqh) scale(.55) rotate(8deg); }
+  79% { transform: translate(0, 4cqh) scale(.9); filter: brightness(0) drop-shadow(0 0 14px var(--c)); }
+  81% { transform: scale(2.1); filter: brightness(4); }
   100% { transform: none; filter: brightness(1); }
 }
 @keyframes boss-flash { 0%, 75% { opacity: 0; } 76% { opacity: 1; } 100% { opacity: 0; } }
