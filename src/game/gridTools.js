@@ -75,3 +75,10 @@ function canSort(tubes) {
   }
   return false;
 }
+export function dealTubes(colors, seed) {
+  for (let turn = 0; ; turn++) {
+    const all = shuffle(Array.from({ length: colors * DEEP }, (_, i) => i % colors), seed * 31 + turn * 101 + 7);
+    const tubes = [...Array.from({ length: colors }, (_, i) => all.slice(i * DEEP, (i + 1) * DEEP)), [], []];
+    if (tubes.every((tube) => new Set(tube).size !== 1) && canSort(tubes)) return tubes;
+  }
+}
