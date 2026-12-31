@@ -139,3 +139,15 @@ i:oak_boat|6
 b:oak_planks|1.5
 i:stick|0.5
 `).map(([id, n]) => [id, Number(n)]);
+// قوة الضربة (نقاط)
+export const HITS = table(`
+i:netherite_axe|10
+i:diamond_axe|9
+i:netherite_sword|8
+i:diamond_sword|7
+i:iron_sword|6
+i:stone_sword|5
+i:golden_sword|4
+i:diamond_shovel|5.5
+i:stick|1
+`).map(([id, n]) => [id, Number(n)]);
