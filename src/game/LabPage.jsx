@@ -7,11 +7,12 @@ import { Crate } from './Crate';
 import { DragonNews } from './DragonNews';
 import { Hero } from './Hero';
 import { LevelPage } from './LevelPage';
+import { MapPage } from './MapPage';
 import { CARDS, CHESTS, DRAGON, ICE } from './album';
 import { SETS } from './heroMoves';
 import { HEROES } from './heroes';
 import { readyJeer } from './jeers';
-import { CASES, CHEST_SOUNDS, EMPTY, JOKES, MOVE_NAMES, OWNER, QUESTION_SOUNDS, UI_SOUNDS, WINS, randomChest } from './lab';
+import { CASES, CHEST_SOUNDS, EMPTY, JOKES, MOVE_NAMES, OWNER, MAPS, QUESTION_SOUNDS, UI_SOUNDS, WINS, randomChest } from './lab';
 import { LEVELS, nameOf } from './levels';
 import { wantsMotion } from './progress';
 import { playSound, sfx, stopClip, voiceOf } from './sfx';
@@ -40,7 +41,7 @@ export default function LabPage({ progress, onBack }) {
   const [hero, setHero] = useState('ahmad');
   const [act, setAct] = useState({ play: 'wave', cue: 0 });
   const [on, setOn] = useState(''); // آخر زر انكبس
-  const [show, setShow] = useState(null); // { chest } أو { level } أو { boss } أو { dragon }
+  const [show, setShow] = useState(null); // { chest } أو { level } أو { map } أو { story } أو { boss } أو { dragon }
   const [toast, setToast] = useState(null);
   const [cue, setCue] = useState(0);
   const quiet = useRef(null);
@@ -108,6 +109,11 @@ export default function LabPage({ progress, onBack }) {
     );
   }
 
+  if (show?.map) {
+    const { level, hop = null, opened = [], ...trial } = show.map;
+    return <MapPage key={cue} player={hero} progress={{ ...EMPTY, gems: progress.gems, level, opened }} hop={hop} trial={trial} go={close} onArrive={close} onSecret={() => {}} />;
+  }
+
   const off = [!progress.sound && 'الأصوات', !wantsMotion(progress) && 'الحركات'].filter(Boolean);
   return (
     <main className="lab">
@@ -164,6 +170,9 @@ export default function LabPage({ progress, onBack }) {
 
         {tab === 'big' && (
           <>
+            <Group title="الخريطة" note="كبسة البيت أو أي مرحلة بترجّعك لهون">
+              {MAPS.map(([label, map]) => button(label, label, () => open({ map })))}
+            </Group>
             <Group title="لحظات الإنجاز">
               {BOSSES.map((id) => button(id, nameOf(id), () => open({ boss: id }), <CardArt id={id} still />))}
             </Group>
