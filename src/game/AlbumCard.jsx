@@ -13,3 +13,5 @@ export function CardArt({ id, level = 1, still = false }) {
     </span>
   );
 }
+
+export const NewSign = () => <span className="new-sign"><b>جديد</b></span>;
