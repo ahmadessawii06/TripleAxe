@@ -55,6 +55,7 @@ const BOARDS = {
   ears: EarsBoard,
   count: CountBoard,
   sort: SortBoard,
+  tower: TowerBoard,
 };
 
 // كم مرحلة ورا بعض بـ3 قلوب لحد هاي
