@@ -151,3 +151,43 @@ export function CountBoard({ level, seed, onSolved, onMiss }) {
     </>
   );
 }
+
+// ===== الفرز السريع: يمين ولا شمال؟ غلطة وحدة بترجعك للأول =====
+export function SortBoard({ level, seed, onSolved, onMiss }) {
+  const { bins, items, goal, seconds } = level;
+  const [phase, setPhase] = useState('ready');
+  const [at, setAt] = useState(0);
+  const [attempt, setAttempt] = useState(0);
+  const half = Math.ceil(goal / 2);
+  const line = shuffle([0, 1].flatMap((side) => shuffle(items[side], seed + attempt * 7 + side).slice(0, side ? goal - half : half).map((id) => [id, side])), seed + attempt * 13);
+
+  const lose = () => {
+    setPhase('lost');
+    setAttempt(attempt + 1);
+    setAt(0);
+    onMiss();
+  };
+  const choose = (side) => {
+    if (phase !== 'play') return;
+    if (line[at][1] !== side) {
+      lose();
+      return;
+    }
+    if (at === goal - 1) {
+      setPhase('done');
+      onSolved();
+      return;
+    }
+    sfx('letter', at % 8);
+    setAt(at + 1);
+  };
+
+  if (phase === 'ready' || phase === 'lost') return <Start again={phase === 'lost'} onStart={() => setPhase('play')}>كل غرض وين مكانه؟ {goal} أغراض بـ{seconds} ثانية، وغلطة وحدة بترجعك للأول!</Start>;
+  return (
+    <>
+      <div className="score-line"><b>{phase === 'done' ? goal : at} / {goal}</b><TimeBar seconds={seconds} running={phase === 'play'} onEnd={lose} /></div>
+      <div className="sort-item" key={at}><Pic id={line[at][0]} /></div>
+      <div className="sort-bins">{bins.map((name, side) => <button key={name} className={`btn sort-${side}`} onClick={() => choose(side)}><span>{name}</span></button>)}</div>
+    </>
+  );
+}
