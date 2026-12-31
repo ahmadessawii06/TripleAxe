@@ -112,3 +112,19 @@ i:sweet_berries|2
 i:potato|1
 i:dried_kelp|1
 `).map(([id, n]) => [id, Number(n)]);
+// كم مرة بتستعمله قبل ما ينكسر
+export const LASTS = table(`
+i:netherite_pickaxe|2031
+i:diamond_pickaxe|1561
+i:iron_pickaxe|250
+i:stone_pickaxe|131
+i:wooden_pickaxe|59
+i:golden_pickaxe|32
+i:mace|500
+i:crossbow_standby|465
+i:elytra|432
+i:bow|384
+i:shield|336
+i:shears|238
+i:fishing_rod|64
+`).map(([id, n]) => [id, Number(n)]);
