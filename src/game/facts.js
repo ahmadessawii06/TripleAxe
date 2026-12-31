@@ -392,3 +392,27 @@ export const CLAIMS = table(`
 الأرماديلو بتلفلف لما يخاف|1|m:armadillo
 القروي الأخضر (النيتويت) بشتغل|0|m:villager
 `).map(([text, right, art]) => ({ text, answer: right === '1', art: [art] }));
+
+// "اختار كل الصح": السؤال | الصورة | الصح | الغلط
+export const GROUPS = table(`
+مين فيهم بعيش بالنذر؟|m:portal|m:ghast,m:strider,m:hoglin,m:blaze|m:shulker,m:vex
+مين فيهم بعيش تحت المي؟|i:water_bucket|m:squid,m:guardian,m:axolotl,m:cod|m:goat,m:strider
+مين فيهم الشمس بتحرقه؟|b:glowstone|m:zombie,m:skeleton,m:stray|m:husk,m:creeper,m:spider
+مين فيهم بخاف من القطط؟|m:cat|m:creeper,m:phantom|m:zombie,m:skeleton,m:spider,m:slime
+مين فيهم بطير؟|i:elytra|m:bat,m:ghast,m:vex,m:phantom|m:chicken,m:shulker
+مين فيهم من عيلة الزومبي؟|i:rotten_flesh|m:husk,m:drowned,m:zpiglin|m:stray,m:bogged,m:creeper
+مين فيهم من عيلة السكيلتون؟|i:bone|m:stray,m:bogged,m:wither_skeleton|m:husk,m:drowned,m:zombie
+مين فيهم فيك تركبه؟|i:saddle|m:pig,m:camel,m:strider,m:horse|m:cow,m:polar_bear
+مين فيهم بتعمله إنت بالبلوكات؟|b:carved_pumpkin|m:iron_golem,m:snow_golem,m:wither|m:warden,m:ravager,m:evoker
+مين فيهم بهاجم القرى مع العصابة؟|i:goat_horn|m:pillager,m:ravager,m:evoker,m:witch|m:zombie,m:creeper
+مين فيهم بخدم وقود بالفرن؟|b:furnace|i:coal,i:lava_bucket,i:blaze_rod,i:stick|i:redstone,i:iron_ingot
+مين فيهم بوقع لو كسرت اللي تحته؟|b:gravel|b:sand,b:gravel,b:anvil|b:dirt,b:stone,b:oak_planks
+مين فيهم بضوّي؟|i:torch|b:glowstone,b:sea_lantern,b:jack_o_lantern,i:lantern|b:gold_block,b:diamond_block
+مين فيهم بتاكله؟|i:apple|i:bread,i:carrot,i:cookie,i:melon_slice|i:wheat,i:sugar
+مين فيهم شغلة قروي؟|m:villager|b:lectern,b:loom,b:barrel,b:smoker|b:chest,b:crafting_table
+شو بنحتاج عشان نعمل كيكة؟|i:cake|i:milk_bucket,i:sugar,i:egg,i:wheat|i:bread,i:honey_bottle
+شو بنحتاج عشان نعمل بروينغ ستاند؟|i:brewing_stand|i:blaze_rod,b:cobblestone|i:blaze_powder,b:obsidian,i:iron_ingot,b:glass
+شو بنحتاج عشان نعمل إند كريستال؟|i:end_crystal|b:glass,i:ender_eye,i:ghast_tear|i:ender_pearl,b:obsidian,i:nether_star
+شو بنحتاج عشان نعمل فاير تشارج؟|i:fire_charge|i:gunpowder,i:blaze_powder,i:coal|i:blaze_rod,b:tnt,i:redstone
+شو بنحتاج عشان نعمل شولكر بوكس؟|b:shulker_box|i:shulker_shell,b:chest|b:ender_chest,i:ender_pearl,b:purpur_block,i:leather
+`).map(([q, art, right, wrong]) => ({ q, art: [art], right: right.split(','), wrong: wrong.split(',') }));
