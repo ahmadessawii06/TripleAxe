@@ -32,3 +32,26 @@ const bgOf = (seed) => BGS[mix(BGS.map((_, i) => i), seed)[0]];
 // الأسماء بتوصلنا من levels.js عشان ما نستورده هون (هو اللي بيستوردنا)
 let nameOf = (id) => BANK_NAMES[id] ?? '';
 const mobName = (id) => nameOf(id);
+
+// ===== الصناعة =====
+const parts = (recipe) => recipe.rows.flat().filter(Boolean);
+const gridOf = (recipe) => Array.from({ length: 9 }, (_, i) => recipe.rows[Math.floor(i / 3)]?.[i % 3] || null);
+const PLAIN = /^(i:(wooden|stone|iron|golden|leather)_(axe|sword|shovel|pickaxe|helmet|chestplate|leggings|boots))$|_slab$|_minecart$|nugget$|button$/;
+const isEasy = (recipe) => PLAIN.test(recipe.id) || (new Set(parts(recipe)).size === 1 && [1, 4, 9].includes(parts(recipe).length));
+const STUFF = [...new Set(RECIPES.flatMap(parts))];
+
+const craft = (recipe, i) => {
+  const used = [...new Set(parts(recipe))];
+  return () => ({
+    kind: 'craft', bg: ['smithy', 'library', 'forest', 'cave'][i % 4], art: [recipe.id], q: `اصنع: ${nameOf(recipe.id)}`, free: recipe.free,
+    grid: gridOf(recipe), extra: pick(STUFF.filter((id) => !used.includes(id) && id !== recipe.id), Math.max(1, Math.min(3, 6 - used.length)), i + 40),
+    why: recipe.count > 1 ? `بطلعلك ${recipe.count} مرة وحدة` : recipe.free ? 'هاي مش مهم وين تحط الأغراض بالطاولة' : undefined,
+  });
+};
+// الوصفات من القليلة الأغراض للكثيرة، مع شوية خلط
+const byParts = (recipes) => recipes.map((recipe, i) => [new Set(parts(recipe)).size + ((i * 7) % 10) / 6, recipe]).sort((a, b) => a[0] - b[0]).map(([, recipe]) => recipe);
+const result = (recipe, seed) => {
+  const used = parts(recipe);
+  const near = RECIPES.filter((other) => other.id !== recipe.id && parts(other).some((id) => used.includes(id)));
+  return { grid: gridOf(recipe), options: [recipe.id, ...pick(near.length > 3 ? near : RECIPES.filter((o) => o.id !== recipe.id), 3, seed).map((o) => o.id)] };
+};
