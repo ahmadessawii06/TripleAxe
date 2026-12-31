@@ -15,3 +15,13 @@ export function CardArt({ id, level = 1, still = false }) {
 }
 
 export const NewSign = () => <span className="new-sign"><b>جديد</b></span>;
+
+// شريط خبرة ماينكرافت: كل خانة نسخة، ولما يتعبّى بطلع المستوى
+export function XpBar({ level, filled, size, gain = false, ice = false }) {
+  return (
+    <span className={`xp${ice ? ' xp-ice' : ''}`} role="img" aria-label={level ? `مستوى ${level}، ${filled} من ${size}` : `${filled} من ${size}`} dir="ltr">
+      <b key={level ?? filled}>{level ?? `${filled}/${size}`}</b>
+      <span>{Array.from({ length: size }, (_, i) => <i key={i} className={i < filled ? `on${gain && i === filled - 1 ? ' xp-gain' : ''}` : ''} />)}</span>
+    </span>
+  );
+}
