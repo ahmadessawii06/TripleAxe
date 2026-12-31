@@ -119,7 +119,7 @@ const WORLD1 = [
   },
   { kind: 'letters', badge: 'sound', bg: 'cave', clip: 'spider', q: 'صوت مين هاد؟', answer: 'عنكبوت', solvedArt: ['m:spider'] },
   { kind: 'match', bg: 'smithy', art: ['b:furnace'], q: 'حطيناهم بالفرن، شو بطلع؟', pairs: [['b:sand', 'b:glass'], ['i:clay_ball', 'i:brick'], ['b:cobblestone', 'b:stone'], ['i:raw_iron', 'i:iron_ingot']] },
-  { kind: 'number', bg: 'nether', art: ['m:portal'], q: 'كم أوبسيديان أقل إشي لبوابة النذر؟ (بدون الزوايا)', answer: 10 },
+  { kind: 'number', bg: 'nether', art: ['m:portal'], q: 'كم أوبسيديان أقل إشي للنذر بورتال؟ (بدون الزوايا)', answer: 10 },
   { kind: 'letters', badge: 'boss_who', bg: 'snow', art: ['m:goat'], shadow: true, hints: ['بنطّ أعلى من كل الحيوانات', 'إذا وقفت قدامي بدفشك', 'من قروني بينعمل بوق'], answer: 'ماعز' },
   { kind: 'pics', bg: 'forest', art: ['m:horse'], q: 'بشو بتخلي حصانين يجيبوا مهر؟', options: ['i:golden_carrot', 'i:carrot', 'i:wheat', 'i:apple'], why: 'أو بتفاحة ذهبية' },
   { kind: 'order', bg: 'smithy', art: ['b:cobblestone'], q: 'رتّب الوقود: مين بضل شغال بالفرن أكثر؟', items: ['i:lava_bucket', 'b:coal_block', 'i:blaze_rod', 'i:coal'], why: 'سطل لافا واحد بشوي 100 غرض' },
