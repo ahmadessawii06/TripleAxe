@@ -88,6 +88,13 @@ export function retireOld() {
   if (write(OLD_KEY, [...(read(OLD_KEY) ?? []), old])) remove(KEY);
 }
 
+// المساعدات اللي اندفعت اليوم بكل مرحلة. نجومها بتضل ناقصة لبكرا، عشان ما حدا يكشف الجواب ويعيد فوراً
+export const helpsToday = ({ helped }) => (helped?.day === dayOf(new Date()) ? helped.levels : {});
+export const withHelp = (progress, level) => {
+  const levels = helpsToday(progress);
+  return { ...progress, helped: { day: dayOf(new Date()), levels: { ...levels, [level]: (levels[level] ?? 0) + 1 } } };
+};
+
 // الحركات: اختيار اللاعب من الإعدادات، وإذا ما اختار بنمشي على إعداد جهازه
 export const wantsMotion = (progress) => progress.motion ?? !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
