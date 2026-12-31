@@ -350,3 +350,62 @@ export function BowBoard({ level, onSolved, onMiss }) {
     </>
   );
 }
+
+// ===== رتّب البلوكات: كل عمود لون واحد =====
+export function TubesBoard({ level, seed, onSolved, onFault }) {
+  const { faces } = level;
+  const [first] = useState(() => dealTubes(faces.length, seed));
+  const [tubes, setTubes] = useState(first);
+  const [past, setPast] = useState([]);
+  const [hand, setHand] = useState(null);
+  const solved = sorted(tubes);
+
+  const tap = (i) => {
+    if (solved) return undefined;
+    if (hand === null) {
+      if (!tubes[i].length) return undefined;
+      sfx('letter', i);
+      return setHand(i);
+    }
+    setHand(null);
+    if (hand === i) return sfx('remove');
+    const next = pour(tubes, hand, i);
+    if (!next) {
+      if (tubes[i].length) setHand(i);
+      return sfx('locked');
+    }
+    setPast([...past, tubes]);
+    setTubes(next);
+    if (sorted(next)) return onSolved();
+    return sfx('dig');
+  };
+  const back = () => {
+    sfx('remove');
+    setHand(null);
+    setTubes(past.at(-1));
+    setPast(past.slice(0, -1));
+  };
+  const reset = () => {
+    onFault();
+    sfx('remove');
+    setHand(null);
+    setTubes(first);
+    setPast([]);
+  };
+
+  return (
+    <>
+      <div className="tubes" style={{ '--many': Math.ceil(tubes.length / 2) }}>
+        {tubes.map((tube, i) => (
+          <button key={i} className={`tube${hand === i ? ' is-up' : ''}${tube.length === DEEP && new Set(tube).size === 1 ? ' is-full' : ''}`} aria-label={`عمود ${i + 1}`} onClick={() => tap(i)}>
+            {tube.map((color, k) => <i key={k} style={{ backgroundImage: `url(${artSrc(faces[color])})` }} />)}
+          </button>
+        ))}
+      </div>
+      <div className="tube-tools">
+        <button className="btn btn-quiet" disabled={!past.length || solved} onClick={back}><span>رجّع حركة</span></button>
+        <button className="btn btn-quiet" disabled={!past.length || solved} onClick={reset}><span>من الأول</span></button>
+      </div>
+    </>
+  );
+}
