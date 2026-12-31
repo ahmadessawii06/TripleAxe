@@ -8,6 +8,14 @@ export const artSrc = (key) => {
 };
 
 const NAMES = {
+  'm:chicken': 'دجاجة', 'm:sheep': 'خروف', 'm:rabbit': 'أرنب', 'm:bat': 'خفاش', 'm:squid': 'حبار', 'm:cod': 'سمكة قد',
+  'm:salmon': 'سلمون', 'm:llama': 'لاما', 'm:donkey': 'حمار', 'm:silverfish': 'سمكة فضية', 'm:endermite': 'إندرمايت', 'm:cave_spider': 'عنكبوت الكهف',
+  'm:zombie_villager': 'قروي زومبي', 'm:tropical_fish': 'سمكة استوائية', 'm:fox': 'ثعلب', 'm:bee': 'نحلة', 'm:frog': 'ضفدع', 'm:dolphin': 'دلفين',
+  'm:ocelot': 'أوسيلوت', 'm:mooshroom': 'موشروم', 'm:glow_squid': 'حبار مضيء', 'm:snow_golem': 'رجل الثلج', 'm:phantom': 'فانتوم', 'm:hoglin': 'هوجلن',
+  'm:zoglin': 'زوجلن', 'm:vindicator': 'فنديكيتر', 'm:vex': 'فيكس', 'm:witch': 'ساحرة', 'm:guardian': 'جارديان', 'm:wandering_trader': 'تاجر متجول',
+  'm:pufferfish': 'سمكة منفوخة', 'm:camel': 'جمل', 'm:bogged': 'بوجد', 'm:armadillo': 'أرماديلو', 'm:skeleton_horse': 'حصان هيكل', 'm:copper_golem': 'جولم النحاس',
+  'm:iron_golem': 'جولم الحديد', 'm:allay': 'ألاي', 'm:axolotl': 'أكسولوتل', 'm:piglin_brute': 'بيجلن بروت', 'm:elder_guardian': 'الجارديان الكبير', 'm:sniffer': 'سنيفر',
+  'm:breeze': 'بريز', 'm:creaking': 'كريكينج', 'm:happy_ghast': 'غاست سعيد',
   'm:husk': 'هاسك', 'm:zombie': 'زومبي', 'm:skeleton': 'سكيلتون', 'm:stray': 'ستراي', 'm:creeper': 'كريبر', 'm:spider': 'عنكبوت',
   'm:blaze': 'بليز', 'm:ghast': 'غاست', 'm:enderman': 'اندرمان', 'm:slime': 'سلايم', 'm:piglin': 'بيجلن', 'm:strider': 'سترايدر',
   'm:shulker': 'شولكر', 'm:drowned': 'غريق', 'm:warden': 'واردن', 'm:ravager': 'رافجر', 'm:magma_cube': 'ماغما كيوب', 'm:wolf': 'ذئب',
