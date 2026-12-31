@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BowBoard, CountBoard, EarsBoard, RecipeBoard, SortBoard, TowerBoard, TubesBoard } from './Arcade';
 import { TopBar } from './Bars';
 import { ChoiceBoard, CraftBoard, MatchBoard, MemoryBoard, MultiBoard, NumberBoard, OrderBoard, TruthBoard } from './Boards';
@@ -16,6 +16,7 @@ import { ownerKey, waitingChests } from './album';
 import { LEVELS, nameOf, worldOf } from './levels';
 import { helpsToday } from './progress';
 import { loadSound, sfx, stopClip } from './sfx';
+import { useGround } from './useGround';
 
 // اللي بيحكيه اللاعب بعد الفوز
 function winWords(level) {
@@ -105,17 +106,9 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
     stopClip();
   }, []);
 
-  // أرض الخلفية بتمشي مع مكان رجلين اللاعب، مهما كان طول الأجوبة
   const page = useRef(null);
   const stage = useRef(null);
-  useLayoutEffect(() => {
-    const fit = () => page.current.style.setProperty('--ground', `${stage.current.getBoundingClientRect().bottom - page.current.getBoundingClientRect().top}px`);
-    fit();
-    const watch = new ResizeObserver(fit);
-    watch.observe(stage.current);
-    watch.observe(page.current);
-    return () => watch.disconnect();
-  }, []);
+  useGround(page, stage);
 
   const miss = (cost = 1, painful = misses === 2) => {
     sfx('wrong');
