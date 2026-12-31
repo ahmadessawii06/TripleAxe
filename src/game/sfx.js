@@ -71,6 +71,7 @@ const effects = {
   star: (index = 0) => tone([988, 1175, 1568][index], { dur: 0.35, type: 'triangle', vol: 0.3 }),
   gem: () => { tone(1319, { dur: 0.09, vol: 0.09 }); tone(1976, { at: 0.08, dur: 0.3, vol: 0.09 }); },
   hint: () => [880, 1109, 1319, 1760].forEach((f, i) => tone(f, { at: i * 0.05, dur: 0.18, type: 'sine', vol: 0.22 })),
+  fit: () => [2093, 2637, 3136].forEach((f, i) => tone(f, { at: i * 0.06, dur: 1.2, type: 'sine', vol: 0.18 })),
   locked: () => { tone(140, { dur: 0.09, vol: 0.12 }); tone(120, { at: 0.11, dur: 0.12, vol: 0.12 }); },
 };
 
