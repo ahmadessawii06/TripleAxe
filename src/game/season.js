@@ -64,3 +64,11 @@ const lookalikes = ([face, family], many, seed) => {
 };
 const zoomOf = (face, seed) => ({ zoom: face[0], close: seed, options: [label(face[0]), ...lookalikes(face, 3, seed).map(label)] });
 const ZOOM_Q = ['قرّبنا الصورة كثير.. شو هاد البلوك؟', 'شو هاد البلوك؟ ركّز بالألوان', 'لو بعدنا شوي، شو البلوك اللي بطلع؟', 'شقفة من بلوك.. مين هو؟'];
+
+// ===== الأصوات =====
+const mobSound = ({ id }) => [`voice-${id.replace(':', '-')}`, mobName(id), id, 'mob'];
+const soundOptions = ([, name, , family], seed) => {
+  const same = SOUNDS.filter(([, n, , f]) => f === family && n !== name);
+  return [name, ...pick(same.length > 2 ? same : SOUNDS.filter(([, n]) => n !== name), 3, seed).map(([, n]) => n)];
+};
+const SOUND_Q = ['شو هاد الصوت؟', 'سكّر عيونك واسمع.. شو هاد؟', 'اسمع منيح، شو اللي صار؟', 'مين طلّع هاد الصوت؟'];
