@@ -151,3 +151,13 @@ i:golden_sword|4
 i:diamond_shovel|5.5
 i:stick|1
 `).map(([id, n]) => [id, Number(n)]);
+
+// أزواج "وصّل كل واحد بصاحبه"
+export const PAIRS = {
+  smelt: ['حطيناهم بالفرن، شو بطلع؟', 'b:furnace', [['b:sand', 'b:glass'], ['i:clay_ball', 'i:brick'], ['b:cobblestone', 'b:stone'], ['i:raw_iron', 'i:iron_ingot'], ['i:raw_gold', 'i:gold_ingot'], ['i:raw_copper', 'i:copper_ingot'], ['b:stone', 'b:smooth_stone'], ['b:netherrack', 'i:nether_brick'], ['b:ancient_debris', 'i:netherite_scrap'], ['i:potato', 'i:baked_potato'], ['i:chorus_fruit', 'i:popped_chorus_fruit']]],
+  love: ['كل واحد شو بوكل؟', 'i:wheat', [['m:wolf', 'i:cooked_beef'], ['m:panda', 'i:bamboo'], ['m:frog', 'i:slime_ball'], ['m:armadillo', 'i:spider_eye'], ['m:horse', 'i:golden_carrot'], ['m:llama', 'b:hay_block'], ['m:fox', 'i:sweet_berries'], ['m:pig', 'i:carrot'], ['m:cow', 'i:wheat'], ['m:chicken', 'i:pumpkin_seeds'], ['m:happy_ghast', 'i:snowball']]],
+  job: ['كل بلوك شو بصير القروي عنده؟', 'm:villager', [['b:lectern', 'أمين مكتبة'], ['b:composter', 'مزارع'], ['b:smoker', 'لحّام'], ['b:barrel', 'صياد سمك'], ['b:loom', 'راعي غنم'], ['b:blast_furnace', 'حدّاد دروع'], ['b:fletching_table', 'صانع سهام'], ['b:cartography_table', 'رسّام خرائط'], ['b:stonecutter', 'بنّا']]],
+  brew: ['كل مكوّن شو بعمل بالجرعة؟', 'i:brewing_stand', [['i:sugar', 'سرعة'], ['i:magma_cream', 'ضد النار'], ['i:golden_carrot', 'رؤية ليلية'], ['i:blaze_powder', 'قوة'], ['i:ghast_tear', 'تعافي'], ['i:glistering_melon_slice', 'شفاء'], ['i:rabbit_foot', 'نطة عالية'], ['i:pufferfish', 'تنفس تحت المي'], ['i:phantom_membrane', 'نزول بطيء'], ['i:spider_eye', 'سم'], ['i:turtle_helmet', 'تيرتل ماستر']]],
+  book: ['كل تسحيرة لأي غرض؟', 'i:enchanted_book', [['i:diamond_pickaxe', 'Fortune'], ['i:bow', 'Infinity'], ['i:trident', 'Riptide'], ['i:diamond_boots', 'Depth Strider'], ['i:diamond_sword', 'Looting'], ['i:fishing_rod', 'Lure'], ['i:crossbow_standby', 'Multishot'], ['i:diamond_helmet', 'Respiration'], ['i:mace', 'Wind Burst'], ['i:diamond_leggings', 'Swift Sneak']]],
+  use: ['مين لمين؟', 'b:chest', [['i:ender_eye', 'إند بورتال'], ['i:flint_and_steel', 'نذر بورتال'], ['i:music_disc_cat', 'جوك بوكس'], ['i:lapis_lazuli', 'إنشانتنغ تيبل'], ['i:trial_key', 'فولت'], ['i:nether_star', 'بيكون'], ['i:heart_of_the_sea', 'كوندويت'], ['i:bone_meal', 'زرع']]],
+};
