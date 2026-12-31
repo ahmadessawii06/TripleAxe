@@ -72,6 +72,14 @@ function cleanProgress({ stars, level, gift }) {
   return better;
 }
 
+// لاعب من قبل الصناديق: بنثبّت كروته القديمة قبل ما تزيد مرحلته
+async function moveIn(players, id) {
+  const player = await players.findOne({ _id: id, opened: { $exists: false } });
+  if (!player) return;
+  const { opened, legacy, show } = withAlbum(player);
+  await players.updateOne({ _id: id, opened: { $exists: false } }, { $set: { opened, legacy, show } });
+}
+
 const DO = {
   async login({ db, request, players, body }) {
     const pin = String(body.pin);
@@ -92,8 +100,9 @@ const DO = {
     return open(db, request, player);
   },
 
-  // النجوم والمرحلة بيزيدوا بس. الزمرد بيوصل كفرق مع رقم عملية
+  // النجوم والمرحلة والصناديق المفتوحة بيزيدوا بس. الزمرد بيوصل كفرق مع رقم عملية
   async sync({ players, me, body }) {
+    await moveIn(players, me);
     const where = { _id: me, epoch: body.epoch };
     const better = cleanProgress(body);
     const best = Object.keys(better).length ? { $max: better } : {};
