@@ -165,3 +165,7 @@ const odd = (n, i, hard) => {
     }),
   };
 };
+const MEMORY = [MOBS.map(({ id }) => id), STUFF, SOUNDS.map(([, , art]) => art).filter((id) => id[0] === 'b')];
+const memory = (n, i, hard) => ({ kind: 'memory', hard, bg: bgOf(i + 41), art: ['i:ender_eye'], q: 'لاقي كل زوجين', cards: pick([...new Set(MEMORY[i % MEMORY.length])].filter(nameOf), hard ? 10 : 8, i + 3) });
+const letters = 'أإآ';
+const words = (n, i, hard) => ({ kind: 'words', hard, bg: bgOf(i + 51), art: ['i:book'], q: 'لاقي أسماء الصور بين الحروف', words: pick(WORDS.filter(([word]) => ![...letters].some((c) => word.includes(c)) && word.length < 7), 4, i + 6) });
