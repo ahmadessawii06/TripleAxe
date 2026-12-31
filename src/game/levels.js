@@ -65,6 +65,7 @@ export const KINDS = {
   redstone: { label: 'شبكة الريدستون', color: '#e23b2f', icon: 'link' },
   code: { label: 'شيفرة الصندوق', color: '#c58a2a', icon: 'search' },
   recipe: { label: 'شو بطلع؟', color: '#b5793a', icon: 'grid' },
+  zoom: { label: 'شو هاد البلوك؟', color: '#22b8a6', icon: 'eye' },
   boss: { label: 'الزعيم', color: '#ffc72e', icon: 'crown' },
 };
 
