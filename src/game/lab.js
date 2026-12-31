@@ -16,6 +16,17 @@ export const CHEST_SOUNDS = [['open-n', 'فتح الخشب'], ['open-g', 'فتح
 export const UI_SOUNDS = [['correct', 'جواب صح'], ['wrong', 'جواب غلط'], ['win', 'فوز'], ['star', 'قلب'], ['gem', 'زمرد'], ['good', 'خطوة صح'], ['hint', 'مساعدة'], ['button', 'كبسة زر'], ['letter', 'حرف'], ['remove', 'شيل حرف'], ['flip', 'قلب كرت'], ['locked', 'مقفول'], ['dig', 'حفر'], ['pickup', 'التقاط'], ['boom', 'انفجار'], ['fit', 'اللوح كمل'], ['xp', 'خبرة']];
 export const QUESTION_SOUNDS = [['anvil', 'سندان'], ['cat', 'قطة'], ['chestOpen', 'صندوق'], ['creeper', 'كريبر'], ['dog', 'كلب'], ['doorOpen', 'باب'], ['eat', 'أكل'], ['fire', 'نار'], ['glassBreak', 'زجاج'], ['horse', 'حصان'], ['llama', 'لاما'], ['skeleton', 'سكيلتون'], ['spider', 'عنكبوت'], ['tnt', 'TNT'], ['villager', 'قروي'], ['water', 'مي'], ['zombie', 'زومبي']];
 
+// أشكال الخريطة: وين واصل، وليل ولا نهار
+export const MAPS = [
+  ['البداية متجمدة', { level: 1, night: false }],
+  ['نص المرج', { level: 11, night: false }],
+  ['المرج كله', { level: 21, night: false }],
+  ['بالليل', { level: 16, night: true }],
+  ['وهي بتمطر', { level: 14, night: false, rain: true }],
+  ['الثلج بذوب', { level: 8, hop: 7, night: false }],
+  ['بتمرق عن أكرم وعامر', { level: 13, hop: 12, night: false, friends: [{ id: 'akram', ready: true, level: 13 }, { id: 'amer', ready: true, level: 11 }] }],
+];
+
 export const WINS = [
   ['3 قلوب', { stars: 3, gems: 25 }],
   ['قلبين', { stars: 2, gems: 20 }],
