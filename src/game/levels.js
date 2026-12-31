@@ -18,7 +18,7 @@ const NAMES = {
   'm:breeze': 'بريز', 'm:creaking': 'كريكينج', 'm:happy_ghast': 'هابي غاست',
   'm:husk': 'هاسك', 'm:zombie': 'زومبي', 'm:skeleton': 'سكيلتون', 'm:stray': 'ستراي', 'm:creeper': 'كريبر', 'm:spider': 'عنكبوت',
   'm:blaze': 'بليز', 'm:ghast': 'غاست', 'm:enderman': 'اندرمان', 'm:slime': 'سلايم', 'm:piglin': 'بيجلن', 'm:strider': 'سترايدر',
-  'm:shulker': 'شولكر', 'm:drowned': 'غريق', 'm:warden': 'واردن', 'm:ravager': 'رافجر', 'm:magma_cube': 'ماغما كيوب', 'm:wolf': 'ذئب',
+  'm:shulker': 'شولكر', 'm:drowned': 'دراوند', 'm:warden': 'واردن', 'm:ravager': 'رافجر', 'm:magma_cube': 'ماغما كيوب', 'm:wolf': 'ذئب',
   'm:cat': 'قطة', 'm:parrot': 'ببغاء', 'm:horse': 'حصان', 'm:panda': 'باندا', 'm:goat': 'ماعز', 'm:polar_bear': 'دب قطبي', 'm:pig': 'خنزير',
   'm:villager': 'قروي', 'm:zpiglin': 'بيجلن زومبي', 'm:wither': 'ويذر', 'm:pillager': 'بيلجر', 'm:evoker': 'إيفوكر', 'm:cow': 'بقرة', 'm:turtle': 'سلحفاة', 'm:wither_skeleton': 'ويذر سكيلتون',
   'i:stick': 'عصا', 'i:string': 'خيط', 'i:gunpowder': 'بارود', 'b:sand': 'رمل', 'b:glass': 'زجاج', 'i:clay_ball': 'طين', 'i:brick': 'طوبة',
