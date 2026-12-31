@@ -13,7 +13,6 @@ const ART = {
   link: ['.www......', 'w...w.....', 'w...ww....', 'w...www...', '.www.ww...', '...ww.www.', '...www...w', '....ww...w', '.....w...w', '......www.'],
   grid: ['www.ww.www', 'www.ww.www', 'www.ww.www', '..........', 'www.ww.www', 'www.ww.www', '..........', 'www.ww.www', 'www.ww.www', 'www.ww.www'],
   number: ['..ww..ww..', '..ww..ww..', 'wwwwwwwwww', '..ww..ww..', '..ww..ww..', 'wwwwwwwwww', '..ww..ww..', '..ww..ww..'],
-  star: ['....yy....', '....yy....', '...yyyy...', 'yyyyyyyyyy', '.yyyyyyyy.', '..yyyyyy..', '..yyyyyy..', '.yyy..yyy.', '.yy....yy.'],
   home: ['....ww....', '...wwww...', '..wwwwww..', '.wwwwwwww.', 'wwwwwwwwww', '.wwwwwwww.', '.www..www.', '.www..www.', '.www..www.'],
   map: ['.ww.......', '.wwwwwww..', '.wwwwwwwww', '.wwwwwwwww', '.wwwwwww..', '.ww.......', '.ww.......', '.ww.......', 'wwww......'],
   album: ['..wwwwwwww', '..w......w', 'wwwwwwww.w', 'wwwwwwww.w', 'ww.ww.ww.w', 'wwwwwwww.w', 'w......w.w', 'ww....wwww', 'wwwwwwww..'],
