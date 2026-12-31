@@ -85,6 +85,15 @@ export function sfx(name, arg) {
 
 // أصوات فتح الصناديق (public/sfx): بتتحمّل قبل، عشان تشتغل على الثانية
 const loaded = {};
+let mix;
+// بلم الأصوات اللي فوق بعض، عشان ما يخشّن السماعة
+function mixer(c) {
+  if (!mix) {
+    mix = c.createDynamicsCompressor();
+    mix.connect(c.destination);
+  }
+  return mix;
+}
 export function loadSound(name) {
   loaded[name] ??= fetch(`/sfx/${name}.mp3`)
     .then((file) => file.arrayBuffer())
@@ -94,6 +103,35 @@ export function loadSound(name) {
       return null;
     });
   return loaded[name];
+}
+// from = من أي ثانية يبلش. بترجع دالة بتوقفه بنعومة
+export function playSound(name, { from = 0, vol = 1, rate = 1 } = {}) {
+  if (!enabled) return () => {};
+  let stopped = false;
+  let playing;
+  const asked = performance.now();
+  loadSound(name).then((buffer) => {
+    // إذا التحميل تأخر بنكمل من مكاننا بالموسيقى
+    const start = from + (performance.now() - asked) / 1000;
+    if (!buffer || stopped || !enabled || start >= buffer.duration) return;
+    const c = audio();
+    const src = c.createBufferSource();
+    const gain = c.createGain();
+    src.buffer = buffer;
+    src.playbackRate.value = rate;
+    gain.gain.value = vol;
+    src.connect(gain).connect(mixer(c));
+    src.start(0, start);
+    playing = { src, gain };
+  });
+  return () => {
+    stopped = true;
+    if (!playing) return;
+    const now = ctx.currentTime;
+    playing.gain.gain.setTargetAtTime(0, now, 0.03);
+    playing.src.stop(now + 0.2);
+    playing = null;
+  };
 }
 export function stopClip() {
   clip?.pause();
