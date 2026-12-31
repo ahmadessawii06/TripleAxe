@@ -101,6 +101,7 @@ export function Scene({ level, buddy, art, solved, won, misses, enter, arrived, 
           {shown.map((id) => <img key={id} data-item className={`prop prop-${id[0]}`} src={artSrc(id)} alt="" />)}
         </span>
       )}
+      {level.love && !won && <span className="hearts" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <img key={i} src={artSrc('i:heart')} alt="" style={{ '--i': i, '--x': `${(i * 37) % 100}%` }} />)}</span>}
       {muted && <span className="scene-muted" role="status">الصوت مكتوم من الإعدادات</span>}
     </div>
   );
