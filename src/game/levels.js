@@ -162,7 +162,6 @@ const WORLD1 = [
     ],
   },
   { kind: 'bridge', bg: 'nether', art: ['i:lava_bucket'], q: 'اعبر بحر اللافا' },
-
   { kind: 'number', bg: 'ocean', art: ['i:water_bucket'], q: 'كبّيت سطل مي عأرض مستوية، كم بلوك بتمشي المي لقدام؟', answer: 7, why: 'واللافا بالعالم العادي بتمشي 3 بس' },
   { kind: 'craft', bg: 'end', art: ['b:beacon'], q: 'اصنع البيكون', grid: [GLASS, GLASS, GLASS, GLASS, 'i:nether_star', GLASS, OBSIDIAN, OBSIDIAN, OBSIDIAN], extra: ['i:diamond', 'i:emerald'] },
   { kind: 'odd', bg: 'cave', art: ['i:spyglass'], q: 'وين البلوكة المختلفة؟', rounds: [[4, 't:stone_bricks', 't:cracked_stone_bricks'], [5, 't:gold_ore', 't:iron_ore'], [5, 't:sand', 't:sandstone_top'], [6, 't:obsidian', 't:crying_obsidian'], [6, 't:blackstone', 't:cobbled_deepslate']] },
