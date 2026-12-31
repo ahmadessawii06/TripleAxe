@@ -8,12 +8,14 @@ import { DragonNews } from './DragonNews';
 import { Hero } from './Hero';
 import { LevelPage } from './LevelPage';
 import { MapPage } from './MapPage';
+import { MapStory } from './MapStory';
 import { CARDS, CHESTS, DRAGON, ICE } from './album';
 import { SETS } from './heroMoves';
 import { HEROES } from './heroes';
 import { readyJeer } from './jeers';
 import { CASES, CHEST_SOUNDS, EMPTY, JOKES, MOVE_NAMES, OWNER, MAPS, QUESTION_SOUNDS, UI_SOUNDS, WINS, randomChest } from './lab';
 import { LEVELS, nameOf } from './levels';
+import { STORIES } from './mapData';
 import { wantsMotion } from './progress';
 import { playSound, sfx, stopClip, voiceOf } from './sfx';
 import './lab.css';
@@ -173,6 +175,9 @@ export default function LabPage({ progress, onBack }) {
             <Group title="الخريطة" note="كبسة البيت أو أي مرحلة بترجّعك لهون">
               {MAPS.map(([label, map]) => button(label, label, () => open({ map })))}
             </Group>
+            <Group title="القصة">
+              {STORIES.map((story) => button(`story-${story.id}`, `لافتة ${story.id}`, () => open({ story })))}
+            </Group>
             <Group title="لحظات الإنجاز">
               {BOSSES.map((id) => button(id, nameOf(id), () => open({ boss: id }), <CardArt id={id} still />))}
             </Group>
@@ -199,7 +204,8 @@ export default function LabPage({ progress, onBack }) {
 
       {toast && <div key={toast.id} className={`toast ${toast.className}`} role="status">{toast.text}</div>}
       {show?.chest && <ChestOpening key={cue} owner={OWNER} progress={show.progress ?? EMPTY} chest={show.chest} onOpened={() => {}} onClose={close} />}
-      {show?.boss && <BossWin key={cue} id={show.boss} ask={show.boss === DRAGON} text={show.boss === DRAGON ? 'معك أكثر نجوم. ضلك قدامهم عشان ما يطير' : 'كرت جديد بألبومك'} button={show.boss === DRAGON ? 'أنا الملك' : 'كمّل'} onDone={close} />}
+      {show?.story && <MapStory key={cue} story={show.story} onClose={close} />}
+      {show?.boss && <BossWin key={cue} id={show.boss} ask={show.boss === DRAGON} text={show.boss === DRAGON ? 'معك أكثر قلوب. ضلك قدامهم عشان ما يطير' : 'كرت جديد بألبومك'} button={show.boss === DRAGON ? 'أنا الملك' : 'كمّل'} onDone={close} />}
       {show?.dragon && <DragonNews key={cue} player="ahmad" dragon={show.dragon} stars={40} players={FRIENDS} onClose={close} />}
     </main>
   );
