@@ -149,3 +149,19 @@ const FLOORS = [['t:oak_planks', 't:birch_planks', 't:spruce_planks'], ['t:stone
 const tower = (n, i, hard) => ({ kind: 'tower', hard, bg: 'snow', art: ['b:bricks'], q: hard ? 'برج عالي وسريع! ما توقّعه' : 'ابنِ برج عالي', goal: hard ? range(n, 12, 16) : range(n, 7, 10), speed: hard ? range(n, 62, 84) : range(n, 42, 58), faces: FLOORS[i % FLOORS.length] });
 const bow = (n, i, hard) => ({ kind: 'bow', hard, bg: 'desert', art: ['i:bow'], q: 'صيب التارغت وهو ماشي!', goal: hard ? 8 : 5, arrows: hard ? 11 : 9, speed: (hard ? 2 : 1.35) + (n / SEASON) * 0.7 });
 const sort = (n, i, hard) => ({ kind: 'sort', hard, bg: bgOf(i + 21), art: ['b:chest'], ...SORTS[i % SORTS.length], goal: hard ? 18 : 12, seconds: hard ? range(n, 19, 15) : range(n, 18, 14) });
+
+// المختلفة: الأزواج الأشبه للآخر. turned = نفس البلوك بس ملفوف
+const TURNED = ['t:furnace_front', 't:crafting_table_top', 't:jukebox_top', 't:loom_front', 't:dispenser_front', 't:observer_front', 't:barrel_top', 't:bookshelf', 't:tnt_side', 't:lime_glazed_terracotta', 't:white_glazed_terracotta', 't:cartography_table_top', 't:smithing_table_top', 't:beehive_front', 't:composter_side', 't:crafter_north', 't:end_portal_frame_top', 't:sculk_shrieker_top'];
+const odd = (n, i, hard) => {
+  const span = ALIKE.length / 3;
+  const zone = hard ? 0 : n < SEASON / 2 ? span * 1.6 : span * 0.8; // الصعبة من الأشبه
+  return {
+    kind: 'odd', hard, bg: 'cave', art: ['i:spyglass'], q: 'وين البلوكة المختلفة؟', seconds: hard ? 3.6 - (n / SEASON) * 0.6 : 4.5 - (n / SEASON) * 0.7,
+    rounds: times(hard ? 7 : 6, (r) => {
+      const size = Math.min(7, (hard ? 6 : 5) + Math.floor(r / 3));
+      if (r % 3 === 2) return [size, TURNED[(i * 5 + r) % TURNED.length], 'turned'];
+      const [a, b] = ALIKE[Math.floor(zone + ((i * 37 + r * 53) % (hard ? span * 0.6 : span)))];
+      return (i + r) % 2 ? [size, a, b] : [size, b, a];
+    }),
+  };
+};
