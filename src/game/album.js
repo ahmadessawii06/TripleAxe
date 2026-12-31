@@ -198,6 +198,7 @@ export function albumOf(owner, { opened, legacy }) {
   let shards = 0;
   const ice = {};
   for (const id of opened) {
+    if (id in SECRETS) continue;
     if (id[0] === 'n' && Number(id.slice(1)) <= legacy) continue;
     const loot = lootOf(owner, id);
     shards += loot.shards;
