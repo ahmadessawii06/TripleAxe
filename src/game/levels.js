@@ -247,7 +247,9 @@ function trimGrid(grid) {
   }
   return out.join('/');
 }
-export function sameRecipe(grid, recipe) {
+export function sameRecipe(grid, recipe, free) {
+  // الوصفات اللي ترتيبها مش مهم
+  if (free) return [...grid].filter(Boolean).sort().join() === [...recipe].filter(Boolean).sort().join();
   const mirrored = recipe.map((__, i) => recipe[Math.floor(i / 3) * 3 + 2 - (i % 3)]);
   return [trimGrid(recipe), trimGrid(mirrored)].includes(trimGrid(grid));
 }

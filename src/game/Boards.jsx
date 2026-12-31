@@ -258,7 +258,7 @@ export function CraftBoard({ level, seed, pay, onSolved, onMiss }) {
 
   const check = () => {
     if (status !== 'idle') return;
-    if (sameRecipe(grid, level.grid)) {
+    if (sameRecipe(grid, level.grid, level.free)) {
       setStatus('right');
       onSolved();
       return;
