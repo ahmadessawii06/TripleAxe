@@ -88,3 +88,11 @@ export const CARDS = [
   ['m:happy_ghast', 'legend', 'بتركبوه 4 سوا وبطير فيكم'],
 ];
 export const cardsAt = (level) => Math.min(CARDS.length, Math.floor((level - 1) / CARD_EVERY));
+export const DRAGON = 'ice:dragon'; // نسخة وحدة، مع صاحب أكثر نجوم
+export const ICE = [
+  ['ice:warden', 'ice', 'تجمّد من آلاف السنين، ولسا بسمع دقة قلبك'],
+  ['ice:wither', 'ice', '3 روس، وكل راس بنفخ برد من جهة'],
+];
+export const DRAGON_CARD = [DRAGON, 'ice', 'منه نسخة وحدة باللعبة كلها، وبطير لعند صاحب أكثر نجوم'];
+const ALL = [...CARDS, ...ICE, DRAGON_CARD];
+export const cardOf = (id) => ALL.find((card) => card[0] === id);
