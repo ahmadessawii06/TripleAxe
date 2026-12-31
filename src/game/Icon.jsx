@@ -50,3 +50,4 @@ export function Stars({ count, size }) {
     </span>
   );
 }
+export const Heart = ({ size = 22, off }) => <img src={`/game/heart-${off ? 'off' : 'front'}.png`} alt="" width={size} height={(size * 12) / 13} />;
