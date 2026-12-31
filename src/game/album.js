@@ -156,7 +156,11 @@ export const chestsAt = (level) => Math.floor((level - 1) / CHEST_EVERY);
 const trioOf = (k) => [2, 1, 0].map((back) => k * CHEST_EVERY - back);
 const missingStars = (stars, k) => trioOf(k).reduce((sum, n) => sum + 3 - (stars[n] ?? 0), 0);
 
-// n كل 3 مراحل، g زيادة إذا الثلاثة كلهم بـ3 نجوم، e كل 10 مراحل
+// أسرار مخبّاية بالخريطة: رقم السر، وبعد أي مرحلة بذوب الثلج عنه. بتنحفظ مع الصناديق المفتوحة
+export const SECRETS = { s1: 5, s2: 14 };
+export const SECRET_GEMS = 15;
+
+// n كل 3 مراحل، g زيادة إذا الثلاثة كلهم بـ3 قلوب، e كل 10 مراحل
 export const isEarned = ({ level, stars }, id) => {
   const k = Number(id.slice(1));
   if (!/^[nge][1-9]\d{0,3}$/.test(id)) return false;
