@@ -47,7 +47,7 @@ const BOARDS = {
   peek: PeekBoard,
 };
 
-// كم مرحلة ورا بعض بـ3 نجوم لحد هاي
+// كم مرحلة ورا بعض بـ3 قلوب لحد هاي
 function streakAt(saved, number, stars) {
   if (stars < 3) return 0;
   let n = number - 1;
