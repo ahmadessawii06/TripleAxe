@@ -40,8 +40,21 @@
 .reel-line::before { top: -4px; border-top-color: var(--sun); }
 .reel-line::after { bottom: -4px; border-bottom-color: var(--sun); }
 
+.prize { position: relative; display: grid; justify-items: center; gap: 8px; animation: prize .5s var(--out); }
+.prize .card-art { width: min(62cqw, 260px); height: min(38cqh, 310px); margin-bottom: 8px; border-radius: 22px; box-shadow: 0 0 0 5px #fff, 0 14px 40px #0006; }
+.prize h2 { position: relative; font-size: 40px; line-height: 1.25; }
+.prize p { position: relative; font-size: 20px; font-weight: 700; }
+.prize .tag, .prize .xp, .prize small { position: relative; }
+.rays { position: absolute; top: min(19cqh, 155px); left: 50%; width: 0; height: 0; animation: rays 24s linear infinite; }
+.rays i { position: absolute; left: -22px; bottom: 0; width: 44px; height: 620px; transform-origin: 50% 100%; background: linear-gradient(#fff0, #ffffff30); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.prize-pane, .prize .loose-piece { position: relative; }
+.prize-pane { width: min(66cqw, 280px); height: min(46cqh, 370px); margin-bottom: 6px; }
+.prize .loose-piece { margin-bottom: 34px; }
+
 @keyframes crate-drop { from { transform: translateY(-70cqh); } 70% { transform: scale(1.08, .9); } }
 @keyframes crate-sway { 0%, 100% { transform: rotateX(-27deg) rotateY(26deg); } 50% { transform: rotateX(-27deg) rotateY(50deg); } }
 @keyframes crate-zoom { to { transform: scale(2.6); opacity: 0; } }
 @keyframes beam { from { opacity: 0; scale: .2 0; } }
 @keyframes won { 40% { transform: scale(1.09); } }
+@keyframes prize { from { transform: scale(.3); opacity: 0; } }
+@keyframes rays { to { transform: rotate(360deg); } }
