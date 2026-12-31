@@ -12,9 +12,9 @@ const SPOTS = [1, 0, 2]; // الأول بالنص
 function chaseText(rows, player) {
   const mine = rows.findIndex(({ id }) => id === player);
   const next = rows.slice(0, mine).findLast((row) => row.place < rows[mine].place);
-  if (!next) return rows.some((row) => row.id !== player && row.place === 1) ? 'متعادلين عالقمة! نجمة وحدة بتحسمها' : 'إنت الأول! ضلك قدامهم';
+  if (!next) return rows.some((row) => row.id !== player && row.place === 1) ? 'متعادلين عالقمة! قلب واحد بيحسمها' : 'إنت الأول! ضلك قدامهم';
   const gap = next.stars - rows[mine].stars;
-  return gap ? `باقيلك ${gap === 1 ? 'نجمة' : gap === 2 ? 'نجمتين' : gap < 11 ? `${gap} نجوم` : `${gap} نجمة`} لتلحق ${nameOfHero(next.id)}` : `نفس نجوم ${nameOfHero(next.id)}، بس هو أبعد بالمراحل`;
+  return gap ? `باقيلك ${gap === 1 ? 'قلب' : gap === 2 ? 'قلبين' : gap < 11 ? `${gap} قلوب` : `${gap} قلب`} لتلحق ${nameOfHero(next.id)}` : `نفس قلوب ${nameOfHero(next.id)}، بس هو أبعد بالمراحل`;
 }
 
 export function RankPage({ player, epoch, progress, offline, onBack }) {
