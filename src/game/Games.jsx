@@ -6,7 +6,7 @@ import { artSrc, shuffle } from './levels';
 import { makePath, makeWordGrid } from './gridTools';
 import { sfx } from './sfx';
 
-// ألعاب صغيرة. نفس نظام اللوحات: onSolved للفوز، onMiss للغلطة (مع صوت)، onFault بتنقص نجمة بصمت
+// ألعاب صغيرة. نفس نظام اللوحات: onSolved للفوز، onMiss للغلطة (مع صوت)، onFault بتنقص قلب بصمت
 
 function Start({ children, again, onStart }) {
   return (
