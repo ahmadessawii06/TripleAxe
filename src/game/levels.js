@@ -71,6 +71,7 @@ export const KINDS = {
   sort: { label: 'الفرز السريع', color: '#7a48cc', icon: 'order' },
   tower: { label: 'ابنِ البرج', color: '#3f9dff', icon: 'grid' },
   bow: { label: 'صيب التارغت', color: '#e8554e', icon: 'pick' },
+  tubes: { label: 'رتّب البلوكات', color: '#22b8a6', icon: 'order' },
   boss: { label: 'الزعيم', color: '#ffc72e', icon: 'crown' },
 };
 
