@@ -23,8 +23,8 @@ function winWords(level) {
 
 const PRAISE = ['نجحت!', 'ممتاز!', 'أسطورة!'];
 
-// بالبحر والنذر والثلج إله دخلات خاصة
-const ENTER = { ocean: 'dive', nether: 'heat', snow: 'frost' };
+// بالبحر والنذر والثلج والإند إله دخلات خاصة
+const ENTER = { ocean: 'dive', nether: 'heat', snow: 'frost', end: 'end' };
 
 const BOARDS = {
   letters: LetterBoard,
