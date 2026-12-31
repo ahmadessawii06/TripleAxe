@@ -67,3 +67,32 @@ export function coverage(rows) {
   ];
   return lists.map(([name, all, seen]) => ({ name, all: all.length, seen: all.filter(seen).length }));
 }
+
+// السؤال والجواب، عشان نراجع المرحلة بدون ما نلعبها
+const say = (x) => (/^[a-z]:/.test(x) ? nameOf(x) : String(x));
+const list = (all) => all.map(say).join('، ');
+const answerOf = ({ options, answer }) => (answer === undefined ? options && say(options[0]) : typeof answer === 'boolean' ? (answer ? 'صح' : 'غلط') : String(answer));
+const ANSWERS = {
+  truth: ({ statements }) => statements.map((s) => [s.text, answerOf(s)]),
+  order: ({ items }) => [['الترتيب الصح', items.map(say).join(' ← ')]],
+  match: ({ pairs }) => pairs.map(([a, b]) => [say(a), say(b)]),
+  multi: ({ right }) => [['الصح', list(right)]],
+  craft: ({ grid }) => [['الأغراض', [...new Set(grid.filter(Boolean))].map((id) => `${say(id)} ×${grid.filter((x) => x === id).length}`).join('، ')]],
+  recipe: ({ rounds }) => [['الأجوبة', rounds.map(answerOf).join('، ')]],
+  versus: ({ duels }) => duels.map(([a, b, x, y]) => [`${say(a)} أو ${say(b)}`, `${say(a)} (${x} مقابل ${y})`]),
+  liar: ({ rounds }) => rounds.map(([lie], i) => [`الكذبة ${i + 1}`, lie]),
+  ears: ({ sounds }) => [['الأصوات', sounds.map(([, , name]) => name).join('، ')]],
+  count: ({ rounds }) => rounds.map(([id, many]) => [say(id), many]),
+  odd: ({ rounds }) => rounds.map(([size, a, b]) => [`${size}×${size}`, b === 'turned' ? `${say(a)}، وحدة ملفوفة` : `${say(a)} وبينهم ${say(b)}`]),
+  words: ({ words }) => [['الكلمات', words.map(([word]) => word).join('، ')]],
+  tubes: ({ faces }) => [['البلوكات', list(faces)]],
+  bridge: () => [['لعبة حركة', 'ما إلها جواب']],
+  memory: ({ cards }) => [['الأزواج', list(cards)]],
+};
+const LIMITS = { goal: 'الهدف', arrows: 'السهام', seconds: 'الثواني', size: 'حجم الشبكة', length: 'الطول' };
+export function reviewOf(level) {
+  const many = level.kind === 'boss' ? level.rounds : level.steps;
+  const answers = many ? many.map((r) => [r.q, answerOf(r)]) : ANSWERS[level.kind]?.(level) ?? [['الجواب', answerOf(level)]];
+  const limits = Object.entries(LIMITS).filter(([key]) => typeof level[key] === 'number').map(([key, name]) => [name, Math.round(level[key] * 10) / 10]);
+  return [...answers.filter(([, answer]) => answer !== undefined), ...limits];
+}
