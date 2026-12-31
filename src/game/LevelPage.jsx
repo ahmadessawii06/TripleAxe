@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { BowBoard, CountBoard, EarsBoard, RecipeBoard, SortBoard, TowerBoard, TubesBoard } from './Arcade';
 import { TopBar } from './Bars';
 import { ChoiceBoard, CraftBoard, MatchBoard, MemoryBoard, MultiBoard, NumberBoard, OrderBoard, TruthBoard } from './Boards';
 import { BridgeBoard, CatchBoard, MineBoard, OddBoard, PeekBoard, PuzzleBoard, SimonBoard, WordsBoard } from './Games';
@@ -50,6 +51,7 @@ const BOARDS = {
   liar: LiarBoard,
   redstone: RedstoneBoard,
   code: CodeBoard,
+  recipe: RecipeBoard,
 };
 
 // كم مرحلة ورا بعض بـ3 قلوب لحد هاي
