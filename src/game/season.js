@@ -145,3 +145,5 @@ const crowd = (n, i, hard) => ({
 });
 const CUBES = ['t:diamond_block', 't:gold_block', 't:emerald_block', 't:redstone_block', 't:amethyst_block', 't:iron_block', 't:copper_block'];
 const tubes = (n, i, hard) => ({ kind: 'tubes', hard, bg: bgOf(i + 13), art: ['b:chest'], q: 'رتّب البلوكات: كل عمود نوع واحد', faces: pick(CUBES, hard ? range(n, 5, 7) : range(n, 3, 5), i) });
+const FLOORS = [['t:oak_planks', 't:birch_planks', 't:spruce_planks'], ['t:stone_bricks', 't:mossy_stone_bricks'], ['t:iron_block', 't:gold_block', 't:diamond_block', 't:emerald_block'], ['t:nether_bricks', 't:red_nether_bricks'], ['t:prismarine_bricks', 't:dark_prismarine'], ['t:bricks', 't:mud_bricks'], ['t:white_wool', 't:lime_wool', 't:pink_wool']];
+const tower = (n, i, hard) => ({ kind: 'tower', hard, bg: 'snow', art: ['b:bricks'], q: hard ? 'برج عالي وسريع! ما توقّعه' : 'ابنِ برج عالي', goal: hard ? range(n, 12, 16) : range(n, 7, 10), speed: hard ? range(n, 62, 84) : range(n, 42, 58), faces: FLOORS[i % FLOORS.length] });
