@@ -1,7 +1,7 @@
 /* مجسم الصندوق: كل بكسل بالنسيج = --u، والحجر 0 تحت بالنص */
 .crate { --size: calc(var(--w) * var(--u)); position: relative; display: block; flex: none; width: calc(var(--size) * 1.42); height: calc(var(--size) * 1.55); perspective: 1400px; }
 .crate-turn, .crate-lid { position: absolute; display: block; transform-style: preserve-3d; }
-.crate-turn { left: calc(50% - var(--size) / 2); bottom: calc(var(--size) * .24); width: var(--size); height: 0; transform: rotateX(-27deg) rotateY(36deg); }
+.crate-turn { left: calc(50% - var(--size) / 2); bottom: calc(var(--size) * .24); width: var(--size); height: 0; transform: rotateX(-27deg) rotateY(36deg); animation: crate-spin 5s linear infinite; }
 .crate-turn i { position: absolute; left: 0; display: block; width: var(--size); background-image: var(--skin); background-size: calc(64 * var(--u)) auto; image-rendering: pixelated; backface-visibility: hidden; }
 .crate .base { bottom: 0; height: calc(var(--base) * var(--u)); background-position: calc(-16 * var(--u)) calc(-32 * var(--u)); }
 .crate .lid { bottom: 0; height: calc(var(--lid) * var(--u)); background-position: calc(-16 * var(--u)) calc(-16 * var(--u)); }
@@ -26,6 +26,7 @@
 .crate-g:not(.crate-open) .base { background-color: #4b8b12; }
 .crate-n i { filter: brightness(1.12); }
 
+@keyframes crate-spin { to { transform: rotateX(-27deg) rotateY(396deg); } }
 .crate-open .glow { opacity: 1; }
 .crate-open .crate-lid { transform: rotateX(105deg); transition: transform .5s cubic-bezier(.3, 1.5, .6, 1); }
 .crate-open.crate-g .crate-lid { transform: translateY(calc(-9 * var(--u))) rotateY(270deg) scale3d(1.012, 1, 1.012); transition: transform .8s var(--out); }
