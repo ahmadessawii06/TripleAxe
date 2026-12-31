@@ -291,6 +291,9 @@ img, svg { display: block; flex: none; }
 .heart-gone i { background-image: url(/game/heart-off-edge.png); }
 .heart-gone i:first-child, .heart-gone i:last-child { background-image: url(/game/heart-off.png); }
 .heart-gone > span { animation: none; }
+.heart-pop { animation: heart-in .5s var(--out) backwards .3s; }
+.heart-pop:nth-child(2) { animation-delay: .6s; }
+.heart-pop:nth-child(3) { animation-delay: .9s; }
 .won .hero-stage { right: 50%; translate: 50% 0; height: min(86%, 255px); }
 .won .scene-buddy { position: absolute; right: 7%; bottom: 0; z-index: 2; height: min(70%, 205px); }
 .win-gems { display: flex; align-items: center; gap: 8px; padding: 4px 20px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 27px; font-weight: 800; }
@@ -429,6 +432,7 @@ img, svg { display: block; flex: none; }
 @keyframes chest-drop { from { transform: translateY(-110cqh); } 55% { transform: none; } 72% { transform: translateY(-16px); } 86% { transform: none; } 93% { transform: translateY(-5px); } }
 @keyframes helps-in { from { transform: scale(.6); opacity: 0; } }
 @keyframes star { from { transform: scale(0) rotate(-120deg); } 60% { transform: scale(1.25); } }
+@keyframes heart-in { from { transform: scale(0) rotate(-40deg); } 60% { transform: scale(1.25); } }
 @keyframes fall { to { transform: translateY(calc(100cqh + 30px)) rotate(540deg); } }
 @keyframes drain { from { width: 100%; } to { width: 0; } }
 @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
