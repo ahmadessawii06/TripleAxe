@@ -1,124 +1,168 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
+import { memo, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { ShowCard } from './AlbumCard';
 import { Hero } from './Hero';
 import { waitingChests } from './album';
 import { nameOfHero } from './heroes';
-import { Icon, Stars } from './Icon';
+import { Heart, Icon } from './Icon';
 import { Dock, TopBar } from './Bars';
-import { LEVELS, WORLDS, WORLD_SIZE, badgeOf, worldOf } from './levels';
-import { sfx } from './sfx';
+import { LEVELS, worldOf } from './levels';
+import { AREAS, ICE_END, LAST_TILE, NODES, RATIO, STORIES, TILES, areaOf, isNight, up } from './mapData';
+import { Lands, MapLife, Rain } from './MapLife';
+import { MapStory } from './MapStory';
+import { readStories, sawStory } from './progress';
+import { playSound, sfx } from './sfx';
 import { usePlayers } from './usePlayers';
+import './map.css';
 
-// رسمة كل عالم (public/game/map-<رقم>.webp) فيها 10 حجار، وبتتكرر فوق بعضها بدون ما يبين الوصل
-const RATIO = 2100 / 960; // طول الرسمة على عرضها
-const STONES = 10;
-const EXTRA = 0.35; // رسمة زيادة فوق آخر مرحلة
-const BLEND = 0.05; // تداخل العالمين
-const TILES = LEVELS.length / STONES + EXTRA;
-const WORLD_TILES = WORLD_SIZE / STONES;
-const up = (tiles) => `${(tiles / TILES) * 100}%`;
+const SEEN = 9; // كم مرحلة حوالين نص الشاشة بنرسم اللي عايش فيها
+const PLACES = [0.205, -0.19, 0.37]; // وين بوقفوا جنب الحجر: أول واحد لجهة النص
 
-const nodes = LEVELS.map((level, i) => ({
-  n: i + 1,
-  badge: badgeOf(level),
-  boss: level.kind === 'boss',
-  x: 0.5 + 0.27 * Math.sin((2 * Math.PI * (i + 0.5)) / STONES),
-  y: (i + 0.5) / STONES + 0.0091,
-}));
+// حجار رسمة وحدة (10 مراحل)، عشان ما تنرسم من جديد كل ما نحرّك الشاشة. الكبسة بتوصل للخريطة من data-n
+const Road = memo(function Road({ t, level, stars, dev }) {
+  return NODES.slice(t * 10, t * 10 + 10).map(({ n, badge, boss, hard, x, y }) => {
+    const state = n < level ? 'done' : n === level ? 'now' : 'locked';
+    return (
+      <button
+        key={n}
+        data-n={n}
+        className={`node node-${state}${boss ? ' node-boss' : hard ? ' node-hard' : ''}`}
+        style={{ left: `${x * 100}%`, top: `${(1 - y / TILES) * 100}%` }}
+        aria-label={`المرحلة ${n}، ${badge.label}${hard ? '، صعبة' : ''}${state === 'locked' && !dev ? '، مقفلة' : ''}`}
+      >
+        <span className="node-side" />
+        <span className="node-face">{boss ? <Icon name="crown" size={34} /> : n}</span>
+        {state === 'done' && (
+          <span className="stars" role="img" aria-label={`${stars[n] ?? 1} من 3 قلوب`}>
+            {[1, 2, 3].map((s) => <Heart key={s} size={15} off={s > (stars[n] ?? 1)} />)}
+          </span>
+        )}
+      </button>
+    );
+  });
+});
 
-export function MapPage({ player, progress, dev, hop, onArrive, go }) {
+// وين نص حجر المرحلة بالخريطة، بالبكسل. الحجر نفسه ممكن ما يكون مرسوم
+const spot = (box, n) => (1 - NODES[n - 1].y / TILES) * box.firstElementChild.offsetHeight;
+const showStone = (box, n) => { box.scrollTop = spot(box, n) - box.clientHeight * 0.51; };
+
+// trial: من غرفة التجارب بس، { night, rain, friends }
+export function MapPage({ player, progress, dev, hop, onArrive, go, onSecret, trial }) {
   const scroller = useRef(null);
-  const current = useRef(null);
-  const others = usePlayers(player).players.filter(({ id, ready }) => ready && id !== player);
+  const known = usePlayers(trial ? null : player).players;
+  const others = (trial?.friends ?? known).filter(({ id, ready }) => ready && id !== player);
   const [toast, setToast] = useState(null);
-
-  useLayoutEffect(() => {
-    const box = scroller.current;
-    const node = current.current;
-    box.scrollTop = node ? node.offsetTop - box.clientHeight * 0.55 : 0;
-  }, []);
+  const [night, setNight] = useState(() => trial?.night ?? isNight());
+  const [rain, setRain] = useState(() => trial?.rain ?? (!trial && Math.random() < 0.18));
+  const [read, setRead] = useState(() => (trial ? [1, 2, 3] : readStories(player)));
 
   // بعد الفوز اللاعب بنط عالحجر اللي بعده، وبعدها بندخل المرحلة
   const target = Math.min(hop ? hop + 1 : progress.level, LEVELS.length);
   const [at, setAt] = useState(hop ?? target);
-  const enter = (n) => {
-    const box = scroller.current.querySelector(`[data-n="${n}"]`).getBoundingClientRect();
-    document.documentElement.style.setProperty('--iris', `${box.x + box.width / 2}px ${box.y + box.height / 2}px`);
-    return box;
+  const [first] = useState(at); // وين بنفتح الخريطة
+  const [mid, setMid] = useState(at);
+  // أول مرة بفتح الخريطة: القصة لحالها
+  const [story, setStory] = useState(() => (!hop && progress.level === 1 && !read.includes(1) ? STORIES[0] : null));
+
+  // الثلج بتراجع لحد حجر اللاعب. لما يفتح مرحلة جديدة: بضل مكانه لحد ما ينط
+  const unlocking = hop > 0 && hop + 1 === progress.level && hop < ICE_END;
+  const line = unlocking && at === hop ? hop : progress.level;
+
+  useLayoutEffect(() => showStone(scroller.current, first), [first]);
+  const look = () => {
+    const box = scroller.current;
+    setMid(Math.round((1 - (box.scrollTop + box.clientHeight / 2) / box.firstElementChild.offsetHeight) * TILES * 5) * 2);
   };
-  const arrive = useEffectEvent(() => {
+  const near = (f) => Math.abs(f - mid) < SEEN;
+  const tiles = [...new Set([mid - SEEN, mid, mid + SEEN].map((f) => Math.floor(f / 10)))].filter((t) => t >= 0 && t <= LAST_TILE);
+
+  // المطر بخف لحاله، والليل بيجي وإحنا فاتحين
+  useEffect(() => {
+    if (trial) return undefined;
+    const dry = setTimeout(() => setRain(false), 25000);
+    const clock = setInterval(() => setNight(isNight()), 60000);
+    return () => { clearTimeout(dry); clearInterval(clock); };
+  }, [trial]);
+
+  const enter = (n) => {
+    const box = scroller.current;
+    const { x, y, width } = box.getBoundingClientRect();
+    document.documentElement.style.setProperty('--iris', `${x + NODES[n - 1].x * width}px ${y + spot(box, n) - box.scrollTop}px`);
+  };
+  const arrive = () => {
     enter(target);
     onArrive(target);
+  };
+  const landed = useEffectEvent(() => {
+    const next = STORIES.find(({ after, id }) => after === hop && !read.includes(id));
+    if (next) setStory(next);
+    else arrive();
+  });
+  const leap = useEffectEvent(() => {
+    setAt(hop + 1);
+    sfx('pickup', 3);
+    if (!unlocking) return;
+    playSound('ice-break', { vol: 0.7 });
   });
   useEffect(() => {
     if (!hop) return undefined;
-    const jump = setTimeout(() => {
-      setAt(hop + 1);
-      sfx('pickup', 3);
-    }, 450);
-    const done = setTimeout(arrive, 1500);
-    return () => { clearTimeout(jump); clearTimeout(done); };
-  }, [hop]);
+    const timers = [setTimeout(leap, 450), setTimeout(landed, unlocking ? 2300 : 1500)];
+    return () => timers.forEach(clearTimeout);
+  }, [hop, unlocking]);
 
+  const say = (text, good) => setToast((t) => ({ id: (t?.id ?? 0) + 1, text, good }));
   const open = (n) => {
     if (dev || n <= progress.level) {
       enter(n);
       return go(`level-${n}`);
     }
     sfx('locked');
-    setToast({ id: Date.now(), text: `خلّص المرحلة ${progress.level} أول` });
+    return say(`خلّص المرحلة ${progress.level} أول`);
+  };
+  const closeStory = () => {
+    if (!trial) sawStory(player, story.id);
+    setRead([...read, story.id]);
+    setStory(null);
+    if (hop) arrive();
   };
 
-  const here = nodes[at - 1];
+  // اللاعبين عند حجارهم: أنا أول واحد، والباقي على الجهة الثانية
+  const place = (n, slot) => {
+    const { x, y } = NODES[Math.min(n, LEVELS.length) - 1];
+    const side = (x > 0.5 ? -1 : 1) * PLACES[slot];
+    return { left: `${Math.min(0.92, Math.max(0.08, x + side)) * 100}%`, bottom: up(y - 0.045) };
+  };
+  const right = NODES[at - 1].x > 0.5;
+
   return (
-    <main className={`map world-${worldOf(progress.level)}`}>
-      <TopBar title={dev ? 'مود المطوّر' : WORLDS[worldOf(progress.level)].name} gems={progress.gems} button="home" buttonLabel="الرئيسية" onButton={() => go('home')} />
+    <main className={`map world-${worldOf(progress.level)}${night ? ' map-night' : ''}`}>
+      <TopBar title={dev ? 'مود المطوّر' : areaOf(Math.min(progress.level, LEVELS.length)).name} gems={progress.gems} button="home" buttonLabel="الرئيسية" onButton={() => go('home')} />
 
-      <div className="map-scroll" ref={scroller}>
-        <div className="map-world" style={{ aspectRatio: `1 / ${RATIO * TILES}` }}>
-          {WORLDS.map(({ name }, w) => {
-            const last = w === WORLDS.length - 1;
-            return (
-              <div
-                key={name}
-                className="map-land"
-                style={{
-                  bottom: up(w * WORLD_TILES),
-                  height: up(last ? TILES - w * WORLD_TILES : WORLD_TILES + BLEND),
-                  backgroundImage: `url(/game/map-${w}.webp)`,
-                  maskImage: w ? `linear-gradient(to top, transparent, #000 ${(BLEND / (TILES - w * WORLD_TILES)) * 100}%)` : undefined,
-                }}
-              />
-            );
-          })}
-          {WORLDS.slice(1).map(({ name }, i) => <b key={name} className="map-gate" style={{ bottom: up((i + 1) * WORLD_TILES) }}>{name}</b>)}
+      <div className="map-scroll" ref={scroller} onScroll={look}>
+        <div className="map-world" onClick={(e) => { const stone = e.target.closest('[data-n]'); if (stone) open(Number(stone.dataset.n)); }} style={{ aspectRatio: `1 / ${RATIO * TILES}` }}>
+          <Lands line={line} night={night} tiles={tiles} melting={unlocking} />
+          {/* بوابة المرج مرسومة، فاسمها بالعنوان فوق بكفي */}
+          {AREAS.slice(1).filter(({ from }) => near(from)).map(({ name, from }) => <b key={name} className="map-gate" style={{ bottom: up((from - 1) / 10) }}>{name}</b>)}
 
-          <span className="map-hero" style={{ left: `${(here.x + (here.x > 0.5 ? -0.17 : 0.17)) * 100}%`, bottom: up(here.y - 0.045) }}>
-            <span className={hop && at !== hop ? 'hopping' : ''}><Hero id={player ?? 'ahmad'} tappable={false} yaw={here.x > 0.5 ? 0.5 : -0.5} play={hop ? (at === hop ? 'nod' : 'jump cheer') : 'wave'} cue={at} /></span>
+          <MapLife progress={progress} line={line} night={night} tiles={tiles} near={near} read={read} onStory={(s) => { sfx('button'); setStory(s); }} onSecret={onSecret} say={say} />
+
+          {rain && !night && <Rain line={line} tiles={tiles} />}
+
+          <span className="map-hero" style={place(at, 0)}>
+            <span className={hop && at !== hop ? 'hopping' : ''}><Hero id={player ?? 'ahmad'} tappable={false} yaw={right ? 0.5 : -0.5} play={hop ? (at === hop ? 'nod' : 'jump cheer') : 'wave'} cue={at} /></span>
           </span>
-          {others.map(({ id, level, show }, i) => {
-            const stone = nodes[Math.min(level, LEVELS.length) - 1];
-            const twin = i && others[0].level === level;
-            return <span key={id} className="map-friend" style={{ left: `${stone.x * 100}%`, bottom: up(stone.y + (twin ? 0.036 : 0)) }}><i style={{ '--skin': `url(/game/skin-${id}.png)` }} />{nameOfHero(id)}{show && <ShowCard show={show} />}</span>;
-          })}
-          {nodes.map(({ n, badge, boss, x, y }) => {
-            const state = n < progress.level ? 'done' : n === progress.level ? 'now' : dev ? 'done' : 'locked';
+          {others.filter(({ level }) => near(level)).map(({ id, level, show }) => {
+            const stone = Math.min(level, LEVELS.length);
+            const before = others.filter((o) => Math.min(o.level, LEVELS.length) === stone).findIndex((o) => o.id === id);
+            const passing = hop && Math.abs(at - stone) <= 1;
             return (
-              <button
-                key={n}
-                data-n={n}
-                ref={n === (hop ?? target) ? current : undefined}
-                className={`node node-${state}${boss ? ' node-boss' : ''}${worldOf(n) ? ' node-ember' : ''}`}
-                style={{ left: `${x * 100}%`, top: `${(1 - y / TILES) * 100}%` }}
-                aria-label={`المرحلة ${n}، ${badge.label}${state === 'locked' ? '، مقفلة' : ''}`}
-                onClick={() => open(n)}
-              >
-                <span className="node-side" />
-                <span className="node-face">{boss ? <Icon name="crown" size={34} /> : n}</span>
-                {state === 'done' && n < progress.level && <Stars count={progress.stars[n] ?? 1} size={14} />}
-              </button>
+              <span key={id} className="map-hero map-friend" style={place(stone, before + (stone === at ? 1 : 0))}>
+                <span><Hero id={id} tappable={false} yaw={NODES[stone - 1].x > 0.5 ? -0.4 : 0.4} play="wave" cue={passing ? at : 0} /></span>
+                <b>{nameOfHero(id)}{show && <ShowCard show={show} />}</b>
+              </span>
             );
           })}
+
+          {tiles.map((t) => <Road key={t} t={t} level={progress.level} stars={progress.stars} dev={dev} />)}
         </div>
       </div>
 
