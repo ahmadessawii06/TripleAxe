@@ -59,7 +59,7 @@ export const WORLD2 = [
   { kind: 'pics', bg: 'desert', art: ['m:skeleton'], q: 'السكيلتون بهرب من واحد فيهم، مين؟', options: ['m:wolf', 'm:cat', 'm:parrot', 'm:panda'], why: 'الذئاب بتلحق السكيلتون عشان العظام' },
   { kind: 'puzzle', bg: 'end', q: 'ركّب عالم الإند', image: pic('endworld'), size: 4 },
 
-  { kind: 'multi', bg: 'library', art: ['i:enchanted_book'], q: 'شو بنحتاج عشان نصنع طاولة التسحير؟', right: ['i:book', 'i:diamond', 'b:obsidian'], wrong: ['i:lapis_lazuli', 'i:emerald', 'i:paper'] },
+  { kind: 'multi', bg: 'library', art: ['i:enchanted_book'], q: 'شو بنحتاج عشان نصنع إنشانتنغ تيبل؟', right: ['i:book', 'i:diamond', 'b:obsidian'], wrong: ['i:lapis_lazuli', 'i:emerald', 'i:paper'] },
   {
     kind: 'truth', bg: 'forest', q: '4 ورا بعض بدون غلط',
     statements: [
