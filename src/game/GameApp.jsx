@@ -135,7 +135,7 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
   } else if (route === 'album') {
     page = <AlbumPage player={player} epoch={epoch} progress={progress} dev={dev} onOpenChest={openChest} onShow={(id) => update({ show: id })} onLevel={(n) => go(`level-${n}`)} onBack={() => go(hub)} />;
   } else if (route === 'rank') {
-    page = <RankPage player={player} progress={progress} offline={offline} onBack={() => go(hub)} />;
+    page = <RankPage player={player} epoch={epoch} progress={progress} offline={offline} onBack={() => go(hub)} />;
   } else {
     page = <HomePage progress={progress} gift={progress.gift !== today} onGift={openGift} go={go} onSettings={openSettings} />;
   }
