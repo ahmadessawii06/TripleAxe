@@ -15,6 +15,8 @@ import { setSoundEnabled, sfx, stopClip } from './sfx';
 
 const LabPage = lazy(() => import('./LabPage')); // لأحمد بس، فما بتتحمّل عند الباقي
 
+const AdminPage = lazy(() => import('./AdminPage'));
+
 const readRoute = () => window.location.hash.slice(1) || 'home';
 
 export function GameApp({ player, onSignedOut, onSwitch }) {
@@ -156,6 +158,8 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
     page = <AlbumPage player={player} epoch={epoch} progress={progress} dev={dev} onOpenChest={openChest} onShow={(id) => update({ show: id })} onLevel={(n) => go(`level-${n}`)} onBack={() => go(hub)} />;
   } else if (route === 'lab' && dev) {
     page = <Suspense fallback={null}><LabPage progress={progress} onBack={() => go('home')} /></Suspense>;
+  } else if (route === 'admin' && canUseDev(player)) {
+    page = <Suspense fallback={null}><AdminPage progress={progress} onBack={() => go('home')} /></Suspense>;
   } else if (route === 'rank') {
     page = <RankPage player={player} epoch={epoch} progress={progress} offline={offline} onBack={() => go(hub)} />;
   } else {
@@ -189,6 +193,10 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
           onLab={() => {
             setSettingsOpen(false);
             go('lab');
+          }}
+          onAdmin={() => {
+            setSettingsOpen(false);
+            go('admin');
           }}
           onReset={() => (player ? reset() : setProgress((p) => freshProgress(p)))}
           onClose={() => {
