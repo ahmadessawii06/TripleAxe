@@ -391,7 +391,7 @@ export function MemoryBoard({ level, seed, onSolved, onMiss }) {
           );
         })}
       </div>
-      <p className="tip">{wrong <= free ? `باقيلك ${free - wrong} غلطات قبل ما تخسر نجمة` : `غلطاتك: ${wrong}`}</p>
+      <p className="tip">{wrong <= free ? `باقيلك ${free - wrong} غلطات قبل ما تخسر قلب` : `غلطاتك: ${wrong}`}</p>
     </>
   );
 }
