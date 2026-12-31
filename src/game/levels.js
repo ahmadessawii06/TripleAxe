@@ -20,7 +20,7 @@ const NAMES = {
   'm:blaze': 'بليز', 'm:ghast': 'غاست', 'm:enderman': 'اندرمان', 'm:slime': 'سلايم', 'm:piglin': 'بيجلن', 'm:strider': 'سترايدر',
   'm:shulker': 'شولكر', 'm:drowned': 'دراوند', 'm:warden': 'واردن', 'm:ravager': 'رافجر', 'm:magma_cube': 'ماغما كيوب', 'm:wolf': 'ذئب',
   'm:cat': 'قطة', 'm:parrot': 'ببغاء', 'm:horse': 'حصان', 'm:panda': 'باندا', 'm:goat': 'ماعز', 'm:polar_bear': 'دب قطبي', 'm:pig': 'خنزير',
-  'm:villager': 'قروي', 'm:zpiglin': 'بيجلن زومبي', 'm:wither': 'ويذر', 'm:pillager': 'بيلجر', 'm:evoker': 'إيفوكر', 'm:cow': 'بقرة', 'm:turtle': 'سلحفاة', 'm:wither_skeleton': 'ويذر سكيلتون',
+  'm:villager': 'قروي', 'm:zpiglin': 'زومبي بيجلن', 'm:wither': 'ويذر', 'm:pillager': 'بيلجر', 'm:evoker': 'إيفوكر', 'm:cow': 'بقرة', 'm:turtle': 'سلحفاة', 'm:wither_skeleton': 'ويذر سكيلتون',
   'i:stick': 'عصا', 'i:string': 'خيط', 'i:gunpowder': 'بارود', 'b:sand': 'رمل', 'b:glass': 'زجاج', 'i:clay_ball': 'طين', 'i:brick': 'طوبة',
   'b:cobblestone': 'كوبلستون', 'b:stone': 'حجر', 'i:raw_iron': 'حديد خام', 'i:iron_ingot': 'حديد', 'i:gold_ingot': 'ذهب', 'i:diamond': 'دايموند',
   'i:emerald': 'زمرد', 'i:redstone': 'ريدستون', 'b:oak_planks': 'خشب', 'b:obsidian': 'أوبسيديان', 'i:nether_star': 'نجمة النذر',
