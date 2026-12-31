@@ -1,4 +1,4 @@
-import { withAlbum } from '../src/game/album.js';
+import { CARDS, DRAGON, albumOf, chestsAt, isEarned, ownerKey, withAlbum } from '../src/game/album.js';
 import { PLAYERS, START, database } from './db.js';
 import { fingerprint, lock, newToken, opens } from './secrets.js';
 
@@ -80,6 +80,19 @@ async function moveIn(players, id) {
   await players.updateOne({ _id: id, opened: { $exists: false } }, { $set: { opened, legacy, show } });
 }
 
+// بنقبل بس صندوق مستحق، وكرت موجود عنده
+async function saveAlbum(db, players, where, player, { opened, legacy, show }) {
+  if (whole(legacy, player.legacy + 1, Math.min(CARDS.length, chestsAt(player.level)))) {
+    await players.updateOne(where, { $max: { legacy } });
+    player.legacy = legacy;
+  }
+  const fresh = Array.isArray(opened) ? opened.filter((id) => typeof id === 'string' && !player.opened.includes(id) && isEarned(player, id)) : [];
+  if (fresh.length) await players.updateOne(where, { $addToSet: { opened: { $each: fresh } } });
+  if (typeof show !== 'string' || show === player.show) return;
+  const { levels } = albumOf(ownerKey(player._id, player.epoch), { ...player, opened: [...player.opened, ...fresh] });
+  const mine = show === DRAGON ? (await db.collection('meta').findOne({ _id: 'dragon' }))?.holder === player._id : show === '' || Object.hasOwn(levels, show);
+  if (mine) await players.updateOne(where, { $set: { show } });
+}
 const DO = {
   async login({ db, request, players, body }) {
     const pin = String(body.pin);
@@ -101,7 +114,7 @@ const DO = {
   },
 
   // النجوم والمرحلة والصناديق المفتوحة بيزيدوا بس. الزمرد بيوصل كفرق مع رقم عملية
-  async sync({ players, me, body }) {
+  async sync({ db, players, me, body }) {
     await moveIn(players, me);
     const where = { _id: me, epoch: body.epoch };
     const better = cleanProgress(body);
@@ -110,6 +123,8 @@ const DO = {
       await players.updateOne({ ...where, ops: { $ne: body.op } }, { $inc: { gems: body.gems }, $push: { ops: { $each: [body.op], $slice: -KEPT } } });
     }
     if (best.$max) await players.updateOne(where, best);
+    const now = await players.findOne(where);
+    if (now) await saveAlbum(db, players, where, now, body);
     return reply({ me, state: stateOf(await players.findOne({ _id: me })) });
   },
 
