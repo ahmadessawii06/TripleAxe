@@ -1,10 +1,36 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TripleAxe</title>
+    <script>
+      // اللعبة مرسومة لعرض 360. إذا التلفون عارضها أعرض (دقة عالية أو كروم مصغّر المواقع) بنكبّرها كلها، وبنقيس بعدها لأنه تصغير كروم ما ببيّن قبل
+      (function () {
+        if (!navigator.maxTouchPoints || Math.min(screen.width, screen.height) >= 700) return;
+        var meta = document.querySelector('meta[name=viewport]');
+        var normal = meta.content;
+        var asked = 0;
+        var tries = 0;
+        function fit() {
+          if (screen.width > screen.height) {
+            meta.content = normal;
+            asked = tries = 0;
+            return;
+          }
+          var now = document.documentElement.clientWidth;
+          if (tries > 3 || (now <= 430 && (!asked || now >= 330))) return;
+          tries += 1;
+          asked = Math.max(200, Math.round(((asked || screen.width) * 360) / now));
+          meta.content = 'width=' + asked;
+          setTimeout(fit, 120);
+        }
+        document.addEventListener('DOMContentLoaded', fit);
+        window.addEventListener('resize', fit);
+      })();
+    </script>
+    <meta name="theme-color" content="#5b9bd0" />
+    <title>الفأس الثلاثي | Triple Axe</title>
   </head>
   <body>
     <div id="root"></div>

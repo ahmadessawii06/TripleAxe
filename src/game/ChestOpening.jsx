@@ -1,0 +1,146 @@
+import { useEffect, useState } from 'react';
+import { CardArt, NewSign, XpBar } from './AlbumCard';
+import { BossWin } from './BossWin';
+import { Crate } from './Crate';
+import { Gem } from './Icon';
+import { IcePane, LoosePiece } from './IcePane';
+import { Reel } from './Reel';
+import { CHESTS, ICE_LEVEL_COST, RANKS, RARITIES, TOP, cardOf, countOf, isBoss, levelGems } from './album';
+import { nameOf } from './levels';
+import { isIce, resultOf, special } from './loot';
+import { loadSound, playSound, sfx, voiceOf } from './sfx';
+import './opening.css';
+
+const RAYS = Array.from({ length: 12 }, (_, i) => ({ rotate: `${i * 30}deg` }));
+// الشريط بتعبّى قدامك: من وين كان، لوين صار. wait = متى يبلش
+function XpGain({ id, from, to, wait = 500, quiet = false }) {
+  const up = to.level > from.level;
+  const [stage, setStage] = useState(0); // 0 قبل، 1 تعبّى، 2 المستوى الجديد
+  useEffect(() => {
+    const fill = setTimeout(() => { setStage(1); if (!quiet) sfx('xp', to.filled); }, wait);
+    const rise = up && setTimeout(() => { setStage(2); if (!quiet) playSound('levelup', { vol: 0.6 }); }, wait + 550);
+    return () => {
+      clearTimeout(fill);
+      clearTimeout(rise);
+    };
+  }, [up, wait, quiet, to.filled]);
+  const now = stage === 0 ? from : up && stage === 1 ? { ...from, filled: from.size } : to;
+  const left = to.size - to.filled;
+  let text = `ضايل ${countOf(left, 'نسخة', 'نسختين', 'نسخ', 'نسخة')}`;
+  if (up) text = <>ارتفع مستواه <span className="xp-gems" dir="ltr"><Gem size={18} />+{levelGems(id, to.level)}</span></>;
+  else if (to.level >= TOP) text = 'أعلى مستوى';
+  else if (isIce(id)) text = `+${ICE_LEVEL_COST} قطع ثلج`;
+  return <><XpBar {...now} gain={stage > 0} ice={isIce(id)} /><small className={up && stage === 2 ? 'xp-up' : ''}>{up && stage < 2 ? '\u00a0' : text}</small></>;
+}
+
+function Moment({ id, level, was, from, to, piece, fit }) {
+  if (piece && !fit) return <><LoosePiece {...piece} /><h2>قطعة ثلج</h2><p>فيها جزء من {nameOf(piece.card)}</p></>;
+  if (piece) {
+    const left = piece.need - piece.index - 1;
+    return <><span className="prize-pane"><IcePane {...piece} have={piece.index + 1} fresh={piece.index} /></span><h2 dir="ltr">{piece.index + 1}/{piece.need}</h2><p>{left ? `كمان ${countOf(left, 'قطعة', 'قطعتين', 'قطع', 'قطعة')} وبكمل ${nameOf(piece.card)}` : 'اللوح كمل!'}</p></>;
+  }
+  const rarity = cardOf(id)[1];
+  return <><span className="signed"><CardArt id={id} level={level} />{!was && <NewSign />}</span><h2>{nameOf(id)}</h2><b className={`tag tag-${rarity}`}>{RARITIES[rarity].name}</b>{was > 0 && <XpGain id={id} from={from} to={to} wait={1500} />}</>;
+}
+
+const SOUNDS = ['hit-common', 'hit-rare', 'hit-legend', 'hit-ice', 'thud', 'levelup', 'ice-break'];
+
+// صندوق واحد: بنفتح، وبعدها كل كرت لحاله، والأفخم بالآخر
+export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
+  const kind = chest[0];
+  const [{ cards, piece, steps }] = useState(() => resultOf(owner, progress, chest));
+  const [phase, setPhase] = useState('closed'); // closed, lid, وبعدها رقم الخطوة، وآخرها end
+  const [hurry, setHurry] = useState(false);
+  const step = typeof phase === 'number' ? steps[phase] : null;
+  const moment = step && step.spin === undefined ? step : null;
+  const top = cards.reduce((best, { id }) => (RANKS.indexOf(cardOf(id)[1]) > RANKS.indexOf(best) ? cardOf(id)[1] : best), 'common');
+  const got = phase === 'end' ? cards.length : typeof phase === 'number' ? steps.slice(0, phase).filter(({ spin }) => spin !== undefined).length : 0;
+
+  useEffect(() => { [`open-${kind}`, `bed-${kind}-3`, `bed-${kind}-5`, `note-${kind}`, ...SOUNDS, ...steps.flatMap(({ id }) => (id ? voiceOf(id) : [])), ...cards.map(({ id }) => voiceOf(id)), ...steps.flatMap(({ id, was }) => (id && !was && isBoss(id) ? `boss-${id.replace(':', '-')}` : []))].forEach(loadSound); }, [kind, cards, steps]);
+
+  useEffect(() => {
+    if (phase !== 'lid') return undefined;
+    const timer = setTimeout(() => setPhase(0), 1150);
+    return () => clearTimeout(timer);
+  }, [phase]);
+
+  const boss = moment?.id && isBoss(moment.id) && !moment.was;
+
+  useEffect(() => {
+    if (!moment || boss) return undefined;
+    if (moment.fit) {
+      const timer = setTimeout(() => {
+        // ركبت باللوح: نفس صوت الثلج بس أنعم، وإذا كمل اللوح بصوت كامل ورنّة
+        const full = moment.piece.index + 1 === moment.piece.need;
+        playSound('ice-break', full ? {} : { rate: 1.5, vol: 0.55 });
+        if (full) sfx('fit');
+      }, 1250);
+      return () => clearTimeout(timer);
+    }
+    if (moment.piece) playSound('ice-break');
+    if (moment.piece) return undefined;
+    // اللي طلع من الشريط ضربته بلشت من هناك، بس اللي كمل من القطع بدها ضربة إله
+    const quiet = moment.built && playSound('hit-ice');
+    let hush;
+    const talk = setTimeout(() => { hush = playSound(voiceOf(moment.id)); }, moment.built ? 1300 : 500);
+    return () => {
+      clearTimeout(talk);
+      hush?.();
+      if (quiet) quiet();
+    };
+  }, [moment, boss]);
+
+  const next = () => {
+    setHurry(false);
+    setPhase((now) => (now + 1 < steps.length ? now + 1 : 'end'));
+  };
+  const tap = () => {
+    if (phase === 'closed') {
+      playSound(`open-${kind}`);
+      onOpened(chest);
+      setPhase('lid');
+    } else if (moment) next();
+    else setHurry(true);
+  };
+
+  const mood = moment ? (moment.id ? cardOf(moment.id)[1] : 'ice') : phase === 'end' ? top : `crate-${kind}`;
+  return (
+    <div className={`opening opening-${mood}`} role="dialog" aria-modal="true" aria-label={CHESTS[kind].name}>
+      {phase !== 'end' && !boss && <button className="opening-tap" onClick={tap} disabled={phase === 'lid'} aria-label={phase === 'closed' ? 'افتح الصندوق' : moment ? 'كمّل' : 'أسرع'} autoFocus />}
+
+      {(phase === 'closed' || phase === 'lid') && (
+        <div className={`opening-crate${phase === 'lid' ? ' opening-lid' : ''}`}>
+          <span className="opening-beam" />
+          <Crate kind={kind} unit={kind === 'g' ? 9.5 : 11} className={phase === 'lid' ? 'crate-open' : ''} />
+          <h2>{CHESTS[kind].name}</h2>
+          <p>{CHESTS[kind].inside}</p>
+        </div>
+      )}
+      {step && !moment && (
+        <>
+          <h2 className="reel-title">{cards.length === 1 ? 'شو طلعلك؟' : `الكرت ${step.spin + 1} من ${cards.length}`}</h2>
+          <Reel key={phase} kind={kind} card={cards[step.spin].id} isNew={!cards[step.spin].was} last={step.spin === cards.length - 1} hurry={hurry} voice={!special(cards[step.spin])} boss={isBoss(cards[step.spin].id) && !cards[step.spin].was} onDone={next} />
+          {cards.length > 1 && <div className="reel-got">{cards.map(({ id }, i) => (i < got ? <CardArt key={i} id={id} still /> : <span key={i} className={i === got ? 'got-now' : ''}>؟</span>))}</div>}
+        </>
+      )}
+      {boss && <BossWin key={phase} id={moment.id} text="كرت جديد بألبومك" onDone={next} />}
+      {moment && !boss && (
+        <div key={phase} className="prize">
+          <span className="rays" aria-hidden="true">{RAYS.map((style, i) => <i key={i} style={style} />)}</span>
+          <Moment {...moment} />
+        </div>
+      )}
+      {phase !== 'end' && phase !== 'lid' && !boss && <small className="opening-more">{phase === 'closed' ? 'اكبس عشان تفتحه' : moment ? 'اكبس عشان تكمّل' : 'اكبس للتسريع'}</small>}
+
+      {phase === 'end' && (
+        <div className="opening-end">
+          <div>
+            {cards.map((card, i) => <span key={card.id} className="end-card"><span className="signed"><CardArt id={card.id} level={card.level} />{!card.was && <NewSign />}</span><b>{nameOf(card.id)}</b>{card.was > 0 && <XpGain id={card.id} from={card.from} to={card.to} wait={600 + i * 350} quiet={special(card)} />}</span>)}
+            {piece && <span className="end-card"><span className="end-pane"><IcePane {...piece} have={piece.index + 1} /></span><b>قطعة ثلج</b><XpBar filled={piece.index + 1} size={piece.need} ice /></span>}
+          </div>
+          <button className="btn" autoFocus onClick={() => { sfx('button'); onClose(); }}>{cards.length === 1 && !piece ? 'خذه' : 'خذهم'}</button>
+        </div>
+      )}
+    </div>
+  );
+}

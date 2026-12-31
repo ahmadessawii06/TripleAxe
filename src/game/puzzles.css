@@ -1,0 +1,53 @@
+/* مين أكثر */
+.score-line > span { flex: 1; font-size: 16px; }
+.duel { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.duel .pic { display: grid; justify-items: center; align-content: end; gap: 4px; height: min(30cqh, 230px); padding: 10px 8px 14px; font-size: 18px; font-weight: 700; }
+.duel .art { width: 100%; height: auto; min-height: 0; flex: 1; max-height: min(17cqh, 130px); object-fit: contain; }
+.duel .pic > b { font: 800 26px/1.1 var(--block); }
+.duel .pic small { font-size: 14px; font-weight: 600; }
+.duel .is-right { background: #d5f2dc; box-shadow: inset 0 -5px 0 var(--leaf); }
+.duel > i { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 50px; height: 44px; translate: -50% -50%; padding-bottom: 3px; border-radius: 13px; background: var(--bad); color: #fff; font: 800 21px/1 var(--block); box-shadow: 0 4px 0 var(--bad-edge); }
+
+/* وين الكذبة */
+.liar { grid-template-columns: 1fr; }
+.liar .option { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: min(8.6cqh, 64px); font-size: 17.5px; text-wrap: balance; }
+.liar .is-true { background: #d5f2dc; box-shadow: inset 0 -5px 0 #8fcfa2; color: var(--leaf-edge); }
+.liar .is-lie { background: var(--bad); box-shadow: inset 0 -5px 0 var(--bad-edge); color: #fff; }
+
+/* شبكة الريدستون */
+.wires { display: grid; gap: 3px; width: min(100%, 47cqh); margin-inline: auto; padding: 8px; border-radius: 18px; background: #22303c; }
+.wires button { aspect-ratio: 1; border-radius: 5px; background: #3d4f5e; }
+.wires button:active { scale: .92; }
+.wires svg { width: 100%; height: 100%; transition: rotate .16s ease-out; }
+.wire { fill: #7b2a26; }
+.wire-on .wire { fill: #ff4a3a; }
+.wire-source { fill: #b3201a; }
+.wire-core { fill: #ffb09f; }
+.wire-lamp { fill: #6b4a30; }
+.wire-glow { fill: #8d6845; }
+.wire-on .wire-lamp { fill: #e08a1e; }
+.wire-on .wire-glow { fill: #fff0a6; }
+
+/* شيفرة الصندوق */
+.code-log { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 5px; min-height: min(20.5cqh, 172px); padding: 8px; border-radius: 16px; background: var(--card); direction: ltr; }
+.code-log:has(p) { align-content: center; }
+.code-log p { grid-column: 1 / -1; align-self: center; direction: rtl; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 7px; font-size: 16px; }
+.code-log p .peg-near { margin-inline-start: 12px; }
+.code-log > span { display: flex; align-items: center; justify-content: space-between; padding: 3px 7px; border-radius: 10px; background: var(--page); }
+.code-log img { width: min(6.2cqw, 26px); height: auto; image-rendering: pixelated; }
+.code-log em { display: grid; grid-template-columns: repeat(2, auto); gap: 3px; }
+.peg { display: block; width: 13px; height: 13px; border-radius: 4px; background: #2fa955; }
+.peg-near { background: #f5b21c; }
+.peg-none { background: #b4c6d3; }
+.code-log em .peg { width: 11px; height: 11px; }
+.code-pick { display: flex; justify-content: center; gap: 8px; direction: ltr; }
+.code-pick button { display: grid; place-items: center; width: min(8cqh, 62px); aspect-ratio: 1; border-radius: 14px; background: #16324a; box-shadow: inset 0 4px 0 #0b1e2f; }
+.code-pick img { width: 66%; image-rendering: pixelated; animation: rise .2s var(--out); }
+.code-ores { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; direction: ltr; }
+.code-ores .item { display: grid; place-items: center; height: min(7.6cqh, 58px); min-width: 0; padding: 0 0 5px; }
+.code-ores img { width: min(9cqw, 36px); image-rendering: pixelated; }
+.code-ores .item:disabled { opacity: .3; }
+
+/* وسام المرحلة الصعبة جنب الرقم */
+.hard-tag { margin-inline-start: 8px; padding: 1px 10px 3px; border-radius: 9px; background: #7a48cc; color: #fff; font-size: 16px; text-shadow: none; vertical-align: 3px; }
+@media (max-width: 370px) { .hard-tag { font-size: 14px; padding-inline: 7px; margin-inline-start: 5px; } }

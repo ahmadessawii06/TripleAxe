@@ -1,0 +1,210 @@
+import { CARDS, DRAGON, albumOf, chestsAt, isEarned, ownerKey, showOf, withAlbum } from '../src/game/album.js';
+import { PLAYERS, START, database } from './db.js';
+import { fingerprint, lock, newToken, opens } from './secrets.js';
+
+// سيرفر اللعبة: دخول بالرقم السري، حفظ التقدم، والترتيب
+// GET بترجع اللاعبين، وPOST بتنفذ الطلب المكتوب بـ do
+
+const COOKIE = 'tripleaxe';
+const YEAR = 365 * 24 * 60 * 60;
+const FREE_TRIES = 5; // بعدها كل غلطة بتقفل الدخول ضعف المرة اللي قبلها، لحد ساعة
+const KEPT = 40; // آخر عمليات زمرد منتذكرها، عشان ما تنحسب وحدة مرتين
+const EASY = /^(\d)\1{3}$|^1234$|^4321$|^0123$/;
+
+const reply = (body, status = 200, headers = {}) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
+const fail = (error, status, more) => reply({ error, ...more }, status);
+
+const total = (stars) => Object.values(stars).reduce((sum, n) => sum + n, 0);
+const stateOf = (player) => {
+  const { epoch, level, gems, stars, gift, opened, legacy, show } = withAlbum(player);
+  return { epoch, level, gems: Math.max(0, gems), stars, gift, opened, legacy, show };
+};
+
+function cookie(request, value, age) {
+  const secure = process.env.VERCEL || request.url.startsWith('https:') ? '; Secure' : '';
+  return { 'Set-Cookie': `${COOKIE}=${value}; Path=/api; HttpOnly; SameSite=Lax; Max-Age=${age}${secure}` };
+}
+const tokenOf = (request) => request.headers.get('cookie')?.match(new RegExp(`(?:^|; )${COOKIE}=([\\w-]+)`))?.[1];
+
+async function whoIs(db, request) {
+  const token = tokenOf(request);
+  const session = token && await db.collection('sessions').findOne({ _id: fingerprint(token), expires: { $gt: new Date() } });
+  return session ? session.player : null;
+}
+
+async function open(db, request, player) {
+  const token = newToken();
+  await db.collection('sessions').insertOne({ _id: fingerprint(token), player: player._id, expires: new Date(Date.now() + YEAR * 1000) });
+  return reply({ me: player._id, state: stateOf(player) }, 200, cookie(request, token, YEAR));
+}
+
+// المحاولة بتنحسب قبل ما نفحص الرقم، فحتى ألف محاولة مع بعض ما بتعدي عن القفل
+async function attempt(players, id, check) {
+  const now = new Date();
+  const wait = { $multiply: [60000, { $min: [60, { $pow: [2, { $min: [10, { $subtract: ['$fails', FREE_TRIES] }] }] }] }] };
+  const player = await players.findOneAndUpdate(
+    { _id: id, lockedUntil: { $lte: now } },
+    [{ $set: { fails: { $add: ['$fails', 1] } } }, { $set: { lockedUntil: { $cond: [{ $gte: ['$fails', FREE_TRIES] }, { $add: [now, wait] }, now] } } }],
+    { returnDocument: 'after' },
+  );
+  if (!player) {
+    const locked = await players.findOne({ _id: id });
+    return { answer: locked ? fail('locked', 429, { wait: Math.ceil((locked.lockedUntil - now) / 1000) }) : fail('setup', 503) };
+  }
+  if (await check(player)) {
+    await players.updateOne({ _id: id }, { $set: { fails: 0, lockedUntil: new Date(0) } });
+    return { player };
+  }
+  const locked = Math.ceil((player.lockedUntil - now) / 1000);
+  return { answer: locked > 0 ? fail('locked', 429, { wait: locked }) : fail('wrong', 401, { left: FREE_TRIES - player.fails }) };
+}
+
+const whole = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
+
+function cleanProgress({ stars, level, gift }) {
+  const better = {};
+  if (whole(level, 1, 5000)) better.level = level;
+  for (const [n, count] of Object.entries(stars ?? {})) {
+    if (/^[1-9]\d{0,3}$/.test(n) && whole(count, 1, 3)) better[`stars.${n}`] = count;
+  }
+  const tomorrow = new Date(Date.now() + 26 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  if (/^\d{4}-\d\d-\d\d$/.test(gift) && gift <= tomorrow) better.gift = gift;
+  return better;
+}
+
+// لاعب من قبل الصناديق: بنثبّت كروته القديمة قبل ما تزيد مرحلته
+async function moveIn(players, id) {
+  const player = await players.findOne({ _id: id, opened: { $exists: false } });
+  if (!player) return;
+  const { opened, legacy, show } = withAlbum(player);
+  await players.updateOne({ _id: id, opened: { $exists: false } }, { $set: { opened, legacy, show } });
+}
+
+// بنقبل بس صندوق مستحق، وكرت موجود عنده
+async function saveAlbum(db, players, where, player, { opened, legacy, show }) {
+  if (whole(legacy, player.legacy + 1, Math.min(CARDS.length, chestsAt(player.level)))) {
+    await players.updateOne(where, { $max: { legacy } });
+    player.legacy = legacy;
+  }
+  const fresh = Array.isArray(opened) ? opened.filter((id) => typeof id === 'string' && !player.opened.includes(id) && isEarned(player, id)) : [];
+  if (fresh.length) await players.updateOne(where, { $addToSet: { opened: { $each: fresh } } });
+  if (typeof show !== 'string' || show === player.show) return;
+  const { levels } = albumOf(ownerKey(player._id, player.epoch), { ...player, opened: [...player.opened, ...fresh] });
+  const mine = show === DRAGON ? (await db.collection('meta').findOne({ _id: 'dragon' }))?.holder === player._id : show === '' || Object.hasOwn(levels, show);
+  if (mine) await players.updateOne(where, { $set: { show } });
+}
+
+// التنين الجليدي: نسخة وحدة. بينتقل بس لما حدا يسبق صاحبه بالقلوب، والتعادل ما بكفي
+async function dragonOf(db, all) {
+  const meta = db.collection('meta');
+  const now = await meta.findOne({ _id: 'dragon' });
+  const racing = all.filter((p) => p.pin && total(p.stars)).sort((a, b) => total(b.stars) - total(a.stars) || b.level - a.level);
+  const held = racing.find((p) => p._id === now?.holder);
+  const first = racing[0];
+  if (!first || (held && total(held.stars) >= total(first.stars))) return now;
+  const next = { holder: first._id, from: now?.holder ?? null, at: Date.now() };
+  // تلفونين سألوا بنفس اللحظة: واحد بس بينقله
+  if (!now) await meta.updateOne({ _id: 'dragon' }, { $setOnInsert: next }, { upsert: true }).catch(() => {});
+  else await meta.updateOne({ _id: 'dragon', at: now.at }, { $set: next });
+  return meta.findOne({ _id: 'dragon' });
+}
+
+const DO = {
+  async login({ db, request, players, body }) {
+    const pin = String(body.pin);
+    const { player, answer } = await attempt(players, body.player, (p) => opens(pin, p.pin));
+    return answer ?? open(db, request, player);
+  },
+
+  // أول مرة، أو نسي رقمه: كود التفعيل من أحمد، وبعده بختار رقم سري جديد
+  async code({ db, request, players, body }) {
+    const code = String(body.code);
+    const { player, answer } = await attempt(players, body.player, (p) => p.codeExpires > new Date() && opens(code, p.code));
+    if (answer) return answer;
+    if (body.pin === undefined) return reply({ ok: true });
+    if (!/^\d{4}$/.test(body.pin) || EASY.test(body.pin)) return fail('easy', 400);
+    const used = await players.updateOne({ _id: player._id, 'code.hash': player.code.hash }, { $set: { pin: await lock(body.pin), code: null } });
+    if (!used.modifiedCount) return fail('wrong', 401);
+    await db.collection('sessions').deleteMany({ player: player._id });
+    return open(db, request, player);
+  },
+
+  // القلوب والمرحلة والصناديق المفتوحة بيزيدوا بس. الزمرد بيوصل كفرق مع رقم عملية
+  async sync({ db, players, me, body }) {
+    await moveIn(players, me);
+    const where = { _id: me, epoch: body.epoch };
+    const better = cleanProgress(body);
+    const best = Object.keys(better).length ? { $max: better } : {};
+    if (/^[\w-]{8,40}$/.test(body.op) && whole(body.gems, -1e6, 1e6)) {
+      await players.updateOne({ ...where, ops: { $ne: body.op } }, { $inc: { gems: body.gems }, $push: { ops: { $each: [body.op], $slice: -KEPT } } });
+    }
+    if (best.$max) await players.updateOne(where, best);
+    const now = await players.findOne(where);
+    if (now) await saveAlbum(db, players, where, now, body);
+    return reply({ me, state: stateOf(await players.findOne({ _id: me })) });
+  },
+
+  // البداية من جديد: التقدم القديم بنحفظ على جنب، وما بنمسح
+  async reset({ players, me, body }) {
+    await players.updateOne({ _id: me, epoch: body.epoch }, [{
+      $set: {
+        old: { $slice: [{ $concatArrays: [[{ at: '$$NOW', level: '$level', gems: '$gems', stars: '$stars', opened: '$opened', legacy: '$legacy' }], '$old'] }, 10] },
+        epoch: { $add: ['$epoch', 1] },
+        level: START.level,
+        gems: START.gems,
+        stars: { $literal: {} },
+        opened: { $literal: [] },
+        legacy: START.legacy,
+        show: START.show,
+      },
+    }]);
+    return reply({ me, state: stateOf(await players.findOne({ _id: me })) });
+  },
+
+  async logout({ db, request }) {
+    await db.collection('sessions').deleteOne({ _id: fingerprint(tokenOf(request)) });
+    return reply({ ok: true }, 200, cookie(request, '', 0));
+  },
+};
+const OPEN = ['login', 'code'];
+
+async function handle(request) {
+  const db = await database();
+  if (!db) return fail('setup', 503);
+  const players = db.collection('players');
+  const me = await whoIs(db, request);
+
+  if (request.method === 'GET') {
+    const all = await players.find({}, { projection: { pin: 1, level: 1, stars: 1, epoch: 1, opened: 1, legacy: 1, show: 1 } }).toArray();
+    // برا الحساب بنعرف بس مين مفعّل
+    if (!me) return reply({ me, players: all.map(({ _id: id, pin }) => ({ id, ready: Boolean(pin) })) });
+    const dragon = await dragonOf(db, all);
+    const seen = all.map(withAlbum).map((p) => ({
+      id: p._id,
+      ready: Boolean(p.pin),
+      level: p.level,
+      stars: total(p.stars),
+      show: showOf(albumOf(ownerKey(p._id, p.epoch), p).levels, p.show, dragon?.holder === p._id),
+    }));
+    return reply({ me, players: seen, dragon: dragon && { holder: dragon.holder, from: dragon.from, at: dragon.at } });
+  }
+  if (request.method !== 'POST' || !request.headers.get('content-type')?.startsWith('application/json')) return fail('bad', 405);
+  const text = await request.text();
+  if (text.length > 100000) return fail('bad', 413);
+  let body;
+  try { body = JSON.parse(text); } catch { return fail('bad', 400); }
+  if (!body || !Object.hasOwn(DO, body.do)) return fail('bad', 400);
+  if (OPEN.includes(body.do)) {
+    if (!PLAYERS.includes(body.player)) return fail('bad', 400);
+  } else if (!me || me !== body.player) return fail('login', 401); // صفحة مفتوحة على لاعب ثاني ما بتكتب على هالحساب
+  return DO[body.do]({ db, request, players, me, body });
+}
+
+export async function game(request) {
+  try {
+    return await handle(request);
+  } catch (error) {
+    console.error('[game]', error.name, error.code ?? '');
+    return fail('down', 503);
+  }
+}

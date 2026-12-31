@@ -1,0 +1,19 @@
+/* شرح أول مرة */
+.tour-skip { justify-self: end; height: 44px; padding: 0 16px 4px; border-radius: 13px; background: var(--ink); color: #fff; font-size: 17px; font-weight: 700; }
+.tour .bubble { max-width: min(100% - 28px, 400px); }
+.tour .bubble h2 { position: relative; font-size: 22px; line-height: 1.45; }
+.tour .helps::before { right: 13px; }
+.tour .helps { transform-origin: calc(100% - 24px) 0; }
+.tour-props { inset: 0 42% 0 4%; display: flex; align-items: flex-end; justify-content: center; animation: rise .4s var(--out); }
+.tour-props .prop { max-width: 92%; height: 88%; }
+.tour-props .prop-i { height: min(76%, 150px); }
+.tour-props .card-art { flex: 0 1 150px; height: 118px; border-radius: 16px; box-shadow: 0 0 0 3px #fff; }
+.tour-props .card-art:not(:only-child) { flex-basis: 74px; height: 92px; margin-inline: -4px; }
+.tour-props .card-art:nth-child(1):not(:only-child) { rotate: 7deg; }
+.tour-props .card-art:nth-child(2) { z-index: 1; margin-bottom: 10px; }
+.tour-props .card-art:nth-child(3) { rotate: -7deg; }
+.tour-reply { min-height: 72px; border-radius: 24px; font-size: 24px; font-weight: 800; transition: opacity .2s, scale .3s var(--out); }
+.tour-reply:disabled { opacity: 0; }
+@media (max-height: 700px) {
+  .tour .bubble h2 { font-size: 18.5px; }
+}
