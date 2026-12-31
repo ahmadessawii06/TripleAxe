@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { HomePage } from './HomePage';
 import { MapPage } from './MapPage';
@@ -11,6 +11,8 @@ import { LEVELS } from './levels';
 import { canUseDev, dayOf, freshProgress, loadDevMode, saveDevMode, wantsMotion, withHelp } from './progress';
 import { useAccount } from './useAccount';
 import { setSoundEnabled, sfx, stopClip } from './sfx';
+
+const LabPage = lazy(() => import('./LabPage')); // لأحمد بس، فما بتتحمّل عند الباقي
 
 const readRoute = () => window.location.hash.slice(1) || 'home';
 
@@ -138,6 +140,8 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
     page = <MapPage player={player} progress={progress} dev={dev} hop={hop} go={go} onArrive={(n) => { setHop(null); show(`level-${n}`); }} />;
   } else if (route === 'album') {
     page = <AlbumPage player={player} epoch={epoch} progress={progress} dev={dev} onOpenChest={openChest} onShow={(id) => update({ show: id })} onLevel={(n) => go(`level-${n}`)} onBack={() => go(hub)} />;
+  } else if (route === 'lab' && dev) {
+    page = <Suspense fallback={null}><LabPage progress={progress} onBack={() => go('home')} /></Suspense>;
   } else if (route === 'rank') {
     page = <RankPage player={player} epoch={epoch} progress={progress} offline={offline} onBack={() => go(hub)} />;
   } else {
