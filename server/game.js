@@ -1,4 +1,4 @@
-import { CARDS, DRAGON, albumOf, chestsAt, isEarned, ownerKey, withAlbum } from '../src/game/album.js';
+import { CARDS, DRAGON, albumOf, chestsAt, isEarned, ownerKey, showOf, withAlbum } from '../src/game/album.js';
 import { PLAYERS, START, database } from './db.js';
 import { fingerprint, lock, newToken, opens } from './secrets.js';
 
@@ -175,15 +175,16 @@ async function handle(request) {
   const me = await whoIs(db, request);
 
   if (request.method === 'GET') {
-    const all = await players.find({}, { projection: { pin: 1, level: 1, stars: 1 } }).toArray();
+    const all = await players.find({}, { projection: { pin: 1, level: 1, stars: 1, epoch: 1, opened: 1, legacy: 1, show: 1 } }).toArray();
     // برا الحساب بنعرف بس مين مفعّل
     if (!me) return reply({ me, players: all.map(({ _id: id, pin }) => ({ id, ready: Boolean(pin) })) });
     const dragon = await dragonOf(db, all);
-    const seen = all.map((p) => ({
+    const seen = all.map(withAlbum).map((p) => ({
       id: p._id,
       ready: Boolean(p.pin),
       level: p.level,
       stars: total(p.stars),
+      show: showOf(albumOf(ownerKey(p._id, p.epoch), p).levels, p.show, dragon?.holder === p._id),
     }));
     return reply({ me, players: seen, dragon: dragon && { holder: dragon.holder, from: dragon.from, at: dragon.at } });
   }
