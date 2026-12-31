@@ -432,6 +432,7 @@ img, svg { display: block; flex: none; }
 @keyframes chest-drop { from { transform: translateY(-110cqh); } 55% { transform: none; } 72% { transform: translateY(-16px); } 86% { transform: none; } 93% { transform: translateY(-5px); } }
 @keyframes helps-in { from { transform: scale(.6); opacity: 0; } }
 @keyframes star { from { transform: scale(0) rotate(-120deg); } 60% { transform: scale(1.25); } }
+@keyframes heart-sway { 0%, 100% { transform: rotateX(-14deg) rotateY(-26deg); } 50% { transform: rotateX(-14deg) rotateY(26deg); } }
 @keyframes heart-in { from { transform: scale(0) rotate(-40deg); } 60% { transform: scale(1.25); } }
 @keyframes fall { to { transform: translateY(calc(100cqh + 30px)) rotate(540deg); } }
 @keyframes drain { from { width: 100%; } to { width: 0; } }
