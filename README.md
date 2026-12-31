@@ -118,11 +118,14 @@
 
 جوا الصناديق كروت موبات، من العادي للأسطوري. الكرت المكرر ما بروح عالفاضي، برفع مستوى اللي عندك. وبالترتيب بتشوف مين سابق من صحابك.
 
-<h2 id="run">شغّلها عندك</h2>
+<details id="run">
+<summary><b>شغّلها عندك</b> (للمبرمجين، اكبس لتفتح)</summary>
+
+<br>
 
 بدك [Node.js](https://nodejs.org) نسخة 22.12 أو أحدث.
 
-</div>
+<div dir="ltr">
 
 ```bash
 git clone https://github.com/ahmadessawii06/TripleAxe.git
@@ -131,19 +134,19 @@ npm install
 npm run dev
 ```
 
-<div dir="rtl">
+</div>
 
 افتح الرابط اللي بيطلعلك، واكبس **العب بدون حساب**. تقدمك بنحفظ على جهازك.
 
 **بدك حسابات وترتيب؟** اعمل قاعدة MongoDB، وحط رابطها بملف <code dir="ltr">.env.local</code> باسم `MONGODB_URI`. بعدها هالأمر بفحص الاتصال وبعطي كل لاعب كود تفعيل:
 
-</div>
+<div dir="ltr">
 
 ```bash
 npm run players
 ```
 
-<div dir="rtl">
+</div>
 
 > ملف <code dir="ltr">.env.local</code> بضل على جهازك. لا ترفعه ولا تبعته لحدا.
 
@@ -153,6 +156,8 @@ npm run players
 | `npm run build` | بجهّز نسخة النشر |
 | `npm run lint` | بفحص الكود |
 | `npm run players` | بجهّز اللاعبين وأكواد التفعيل |
+
+</details>
 
 </div>
 
