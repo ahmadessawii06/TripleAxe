@@ -287,7 +287,7 @@ export function CraftBoard({ level, seed, pay, onSolved, onMiss }) {
         </div>
         <div className="craft-items">
           {items.map((item) => (
-            <button key={item} className={`item${hand === item ? ' is-picked' : ''}`} aria-pressed={hand === item} onClick={() => { sfx('button'); setHand(item); }}>
+            <button key={item} className={`item${hand === item ? ' is-picked' : ''}${nameOf(item).length > 13 ? ' item-long' : ''}`} aria-pressed={hand === item} onClick={() => { sfx('button'); setHand(item); }}>
               <Art id={item} /><span>{nameOf(item)}</span>
             </button>
           ))}
