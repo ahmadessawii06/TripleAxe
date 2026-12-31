@@ -130,7 +130,7 @@ img, svg { display: block; flex: none; }
 
 /* المرحلة: لاعبك واقف جوا المكان وبيسألك، والأجوبة قدامه على الأرض */
 .level { background: var(--c); isolation: isolate; }
-.world-1 { --c: #a03a4a; }
+.world-1 { --c: #3d7a45; } .world-2 { --c: #b5813a; } .world-3 { --c: #a8662f; } .world-4 { --c: #2a7d55; } .world-5 { --c: #5a7040; } .world-6 { --c: #2468a8; } .world-7 { --c: #4f86ad; } .world-8 { --c: #5d6472; } .world-9 { --c: #1d5964; }
 /* الأرض بالرسمة عند 60% من طولها، وبتقعد تحت رجلين اللاعب */
 .level-bg { position: absolute; z-index: -1; left: 50%; top: calc(var(--ground) - 100cqh); height: 167cqh; width: max(100%, 77.2cqh); object-fit: cover; translate: -50% 0; transition: top .6s var(--out); }
 .level-body { position: relative; flex: 1; display: flex; flex-direction: column; gap: 14px; padding-bottom: calc(18px + env(safe-area-inset-bottom)); overflow: hidden auto; scrollbar-width: none; }
