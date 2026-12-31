@@ -66,6 +66,7 @@ export const KINDS = {
   code: { label: 'شيفرة الصندوق', color: '#c58a2a', icon: 'search' },
   recipe: { label: 'شو بطلع؟', color: '#b5793a', icon: 'grid' },
   zoom: { label: 'شو هاد البلوك؟', color: '#22b8a6', icon: 'eye' },
+  ears: { label: 'كل صوت لمين؟', color: '#b14dff', icon: 'sound' },
   boss: { label: 'الزعيم', color: '#ffc72e', icon: 'crown' },
 };
 
