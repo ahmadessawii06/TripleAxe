@@ -43,7 +43,7 @@ export function SettingsSheet({ player, offline, onSwitch, progress, dev, onDev,
         >
           {stuck ? 'لازم نت عشان تبدأ من جديد' : confirming ? 'أكيد؟ اكبس كمان مرة لمسح كل تقدمك' : 'ابدأ من المرحلة 1'}
         </button>
-        <button className="btn" onClick={onClose}>تمام</button>
+        <button className="btn" onClick={onClose}>سكّر</button>
       </section>
     </div>
   );
