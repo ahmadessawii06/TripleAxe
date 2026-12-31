@@ -103,10 +103,10 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
     return () => watch.disconnect();
   }, []);
 
-  const miss = (cost = 1) => {
+  const miss = (cost = 1, painful = misses === 2) => {
     sfx('wrong');
     buzz([60, 40, 60]);
-    hush.current = jeer() ?? hush.current;
+    hush.current = jeer(painful) ?? hush.current;
     setMisses((m) => m + 1);
     setFaults((f) => f + cost);
   };
@@ -153,7 +153,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
   // الزعيم: أي غلطة أو انتهاء الوقت بترجعك لأول سؤال
   const bossMiss = () => {
     if (busy) return;
-    miss();
+    miss(1, step > 0 && step === level.rounds.length - 1);
     setBusy(true);
     timer.current = setTimeout(() => {
       setStep(0);
