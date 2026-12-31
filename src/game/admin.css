@@ -1,0 +1,5 @@
+/* لوحة المراحل: لأحمد بس. الصعوبة لون واحد من الفاتح للغامق */
+.band-0 { background: #b79bec; color: var(--ink); }
+.band-1 { background: #9068d6; color: #fff; }
+.band-2 { background: #6a3cb5; color: #fff; }
+.band-3 { background: #3f1d7d; color: #fff; }
