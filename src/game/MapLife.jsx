@@ -49,3 +49,42 @@ export function Rain({ line, tiles }) {
   const top = Math.max(0, yOf(line) - tiles[0]);
   return <div className="map-rain" style={{ bottom: up(tiles[0]), height: tall(Math.min(top, tiles.length)) }}>{tiles.map((t) => <i key={t} style={{ bottom: tall(t - tiles[0]), height: tall(1) }} />)}</div>;
 }
+
+const PIECES = [[-30, -46, -80], [26, -58, 60], [-46, -12, 120], [44, -18, -140], [-18, 14, 40], [22, 12, -60]];
+
+// كل إشي عايش عالخريطة. بنرسم بس اللي قريب من الشاشة
+export function MapLife({ progress, line, night, tiles, near, read, onStory, onSecret, say }) {
+  const [shaken, setShaken] = useState({});
+
+  const search = ({ id, sound }) => {
+    setShaken((s) => ({ ...s, [id]: (s[id] ?? 0) + 1 }));
+    playSound(sound, { vol: 0.7 });
+    if (progress.opened.includes(id)) return;
+    sfx('gem');
+    onSecret(id);
+    say('لقيت سر! +15 زمردة', true);
+  };
+  const cold = () => say('متجمد! كمّل مراحل ليذوب الثلج');
+
+  return (
+    <>
+      {STORIES.filter(({ f }) => near(f)).map((story) => {
+        const open = story.f <= line + 0.5;
+        return (
+          <button key={story.id} className="map-sign" style={at(story)} aria-label={`لافتة القصة ${story.id}`} onClick={() => (open ? onStory(story) : cold())}>
+            {open && !read.includes(story.id) && <b>!</b>}
+          </button>
+        );
+      })}
+      {HIDDEN.filter(({ f, after }) => near(f) && line > after).map((secret) => (
+        <button key={secret.id} className="map-secret" style={at(secret)} aria-label={secret.name} onClick={() => search(secret)}>
+          {shaken[secret.id] && <span key={shaken[secret.id]} aria-hidden="true">{PIECES.map(([x, y]) => <i key={x} style={{ '--x': `${x}px`, '--y': `${y - 16}px` }} />)}</span>}
+        </button>
+      ))}
+      {FLIERS.filter(({ f }) => near(f) && f < line).map(({ x, y, f, color }) => (
+        <span key={f} className={night ? 'firefly' : 'butterfly'} style={{ ...at({ x, y }), '--wing': color, animationDelay: `${-f}s` }} aria-hidden="true"><i /><i /></span>
+      ))}
+      {tiles.map((t) => <img key={t} className="map-cloud" src="/game/cloud.png" alt="" style={{ bottom: up(t + 0.38), animationDelay: `${-13 - t * 23}s` }} />)}
+    </>
+  );
+}
