@@ -95,7 +95,7 @@ export const withHelp = (progress, level) => {
   return { ...progress, helped: { day: dayOf(new Date()), levels: { ...levels, [level]: (levels[level] ?? 0) + 1 } } };
 };
 
-// الحركات: اختيار اللاعب من الإعدادات، وإذا ما اختار بنمشي على إعداد جهازه
-export const wantsMotion = (progress) => progress.motion ?? !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// الحركات شغالة عند الكل، حتى لو الجهاز مطفيها (توفير البطارية بطفيها لحاله). اللي ما بده بيطفيها من الإعدادات
+export const wantsMotion = (progress) => progress.motion ?? true;
 
 export const freshProgress = (keep) => ({ ...FRESH, gift: keep.gift, name: keep.name, sound: keep.sound, vibrate: keep.vibrate, motion: keep.motion });
