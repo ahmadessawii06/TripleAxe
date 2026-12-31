@@ -1,4 +1,6 @@
 import { BANK_NAMES } from './bank';
+import { buildSeason } from './season';
+import { STASH } from './stash';
 import { WORLD2 } from './world2';
 
 // ===== الصور =====
@@ -248,10 +250,11 @@ const WORLD1 = [
     ],
   },
 ];
-export const LEVELS = [...WORLD1, ...WORLD2];
-export const WORLD_SIZE = 50;
-// كل عالم إله اسم ولون واحد لكل مراحله
-export const WORLDS = [{ name: 'عالم الغابة', color: '#4fae5b' }, { name: 'عالم النذر', color: '#e0713a' }];
+const HAND = 20; // أول 20 مرحلة مكتوبين بالإيد زي ما هم، وبعدهم الموسم بيتوزع (season.js)
+export const LEVELS = [...WORLD1.slice(0, HAND), ...buildSeason([...WORLD1.slice(HAND), ...WORLD2, ...STASH.filter(({ kind }) => !['boss', 'clips'].includes(kind))], HAND + 1, nameOf)];
+export const WORLD_SIZE = 100;
+// كل 100 مرحلة عالم. العالم للخريطة بس، والأسئلة من كل اللعبة
+export const WORLDS = ['السهول', 'الغابة', 'الصحرا', 'السافانا', 'الجنغل', 'المستنقع', 'البحر', 'جبال الثلج', 'الكهوف', 'الإنشنت سيتي'].map((name) => ({ name }));
 export const worldOf = (n) => Math.min(WORLDS.length, Math.ceil(n / WORLD_SIZE)) - 1;
 
 const WHO = { label: 'من أنا؟', color: '#9a4dff', icon: 'eye' };
