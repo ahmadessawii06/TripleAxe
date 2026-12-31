@@ -1,0 +1,24 @@
+/* الشريط */
+.reel-title { font-size: 26px; }
+.reel { --edge-c: #ffffff2e; position: relative; width: 100%; }
+.reel-window { position: relative; height: min(36cqh, 268px); overflow: hidden; background: #050d15a6; box-shadow: inset 0 2px 0 var(--edge-c), inset 0 -2px 0 var(--edge-c); }
+.reel-window::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, #0a1826 0, #0a182600 26% 74%, #0a1826); pointer-events: none; }
+.reel-window > div { position: absolute; top: 14px; bottom: 14px; left: 50%; display: flex; gap: 10px; will-change: transform; }
+.reel-tile { --c: #7fa58a; position: relative; flex: none; display: grid; grid-template-rows: minmax(0, 1fr) auto; width: min(47cqw, 190px); padding: 8px 8px 11px; border-radius: 16px; background: linear-gradient(#1b2e3f, color-mix(in srgb, var(--c) 62%, #14202c)); box-shadow: inset 0 -5px 0 var(--c); font-weight: 700; }
+.reel-tile .card-art { width: 100%; height: 100%; background: none; }
+.reel-tile small { padding-bottom: 4px; font-size: 18px; line-height: 1.4; }
+.reel-rare { --c: #3f9bf2; }
+.reel-legend { --c: #ffb92e; }
+.reel-ice { --c: #c9f3ff; }
+.reel-secret { display: grid; place-items: center; font-size: 96px; line-height: 1; color: #fff; text-shadow: 0 0 18px #9fe6ff, 0 0 4px #fff; }
+.reel-stopped .reel-tile { opacity: .28; transition: opacity .3s; }
+.reel-stopped .reel-won { z-index: 3; opacity: 1; box-shadow: inset 0 -5px 0 var(--c), 0 0 0 3px #fff, 0 0 34px var(--c); animation: won .45s var(--out); }
+.land-legend { --edge-c: #ffb92e; }
+.land-ice { --edge-c: #c9f3ff; }
+.reel-line { position: absolute; z-index: 5; top: -10px; bottom: -10px; left: calc(50% - 1.5px); width: 3px; background: var(--sun); box-shadow: 0 0 10px #ffc531; }
+.reel-stopped .reel-line { opacity: 0; transition: opacity .25s; }
+.reel-line::before, .reel-line::after { content: ''; position: absolute; left: -8px; border: 9.5px solid #0000; }
+.reel-line::before { top: -4px; border-top-color: var(--sun); }
+.reel-line::after { bottom: -4px; border-bottom-color: var(--sun); }
+
+@keyframes won { 40% { transform: scale(1.09); } }
