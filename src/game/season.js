@@ -201,3 +201,18 @@ const match = (n, i) => {
 };
 // كل غرض مرة وحدة، وما في اثنين ممكن يوقّعوا نفس الغرض
 const unique = (pairs) => pairs.filter(([id, drop], i) => pairs.findIndex((p) => p[1] === drop) === i && !Object.values(ALSO).some((list) => list.includes(id)));
+
+// ===== الزعيم: أسئلة من كل اللعبة =====
+const BOSSES = ['m:warden', 'm:wither', 'm:ravager', 'm:elder_guardian', 'm:evoker', 'm:piglin_brute', 'm:breeze', 'm:creaking', 'm:hoglin', 'm:witch', 'm:ghast', 'm:blaze', 'm:enderman', 'm:wither_skeleton', 'm:phantom', 'm:vindicator'];
+function bossRounds(faces) {
+  const asked = [
+    TRIVIA, NUMBERS.map(({ q, answer, art }, i) => ({ q, art: [art], options: guesses(answer, i) })),
+    droppers.map((mob, i) => { const { q, art, options } = dropQ(mob, i + 3); return { q, art, options: options.map(mobName) }; }),
+    MOBS.filter(({ id, home }) => home && !mobName(id).includes(home)).map(homeQ),
+    mix(countQs, 4).map(({ q, answer, art }, i) => ({ q, art, options: guesses(answer, i) })),
+    faces.map((face, i) => ({ q: 'شو هاد البلوك؟', ...zoomOf(face, i + 500) })),
+    fixed.map(({ id, hp }, i) => ({ q: `كم نقطة صحة عند ${mobName(id)}؟`, art: [id], options: guesses(hp, i) })),
+  ].map((list, i) => mix(list, i + 21));
+  // دور دور من كل نوع، ولما تخلص قائمة بترجع من أولها
+  return (at) => { const list = asked[at % asked.length]; return list[Math.floor(at / asked.length) % list.length]; };
+}
