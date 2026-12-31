@@ -5,6 +5,7 @@ import { BridgeBoard, CatchBoard, MineBoard, OddBoard, PeekBoard, PuzzleBoard, S
 import { Clip } from './Clip';
 import { DevBar } from './DevBar';
 import { HelpSlot } from './helpSlot';
+import { jeer, loadJeers } from './jeers';
 import { LetterBoard } from './LetterBoard';
 import { Scene } from './Scene';
 import { Confetti, WinChest, WinPanel, WinStars } from './WinPanel';
@@ -71,6 +72,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
   const [arrived, setArrived] = useState(() => Boolean(filmOf(level.steps?.[0] ?? level))); // السؤال بطلع لما يوصل اللاعب مكانه
   const [helpSlot, setHelpSlot] = useState(null);
   const timer = useRef();
+  const hush = useRef(null); // بسكّت المزحة
 
   // لو تعلّق الرسم لأي سبب، السؤال بطلع لحاله
   useEffect(() => {
@@ -79,10 +81,12 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
   }, []);
 
   useEffect(() => {
+    loadJeers();
     ['meme-siu', 'meme-wawa'].forEach(loadSound);
   }, []);
 
   useEffect(() => () => {
+    hush.current?.();
     clearTimeout(timer.current);
     stopClip();
   }, []);
@@ -102,6 +106,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
   const miss = (cost = 1) => {
     sfx('wrong');
     buzz([60, 40, 60]);
+    hush.current = jeer() ?? hush.current;
     setMisses((m) => m + 1);
     setFaults((f) => f + cost);
   };
@@ -119,6 +124,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
 
   const win = () => {
     stopClip();
+    hush.current?.();
     sfx('correct');
     buzz(40);
     setBusy(true);
