@@ -1,0 +1,28 @@
+/* مجسم الصندوق: كل بكسل بالنسيج = --u، والحجر 0 تحت بالنص */
+.crate { --size: calc(var(--w) * var(--u)); position: relative; display: block; flex: none; width: calc(var(--size) * 1.42); height: calc(var(--size) * 1.55); perspective: 1400px; }
+.crate-turn, .crate-lid { position: absolute; display: block; transform-style: preserve-3d; }
+.crate-turn { left: calc(50% - var(--size) / 2); bottom: calc(var(--size) * .24); width: var(--size); height: 0; transform: rotateX(-27deg) rotateY(36deg); }
+.crate-turn i { position: absolute; left: 0; display: block; width: var(--size); background-image: var(--skin); background-size: calc(64 * var(--u)) auto; image-rendering: pixelated; backface-visibility: hidden; }
+.crate .base { bottom: 0; height: calc(var(--base) * var(--u)); background-position: calc(-16 * var(--u)) calc(-32 * var(--u)); }
+.crate .lid { bottom: 0; height: calc(var(--lid) * var(--u)); background-position: calc(-16 * var(--u)) calc(-16 * var(--u)); }
+.crate .base.front { background-position: 0 calc(-32 * var(--u)); }
+.crate .lid.front { background-position: 0 calc(-16 * var(--u)); }
+.crate .front { transform: translateZ(calc(var(--size) / 2)); }
+.crate .back { transform: rotateY(180deg) translateZ(calc(var(--size) / 2)); }
+.crate .left { transform: rotateY(-90deg) translateZ(calc(var(--size) / 2)); filter: brightness(.68); }
+.crate .right { transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); filter: brightness(.68); }
+.crate .floor, .crate .roof, .crate .under, .crate .glow { height: var(--size); }
+.crate .floor { bottom: 0; background-position: calc(-32 * var(--u)) 0; transform: translateY(calc(var(--size) / 2 - (var(--base) - .3) * var(--u))) rotateX(90deg); }
+.crate .roof { bottom: 0; background-position: 0 0; transform: translateY(calc(var(--size) / 2 - var(--lid) * var(--u))) rotateX(90deg); filter: brightness(1.18); }
+.crate .under { bottom: 0; background-position: calc(-16 * var(--u)) 0; transform: translateY(calc(var(--size) / 2)) rotateX(-90deg); }
+.crate .glow { bottom: 0; background: radial-gradient(#fff, var(--light) 62%); transform: translateY(calc(var(--size) / 2 - (var(--base) - .2) * var(--u))) rotateX(90deg) scale(.84); opacity: 0; }
+.crate .latch { bottom: calc(-2 * var(--u)); left: calc(50% - var(--u)); width: calc(2 * var(--u)); height: calc(4 * var(--u)); background-position: calc(-48 * var(--u)) 0; transform: translateZ(calc(var(--size) / 2 + var(--u))); }
+.crate-lid { left: 0; bottom: calc((var(--base) - 1) * var(--u)); width: var(--size); height: 0; transform-origin: 50% 100% calc(var(--size) / -2); }
+.crate-g .crate-lid { bottom: calc(4 * var(--u)); transform-origin: 50% 50% 0; transform: scale3d(1.012, 1, 1.012); }
+.crate-n { --light: #ffd766; }
+.crate-g { --light: #c8ff6b; }
+.crate-e { --light: #5fffc4; }
+/* بدون هاي بتبين خطوط بيضا بين الغطا والقاعدة */
+.crate-g:not(.crate-open) .base { background-color: #4b8b12; }
+.crate-n i { filter: brightness(1.12); }
+
