@@ -114,7 +114,7 @@ const WORLD1 = [
     statements: [
       { text: 'النوم بسرير بالنذر بعمل انفجار', answer: true, art: ['m:portal'] },
       { text: 'المي بتنحط عادي بالنذر من السطل', answer: false, art: ['i:water_bucket'] },
-      { text: 'خنزير ضربه برق بصير بيجلن زومبي', answer: true, art: ['m:pig', 'm:zpiglin'] },
+      { text: 'خنزير ضربه برق بصير زومبي بيجلن', answer: true, art: ['m:pig', 'm:zpiglin'] },
     ],
   },
   { kind: 'letters', badge: 'sound', bg: 'cave', clip: 'spider', q: 'صوت مين هاد؟', answer: 'عنكبوت', solvedArt: ['m:spider'] },
