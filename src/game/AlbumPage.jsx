@@ -9,6 +9,7 @@ import { CARDS, CHESTS, CHEST_EVERY, DRAGON, DRAGON_CARD, ENDER_EVERY, ICE, ICE_
 import { nameOfHero } from './heroes';
 import { nameOf } from './levels';
 import { playSound, sfx, voiceOf } from './sfx';
+import { helpsToday } from './progress';
 import { usePlayers } from './usePlayers';
 
 // أرقام بعيدة، عشان التجربة ما تحرق محتوى الصناديق الحقيقية
@@ -82,7 +83,7 @@ export function AlbumPage({ player, epoch, progress, dev, onOpenChest, onShow, o
   const real = albumOf(owner, progress);
   const album = dev ? demoOf(real) : real;
   const waiting = dev ? DEMO : waitingChests(progress);
-  const gold = nearestShulker(progress);
+  const gold = nearestShulker(progress, helpsToday(progress));
   const left = CHEST_EVERY - ((progress.level - 1) % CHEST_EVERY);
   const [open, setOpen] = useState(null);
   const voice = useRef(null);
