@@ -107,7 +107,7 @@ const WORLD1 = [
   { kind: 'letters', bg: 'ocean', zoom: 't:sponge', q: 'هاد البلوك بشفط المي، شو اسمه؟', answer: 'اسفنج', solvedArt: ['b:sponge'], why: 'بتلاقيه بمعابد المحيط' },
   { kind: 'multi', bg: 'end', art: ['i:ender_eye'], q: 'شو بنحتاج عشان نصنع عين الإندر؟', right: ['i:ender_pearl', 'i:blaze_powder'], wrong: ['i:ghast_tear', 'i:glowstone_dust', 'i:slime_ball', 'i:emerald'] },
 
-  { kind: 'choice', bg: 'end', art: ['i:elytra'], q: 'وين بتلاقي الإليترا؟', options: ['سفينة مدينة الإند', 'المدينة القديمة', 'قلعة النذر', 'معبد الغابة'] },
+  { kind: 'choice', bg: 'end', art: ['i:elytra'], q: 'وين بتلاقي الإليترا؟', options: ['إند شيب', 'إنشنت سيتي', 'نذر فورترس', 'جنغل تمبل'] },
   { kind: 'craft', bg: 'smithy', art: ['b:piston'], q: 'اصنع البيستون', grid: [PLANK, PLANK, PLANK, COBBLE, 'i:iron_ingot', COBBLE, COBBLE, 'i:redstone', COBBLE], extra: ['i:slime_ball', 'i:gold_ingot'] },
   {
     kind: 'truth', bg: 'nether', q: '3 ورا بعض بدون غلط',
