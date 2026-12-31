@@ -20,3 +20,24 @@
 .map-rain i { position: absolute; inset-inline: 0; background: #16324a1f; }
 .map-rain i::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='%23dff1ff' fill-opacity='.75'%3E%3Cpath d='M18 10h2v22h-2zM70 40h2v18h-2zM120 14h2v24h-2zM44 90h2v22h-2zM98 104h2v20h-2zM146 86h2v22h-2zM8 128h2v18h-2z'/%3E%3C/svg%3E"); animation: fall .5s linear infinite; }
 @keyframes fall { from { transform: translateY(0); } to { transform: translateY(160px); } }
+
+/* أزرار المراحل: أبيض خالصة، أصفر الحالية، أحمر بوس، بنفسجي صعبة. المقفلة رقم على حجرها */
+.node { position: absolute; z-index: 1; width: 58px; height: 50px; margin: -28px -29px; font: 800 24px/1 var(--block); }
+.node-side, .node-face { border-radius: 15px; }
+.node-side { position: absolute; inset: 7px 0 -7px; background: #7d98ab; }
+.node-face { position: absolute; inset: 0; display: grid; place-items: center; background: var(--card); }
+.node-locked .node-side { display: none; }
+.node-locked .node-face { background: none; color: #4e3f2c; font-size: 24px; }
+.map-night .node-locked .node-face { color: #fff; }
+.node-now { z-index: 3; width: 74px; height: 64px; margin: -36px -37px; font-size: 32px; animation: nod 1.5s ease-in-out infinite; }
+.node-now .node-face { background: var(--sun); }
+.node-now .node-side { background: var(--sun-edge); }
+.node-boss .node-face { background: #d9453f; color: #fff; }
+.node-boss .node-side { display: block; background: #8d2422; }
+.node-boss.node-locked .node-face { background: #a9615c; color: #fff; }
+.node-hard:not(.node-now) .node-face { background: #7a48cc; color: #fff; }
+.node-hard:not(.node-now) .node-side { display: block; background: #4c2a8a; }
+.node-hard.node-locked .node-face { background: #8a7bb8; }
+.node-hard.node-locked .node-side { background: #5d5088; }
+.node .stars { position: absolute; bottom: -13px; left: 50%; translate: -50%; gap: 2px; padding: 3px 5px; border-radius: 8px; background: var(--ink); }
+.node .stars { display: flex; }
