@@ -37,3 +37,10 @@
 .sort-bins .sort-0 { background: var(--leaf); box-shadow: inset 0 -7px 0 var(--leaf-edge); }
 .sort-bins .sort-1 { background: #7a48cc; box-shadow: inset 0 -7px 0 #54309a; }
 @keyframes sort-in { from { transform: translateY(-26px) scale(.85); opacity: 0; } }
+
+/* البرج */
+.tower, .range { position: relative; display: block; width: 100%; height: 46cqh; border-radius: 18px; background: url(/art/bg-snow.webp) 50% 40% / cover; overflow: hidden; touch-action: manipulation; }
+.tower-stack { position: absolute; inset: 0; transition: translate .25s var(--out); }
+.tower i { position: absolute; height: 11%; translate: -50% 0; background-size: auto 100%; background-position: 50% 0; image-rendering: pixelated; box-shadow: inset 0 3px 0 #ffffff40, inset 0 -4px 0 #0b1c2b45, 0 2px 6px #0b1c2b40; }
+.tower i:first-child { border-radius: 0; }
+.tower-good { color: var(--leaf); font-weight: 800; animation: jump .4s; }
