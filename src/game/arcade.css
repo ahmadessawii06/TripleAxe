@@ -44,3 +44,13 @@
 .tower i { position: absolute; height: 11%; translate: -50% 0; background-size: auto 100%; background-position: 50% 0; image-rendering: pixelated; box-shadow: inset 0 3px 0 #ffffff40, inset 0 -4px 0 #0b1c2b45, 0 2px 6px #0b1c2b40; }
 .tower i:first-child { border-radius: 0; }
 .tower-good { color: var(--leaf); font-weight: 800; animation: jump .4s; }
+
+/* القوس */
+.range { background-image: url(/art/bg-desert.webp); }
+.range-target { position: absolute; top: 6%; left: 50%; width: 21%; translate: -50% 0; }
+.range-target img { width: 100%; animation: bump .2s; }
+.range-target img[data-hit] { animation: jump .4s; filter: drop-shadow(0 0 12px var(--sun)); }
+.range-arrow { position: absolute; left: 50%; bottom: 12%; width: 52px; translate: -50% 0; rotate: -45deg; image-rendering: pixelated; }
+.range-bow { position: absolute; left: 50%; bottom: 0; width: 92px; translate: -50% 0; rotate: -45deg; image-rendering: pixelated; }
+.quiver { display: flex; align-items: center; justify-content: flex-end; gap: 6px; font: 800 28px/1 var(--block) !important; }
+.quiver img { width: 26px; image-rendering: pixelated; }
