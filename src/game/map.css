@@ -74,3 +74,8 @@
 /* خيال الغيوم على الأرض */
 .map-cloud { position: absolute; right: 100%; width: 62%; height: auto; image-rendering: pixelated; filter: brightness(0); opacity: .15; pointer-events: none; animation: drift 75s linear infinite; }
 @keyframes drift { to { transform: translateX(265%); } }
+/* خيال التنين بمر كل شوي */
+.map-dragon { position: absolute; z-index: 6; left: 0; top: 22%; width: 88%; filter: brightness(0); opacity: 0; pointer-events: none; animation: dragon-pass 45s 5s linear infinite; }
+@keyframes dragon-pass { 0% { opacity: .24; transform: translate(125%, -70%); } 9% { opacity: .24; transform: translate(-125%, 60%); } 9.1%, 100% { opacity: 0; transform: translate(-125%, 60%); } }
+[data-motion='less'] :is(.map-cloud, .map-dragon, .butterfly, .map-rain) { display: none; }
+[data-motion='less'] .map-melt { transition: none; }
