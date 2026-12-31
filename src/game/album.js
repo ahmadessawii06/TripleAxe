@@ -77,5 +77,14 @@ export const CARDS = [
   ['m:armadillo', 'rare', 'بلف حاله إذا خاف، والعناكب بتهرب منه'],
   ['m:skeleton_horse', 'rare', 'بطلع من فخ مع الصاعقة'],
   ['m:copper_golem', 'rare', 'برتّبلك الأغراض بالصناديق'],
+  ['m:iron_golem', 'legend', 'بحمي القرويين، وبعطي ولادهم وردة'],
+  ['m:allay', 'legend', 'بتعطيه غرض، وبروح يلمّلك زيه'],
+  ['m:axolotl', 'legend', 'الأزرق منه بطلع مرة من كل 1200'],
+  ['m:piglin_brute', 'legend', 'حتى الذهب ما بهدّيه، بهاجمك على طول'],
+  ['m:elder_guardian', 'legend', 'بلعنك وبصير تكسيرك بطيء'],
+  ['m:sniffer', 'legend', 'كان منقرض، وبيضته بتلاقيها تحت البحر'],
+  ['m:breeze', 'legend', 'بنط وبرمي عليك كرات هوا'],
+  ['m:creaking', 'legend', 'ما بتحرك طول ما إنت بتطلع عليه'],
+  ['m:happy_ghast', 'legend', 'بتركبوه 4 سوا وبطير فيكم'],
 ];
 export const cardsAt = (level) => Math.min(CARDS.length, Math.floor((level - 1) / CARD_EVERY));
