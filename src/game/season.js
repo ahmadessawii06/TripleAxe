@@ -169,3 +169,6 @@ const MEMORY = [MOBS.map(({ id }) => id), STUFF, SOUNDS.map(([, , art]) => art).
 const memory = (n, i, hard) => ({ kind: 'memory', hard, bg: bgOf(i + 41), art: ['i:ender_eye'], q: 'لاقي كل زوجين', cards: pick([...new Set(MEMORY[i % MEMORY.length])].filter(nameOf), hard ? 10 : 8, i + 3) });
 const letters = 'أإآ';
 const words = (n, i, hard) => ({ kind: 'words', hard, bg: bgOf(i + 51), art: ['i:book'], q: 'لاقي أسماء الصور بين الحروف', words: pick(WORDS.filter(([word]) => ![...letters].some((c) => word.includes(c)) && word.length < 7), 4, i + 6) });
+const redstone = (n, i) => ({ kind: 'redstone', hard: true, bg: ['smithy', 'cave', 'deepdark'][i % 3], art: ['i:redstone'], q: ['لفّ القطع ووصّل الكهربا لكل اللمبات', 'اللمبات طافية! رجّعلهم الكهربا', 'الشبكة خربانة، صلّحها قبل ما يخلص الوقت'][i % 3], size: range(n, 5, 7), seconds: range(n, 60, 95) });
+const code = (n, i) => ({ kind: 'code', hard: true, bg: ['cave', 'library', 'nether'][i % 3], art: ['b:chest'], q: ['الصندوق مقفول بشيفرة! 4 خامات بدون تكرار', 'صندوق ثاني، وشيفرة جديدة', 'افتح الصندوق قبل ما يخلصوا المحاولات'][i % 3], length: 4 });
+const simon = (n, i, hard) => ({ kind: 'simon', hard, bg: 'smithy', art: ['b:note_block'], q: 'كرّر لحن النوت بلوك', length: hard ? 8 : 6 + (i % 2) });
