@@ -40,6 +40,7 @@ function mix(a, b, k) {
 // حركة بنص وضعيتها الطبيعية: بتدخل وبتطلع بنعومة
 const during = (d, pose, inn = 0.4, out = 0.45, more) => [d, (t) => { const to = pose(t); return { ...mix(breathe(t), to, hold(t, d, inn, out)), turn: to.turn ?? 0 }; }, 1, more];
 
+const WAWA = 4.6; // على طول صوت ميسي
 const MIDDLE = -11; // نص الشاشة بالنسبة لمكانه
 export const MOVES = {
   idle: [0, breathe],
@@ -205,6 +206,13 @@ export const MOVES = {
     const dip = bump(t, 0, 0.45);
     return { ...mix(breathe(t), { ra: [0.35, 0, 0.75], la: [0.35, 0, -0.75], re: 0, le: 0, rl: [0, 0, 0.32], ll: [0, 0, -0.32], y: -0.6, pitch: -0.12, head: [-0.25, 0, 0], wings: 1 }, pose), ...(t < 1.05 ? { ...crouch(0.6 * dip), ra: [-2.6 * sin(a * PI), 0, 0.2], la: [-2.6 * sin(a * PI), 0, -0.2] } : {}), h: sin(a * PI) * 13, turn: ease(a) * PI * 2 };
   }, 1, { fx: [[1.1, 'dust', 10]], sound: [[0.95, 'meme-siu']] }],
+  // ميسي: إيديه ورا دانه، وبعدين بأشّر للسما
+  messi: during(WAWA, (t) => {
+    const up = ease((t - 2.75) / 0.35);
+    const ears = { ra: [0, -1.35, 1.65], la: [0, 1.35, -1.65], re: -2.25, le: -2.25, yaw: sin(t * 2.4) * 0.35, head: [0.02, sin(t * 2.4) * 0.15, 0], rl: [0, 0, 0.12], ll: [0, 0, -0.12], wings: 0.8 };
+    const sky = { ra: [0, 0, 2.6], la: [0, 0, -2.6], re: -0.08, le: -0.08, head: [-0.5, 0, 0], pitch: -0.08, rl: [0, 0, 0.12], ll: [0, 0, -0.12], wings: 1 };
+    return mix(ears, sky, up);
+  }, 0.3, 0.4, { fx: [[2.95, 'spark', 16]], sound: [[0.1, 'meme-wawa']] }),
 
   // ===== تعابير =====
   clap: during(2.6, (t) => { const s = Math.abs(sin(t * 10)); return { ra: [-1.15, 0.1 + s * 0.5, 0], la: [-1.15, -0.1 - s * 0.5, 0], re: -0.6, le: -0.6, head: [-0.05, 0, sin(t * 5) * 0.08], h: s * 0.6 }; }, 0.2, 0.3),
@@ -278,7 +286,7 @@ export const SETS = {
   idle: ['sit', 'sit-cross', 'sit-think', 'lie-back', 'sleep', 'think', 'look', 'tap', 'stretch', 'wave', 'dig', 'point', 'float', 'fly', 'hover', 'show', 'moonwalk', 'backflip', 'pushup', 'situp', 'jacks', 'handstand', 'karate', 'boxing', 'guitar', 'robot', 'zombie', 'sneeze', 'shiver', 'salute', 'shrug', 'floss'],
   water: ['swim', 'sit', 'float', 'swim', 'look', 'lie-back', 'wave', 'think'],
   sad: ['shake', 'facepalm', 'slump', 'cry', 'stomp', 'faint', 'shrug'],
-  happy: ['cheer', 'spin', 'dance', 'pump', 'backflip', 'fly', 'show', 'floss', 'griddy', 'gallop', 'lasso', 'dab', 'siu', 'headspin', 'windmill', 'worm', 'guitar', 'copter', 'clap', 'laugh', 'bow', 'robot', 'moonwalk', 'handstand'],
+  happy: ['cheer', 'spin', 'dance', 'pump', 'backflip', 'fly', 'show', 'floss', 'griddy', 'gallop', 'lasso', 'dab', 'siu', 'messi', 'headspin', 'windmill', 'worm', 'guitar', 'copter', 'clap', 'laugh', 'bow', 'robot', 'moonwalk', 'handstand'],
 };
 // كيس مخلوط لكل مجموعة: ما في حركة بتنعاد قبل ما يخلصوا كلهم، ومحفوظ حتى لو تسكرت الصفحة
 const SAVE = 'tripleaxe-moves';

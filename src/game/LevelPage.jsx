@@ -79,7 +79,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
   }, []);
 
   useEffect(() => {
-    ['meme-siu'].forEach(loadSound);
+    ['meme-siu', 'meme-wawa'].forEach(loadSound);
   }, []);
 
   useEffect(() => () => {
