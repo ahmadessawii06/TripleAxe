@@ -205,3 +205,64 @@ export function RedstoneBoard({ level, seed, onSolved, onFault }) {
     </>
   );
 }
+
+// ===== شيفرة الصندوق: خمّن ترتيب الخامات. أخضر = بمكانه، أصفر = موجود بس مكانه غلط =====
+const ORES = ['i:diamond', 'i:emerald', 'i:redstone', 'i:lapis_lazuli', 'i:gold_ingot', 'i:coal'];
+const TRIES = 8;
+const FREE = 6; // لحد المحاولة السادسة معك 3 قلوب
+export function CodeBoard({ level, seed, onSolved, onMiss, onFault }) {
+  const [attempt, setAttempt] = useState(0);
+  const [pick, setPick] = useState([]);
+  const [tries, setTries] = useState([]);
+  const [open, setOpen] = useState(false);
+  const code = shuffle(ORES, seed + attempt * 23 + 5).slice(0, level.length);
+
+  const add = (ore) => {
+    if (open || pick.length === level.length || pick.includes(ore)) return;
+    sfx('letter', pick.length);
+    setPick([...pick, ore]);
+  };
+  const drop = (ore) => {
+    sfx('remove');
+    setPick(pick.filter((o) => o !== ore));
+  };
+  const check = () => {
+    const right = pick.filter((ore, i) => code[i] === ore).length;
+    const near = pick.filter((ore) => code.includes(ore)).length - right;
+    const next = [...tries, { pick, right, near }];
+    setTries(next);
+    if (right === level.length) {
+      setOpen(true);
+      onSolved();
+      return;
+    }
+    setPick([]);
+    if (next.length === TRIES) {
+      onMiss();
+      setTries([]);
+      setAttempt(attempt + 1);
+      return;
+    }
+    if (next.length >= FREE) onFault();
+    sfx(right ? 'good' : 'flip');
+  };
+
+  return (
+    <>
+      <div className="code-log">
+        {tries.length === 0 && <p>{attempt ? 'الشيفرة تغيّرت! جرّب من جديد' : <><i className="peg" /> بمكانه الصح<i className="peg peg-near" /> موجود بس مكانه غلط</>}</p>}
+        {tries.map((row, i) => (
+          <span key={i}>
+            {row.pick.map((ore) => <img key={ore} src={artSrc(ore)} alt={nameOf(ore)} />)}
+            <em role="img" aria-label={`${row.right} بمكانهم، ${row.near} مكانهم غلط`}>{Array.from({ length: level.length }, (_, k) => <i key={k} className={`peg${k < row.right ? '' : k < row.right + row.near ? ' peg-near' : ' peg-none'}`} />)}</em>
+          </span>
+        ))}
+      </div>
+      <div className="code-pick">
+        {Array.from({ length: level.length }, (_, i) => <button key={i} disabled={!pick[i] || open} aria-label={pick[i] ? `شيل ${nameOf(pick[i])}` : `خانة ${i + 1}`} onClick={() => drop(pick[i])}>{(pick[i] || open) && <img src={artSrc(open ? code[i] : pick[i])} alt="" />}</button>)}
+      </div>
+      <div className="code-ores">{ORES.map((ore) => <button key={ore} className="item" disabled={pick.includes(ore)} aria-label={nameOf(ore)} onClick={() => add(ore)}><img src={artSrc(ore)} alt="" /></button>)}</div>
+      <button className="btn" disabled={pick.length < level.length || open} onClick={check}>{pick.length < level.length ? `ضايل ${TRIES - tries.length} محاولات` : 'جرّب الشيفرة'}</button>
+    </>
+  );
+}
