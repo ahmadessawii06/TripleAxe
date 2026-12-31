@@ -216,3 +216,11 @@ function bossRounds(faces) {
   // دور دور من كل نوع، ولما تخلص قائمة بترجع من أولها
   return (at) => { const list = asked[at % asked.length]; return list[Math.floor(at / asked.length) % list.length]; };
 }
+
+// ===== التوزيع =====
+const [HARD_FROM, HARD_TO] = [0.12, 0.55]; // نسبة المراحل الصعبة كثير: أول الموسم وآخره
+const LEAN = {
+  zoom: 0.6, sound: 0.6, choice: 0.75, recipe: 0.6, who: 0.3, peek: 0.5, truth: 0.7, match: 0.7, letters: 0.6, mine: 0.6, catch: 0.5, bridge: 0.4,
+  craft: -0.2, number: -0.4, multi: -0.5, zooms: -0.6, sounds: -0.6, ears: -0.4, puzzle: -0.3, words: -0.4, memory: -0.4, versus: -0.4, count: -0.5, sort: -0.6, tower: -0.6,
+  order: -0.7, odd: -0.7, tubes: -0.7, bow: -0.7, simon: -0.7, liar: -0.7,
+};
