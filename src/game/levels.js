@@ -69,6 +69,7 @@ export const KINDS = {
   ears: { label: 'كل صوت لمين؟', color: '#b14dff', icon: 'sound' },
   count: { label: 'كم واحد شفت؟', color: '#ff9a2e', icon: 'eye' },
   sort: { label: 'الفرز السريع', color: '#7a48cc', icon: 'order' },
+  tower: { label: 'ابنِ البرج', color: '#3f9dff', icon: 'grid' },
   boss: { label: 'الزعيم', color: '#ffc72e', icon: 'crown' },
 };
 
