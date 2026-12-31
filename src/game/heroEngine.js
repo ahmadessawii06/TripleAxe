@@ -102,7 +102,7 @@ function meshOf({ slim, plain, feathers, ball, cosmetics }) {
     add('skin', () => [-0.12, 0.12].forEach((z) => wingSkin(data, ART.wing, z)));
     add('edge', () => [-0.2, 0.2].forEach((z) => wingSkin(data, ART.glow, z)));
     add('tnt', () => [[-0.5, 1, 0, 0], [-0.5, 0, 0, 1], [0.5, 1, 1, 0], [0.5, 1, 1, 0], [-0.5, 0, 0, 1], [0.5, 0, 1, 1]].forEach(([x, y, u, v]) => data.push(x, y, 0, u, v, 0, 0, 1)));
-    for (const [kind, { parts }] of Object.entries(MATES)) parts.forEach(([, , boxes], i) => add(`${kind}:${i}`, () => boxes.forEach((b) => solid(box, data, b))));
+    for (const [kind, { parts }] of Object.entries(MATES)) parts.forEach(([, , boxes], i) => add(`${kind}:${i}`, () => boxes.forEach((b) => (typeof b === 'function' ? b(box, data) : solid(box, data, b)))));
   }
   return [new Float32Array(data), ranges];
 }
@@ -167,6 +167,7 @@ export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics
     return texture;
   };
   let ready = false;
+  let mobArt = null;
   let dead = false;
   const image = new Image();
   image.onload = () => {
@@ -178,9 +179,22 @@ export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics
     sheet.getContext('2d').drawImage(image, 0, 0);
     skinArt = upload(sheet, gl.NEAREST, gl.NEAREST);
     if (cosmetics || feathers) gearArt = upload(paintGear(), gl.NEAREST, gl.NEAREST);
+    // صور الموبات لازم تكون جاهزة قبل الدخلة
+    if (!cosmetics || still) begin();
+    else if (mobs.complete) start3d();
+    else mobs.onload = mobs.onerror = start3d;
+  };
+  const begin = () => {
     ready = true;
     if (still) draw(0);
   };
+  const mobs = new Image();
+  const start3d = () => {
+    if (dead) return;
+    if (mobs.naturalWidth) mobArt = upload(mobs, gl.NEAREST, gl.NEAREST);
+    begin();
+  };
+  if (cosmetics && !still) mobs.src = '/game/mobs.png';
   image.src = src;
 
   const now = structuredClone(REST);
@@ -336,16 +350,19 @@ export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics
       gl.bindTexture(gl.TEXTURE_2D, tntArt);
       paint(mul(move(mate.x - now.x, mate.y - now.h, mate.z), size(g * 19.7, g * 21.8, 1)), from, count);
     }
-    const { parts, long } = MATES[kind];
-    gl.bindTexture(gl.TEXTURE_2D, gearArt);
-    parts.forEach(([role, [x, y, z]], i) => {
+    const { parts, long, mob, wing } = MATES[kind];
+    if (mob && !mobArt) return;
+    gl.bindTexture(gl.TEXTURE_2D, mob ? mobArt : gearArt);
+    const flap = sin(step * 0.75) * 0.55 + 0.25;
+    const lag = sin(step * 0.75 - 0.9) * 0.6;
+    parts.forEach(([role, [x, y, z], , n], i) => {
       const turn = {
         wheel: () => rotX(step * 2),
         oarR: () => mul(rotZ(-0.6), rotX(sin(step) * 0.6)),
         oarL: () => mul(rotZ(0.6), rotX(sin(step) * 0.6)),
       }[role]?.() ?? null;
       const [, from, count] = ranges.find(([name]) => name === `${kind}:${i}`);
-      gl.uniform4f(uU, 0, 0, 0, role === 'swirl' ? 3 : 0);
+      gl.uniform4f(uU, 0, 0, 0, role === 'swirl' || role === 'eyes' ? 3 : 0);
       const held = mul(base, move(x, y, z));
       paint(turn ? mul(held, turn) : held, from, count);
     });
