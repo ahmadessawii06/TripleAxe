@@ -6,6 +6,7 @@
 .chest-box .btn { min-height: 50px; font-size: 19px; }
 .chest-ready { background: #ffe9ae; }
 .chest-hint { min-height: 44px; padding: 0; color: #1d6fb8; font-size: 15px; font-weight: 600; line-height: 1.35; text-align: start; }
+.chest-odds { position: absolute; top: 2px; left: 2px; display: grid; place-items: center; width: 44px; height: 44px; color: var(--soft); }
 .album-title { display: flex; align-items: baseline; justify-content: space-between; margin: 20px 4px 9px; color: #fff; font-size: 24px; line-height: 1.3; text-shadow: 0 2px 0 var(--ink); }
 .album-title small { font-size: 15px; font-weight: 600; }
 .album-done { margin-top: 14px; padding: 12px; border-radius: 16px; background: var(--sun); font-weight: 700; text-align: center; }
@@ -58,6 +59,10 @@
 .tag-legend { background: #f2a81d; color: var(--ink); }
 .tag-ice { background: #bdeeff; color: #0d2c4b; }
 
+.odds table { width: 100%; border-collapse: collapse; font-size: 17px; }
+.odds th, .odds td { padding: 6px 4px; text-align: center; }
+.odds tbody th { font-weight: 600; text-align: start; }
+.odds tbody tr + tr { border-top: 2px solid var(--page); }
 
 /* الكرت المعروض جنب اسم صاحبه، والنقطة على زر الألبوم */
 .show-card { display: block; }
@@ -73,6 +78,8 @@
 .chest-shelf .crate { animation: chest-hop 1.8s infinite; }
 .mob-pane { width: 100%; height: 104px; }
 .big-pane { width: 100%; height: min(290px, 38cqh); padding: 6px 0; }
+.odds .crate { margin: 0 auto; }
+.odds ul { margin: 0; padding: 0; list-style: none; color: var(--soft); font-size: 15px; line-height: 1.7; }
 
 /* لوحة «جديد»: ذهب بحواف بكسل، بتنزل على حرف الكرت */
 .new-sign { position: absolute; z-index: 2; top: -15px; left: 50%; translate: -50% 0; padding: 3px; background: #6b3d04; --s: 4px; clip-path: polygon(0 var(--s), var(--s) var(--s), var(--s) 0, calc(100% - var(--s)) 0, calc(100% - var(--s)) var(--s), 100% var(--s), 100% calc(100% - var(--s)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - var(--s)) 100%, var(--s) 100%, var(--s) calc(100% - var(--s)), 0 calc(100% - var(--s))); animation: sign-in .45s .25s backwards cubic-bezier(.3, 1.7, .6, 1); }
