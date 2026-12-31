@@ -77,6 +77,8 @@ const effects = {
   hint: () => [880, 1109, 1319, 1760].forEach((f, i) => tone(f, { at: i * 0.05, dur: 0.18, type: 'sine', vol: 0.22 })),
   fit: () => [2093, 2637, 3136].forEach((f, i) => tone(f, { at: i * 0.06, dur: 1.2, type: 'sine', vol: 0.18 })),
   xp: (i = 0) => { tone(1175 + i * 130, { dur: 0.09, type: 'sine', vol: 0.2 }); tone(1760 + i * 130, { at: 0.06, dur: 0.22, type: 'sine', vol: 0.2 }); },
+  // صوت أحمد وهو بحكي: مقطع قصير لكل كم حرف، ونغمته من الحرف نفسه
+  talk: (code = 0) => { const f = 250 + (code % 7) * 22; tone(f, { dur: 0.07, type: 'square', vol: 0.05, to: f * 0.82 }); tone(f * 2, { dur: 0.05, type: 'triangle', vol: 0.1 }); },
   locked: () => { tone(140, { dur: 0.09, vol: 0.12 }); tone(120, { at: 0.11, dur: 0.12, vol: 0.12 }); },
 };
 
