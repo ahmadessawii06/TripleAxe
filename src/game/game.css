@@ -283,6 +283,11 @@ img, svg { display: block; flex: none; }
 .star-pop { animation: star .5s var(--out) backwards .3s; }
 .star-pop:nth-child(2) { animation-delay: .6s; }
 .star-pop:nth-child(3) { animation-delay: .9s; }
+.heart-3d { --w: min(19cqw, 10cqh); width: var(--w); aspect-ratio: 13 / 12; perspective: 600px; }
+.heart-3d:nth-child(2) { --w: min(25cqw, 13cqh); margin-bottom: 12px; }
+.heart-3d > span { position: relative; display: block; height: 100%; transform-style: preserve-3d; transform: rotateX(-14deg) rotateY(-26deg); animation: heart-sway 3.4s 1.4s ease-in-out infinite; }
+.heart-3d i { position: absolute; inset: 0; background: url(/game/heart-edge.png) 0 0 / 100% 100%; image-rendering: pixelated; transform: translateZ(calc(var(--z) * var(--w) / 34)); }
+.heart-3d i:first-child, .heart-3d i:last-child { background-image: url(/game/heart-front.png); }
 .won .hero-stage { right: 50%; translate: 50% 0; height: min(86%, 255px); }
 .won .scene-buddy { position: absolute; right: 7%; bottom: 0; z-index: 2; height: min(70%, 205px); }
 .win-gems { display: flex; align-items: center; gap: 8px; padding: 4px 20px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 27px; font-weight: 800; }
