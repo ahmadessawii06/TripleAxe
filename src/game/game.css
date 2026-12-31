@@ -94,9 +94,7 @@ img, svg { display: block; flex: none; }
 .who-claim span { display: flex; align-items: center; gap: 8px; }
 
 /* راس اللاعب من سكنه نفسه */
-.face, .map-friend i { flex: none; display: block; width: 48px; height: 48px; border-radius: 12px; background: var(--skin) -240px -48px / 384px, var(--skin) -48px -48px / 384px; image-rendering: pixelated; }
-.map-friend { position: absolute; z-index: 4; margin-bottom: 40px; display: flex; align-items: center; gap: 6px; translate: -50% 0; padding: 4px 10px 4px 5px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; line-height: 1; pointer-events: none; }
-.map-friend i { width: 24px; height: 24px; border-radius: 6px; background-position: -120px -24px, -24px -24px; background-size: 192px; }
+.face { flex: none; display: block; width: 48px; height: 48px; border-radius: 12px; background: var(--skin) -240px -48px / 384px, var(--skin) -48px -48px / 384px; image-rendering: pixelated; }
 .account { display: flex; align-items: center; gap: 12px; padding-bottom: 6px; }
 .account p { flex: 1; color: var(--soft); font-size: 14px; line-height: 1.35; }
 .account b { display: block; color: var(--ink); font-size: 20px; }
