@@ -1,0 +1,3 @@
+# Count only the JavaScript in the language bar on GitHub
+*.css linguist-detectable=false
+*.html linguist-detectable=false
