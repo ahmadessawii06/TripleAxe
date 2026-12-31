@@ -88,7 +88,7 @@ export function retireOld() {
   if (write(OLD_KEY, [...(read(OLD_KEY) ?? []), old])) remove(KEY);
 }
 
-// المساعدات اللي اندفعت اليوم بكل مرحلة. نجومها بتضل ناقصة لبكرا، عشان ما حدا يكشف الجواب ويعيد فوراً
+// المساعدات اللي اندفعت اليوم بكل مرحلة. قلوبها بتضل ناقصة لبكرا، عشان ما حدا يكشف الجواب ويعيد فوراً
 export const helpsToday = ({ helped }) => (helped?.day === dayOf(new Date()) ? helped.levels : {});
 export const withHelp = (progress, level) => {
   const levels = helpsToday(progress);
