@@ -73,7 +73,7 @@ export const WORLD2 = [
   { kind: 'odd', bg: 'cave', art: ['i:spyglass'], q: 'وين البلوكة المختلفة؟', rounds: [[5, 't:sand', 't:end_stone'], [5, 't:stone', 't:stone_bricks'], [6, 't:cobbled_deepslate', 't:blackstone'], [6, 't:sandstone_top', 't:sand'], [6, 't:iron_ore', 't:gold_ore']] },
   { kind: 'choice', bg: 'end', art: ['m:enderman'], q: 'شو بتلبس عشان تطلع بعيون الاندرمان وما يهاجمك؟', options: ['يقطينة محفورة', 'خوذة نذرايت', 'راس كريبر', 'خوذة سلحفاة'] },
   { kind: 'puzzle', spin: true, bg: 'ocean', q: 'رجّع كل قطعة لوضعها', image: pic('ocean'), size: 4 },
-  { kind: 'match', bg: 'library', art: ['i:spyglass'], q: 'كل واحد وين بيته؟', pairs: [['m:shulker', 'مدينة الإند'], ['m:strider', 'بحر اللافا'], ['m:warden', 'المدينة القديمة'], ['m:polar_bear', 'الثلج']] },
+  { kind: 'match', bg: 'library', art: ['i:spyglass'], q: 'كل واحد وين بيته؟', pairs: [['m:shulker', 'إند سيتي'], ['m:strider', 'بحر اللافا'], ['m:warden', 'إنشنت سيتي'], ['m:polar_bear', 'الثلج']] },
   { kind: 'craft', bg: 'library', art: ['b:bookshelf'], q: 'اصنع رف الكتب', grid: [PLANK, PLANK, PLANK, 'i:book', 'i:book', 'i:book', PLANK, PLANK, PLANK], extra: ['i:paper', STICK] },
   { kind: 'choice', bg: 'deepdark', zoom: 't:sculk', q: 'قرّبنا الصورة كثير.. وين بتلاقي هاد البلوك؟', options: ['بالمدينة القديمة', 'بمدينة الإند', 'بمعبد المحيط', 'بقلعة النذر'], solvedArt: ['b:sculk'], why: 'هاد السكالك، بيته الـDeep Dark' },
   { kind: 'catch', bg: 'forest', art: ['i:chest_minecart', 'i:emerald'], q: 'زمرد أكثر، وTNT أكثر!', goal: 26 },
