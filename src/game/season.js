@@ -131,3 +131,15 @@ const saying = (mob, seed) => {
   return { text: `${mobName(mob.id)} بوقّع ${nameOf(drop)}`, answer: right, art: [mob.id] };
 };
 const claims = () => [...CLAIMS, ...droppers.map((mob, i) => saying(mob, i))];
+
+// ===== الألعاب =====
+const ARMY = ['m:creeper', 'm:zombie', 'm:skeleton', 'm:spider', 'm:enderman', 'm:slime', 'm:pig', 'm:cow', 'm:sheep', 'm:blaze', 'm:piglin', 'm:bee', 'm:cat', 'm:wolf', 'm:axolotl', 'm:fox'];
+const LOOKALIKES = [['m:zombie', 'm:husk', 'm:drowned', 'm:zombie_villager'], ['m:skeleton', 'm:stray', 'm:bogged', 'm:wither_skeleton'], ['m:cow', 'm:mooshroom', 'm:pig', 'm:hoglin'], ['m:squid', 'm:glow_squid', 'm:guardian', 'm:elder_guardian'], ['m:villager', 'm:witch', 'm:evoker', 'm:pillager'], ['m:spider', 'm:cave_spider', 'm:silverfish', 'm:endermite'], ['m:piglin', 'm:piglin_brute', 'm:zpiglin', 'm:pig']];
+const crowd = (n, i, hard) => ({
+  kind: 'count', hard, bg: bgOf(i + 3), art: ['i:spyglass'], q: 'عدّهم قبل ما يختفوا!',
+  rounds: times(hard ? 4 : 3, (r) => {
+    const cast = hard ? mix(LOOKALIKES[(i + r) % LOOKALIKES.length], i + r) : pick(ARMY, 3, i * 5 + r);
+    const rest = times(range(n, 4, 9) + r, (k) => cast[1 + (k % (cast.length - 1))]);
+    return [cast[0], 3 + ((i * 3 + r * 2) % (hard ? 6 : 4)), rest, (hard ? 2.2 : 3) - Math.min(0.8, n / SEASON)];
+  }),
+});
