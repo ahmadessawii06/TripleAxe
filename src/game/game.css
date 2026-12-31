@@ -253,7 +253,8 @@ img, svg { display: block; flex: none; }
 .cell .art { width: 100%; height: 100%; animation: bump .2s; }
 .cell-fixed { background: var(--sun); }
 .craft-items { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; flex: 1; max-width: 160px; }
-.item { display: flex; flex-direction: column; align-items: center; height: 70px; padding: 5px 2px 6px; font-size: 11.5px; font-weight: 600; line-height: 1.5; white-space: nowrap; overflow: hidden; }
+.item { display: flex; flex-direction: column; align-items: center; height: 74px; padding: 4px 2px 7px; font-size: 11.5px; font-weight: 600; line-height: 1.12; overflow: hidden; }
+.item span { display: grid; place-items: center; flex: 1; text-align: center; text-wrap: balance; }
 .item .art { width: 38px; height: 38px; padding: 3px; }
 .item-long { font-size: 10px; line-height: 1.05; }
 .item-long .art { width: 24px; height: 24px; padding: 2px; }
