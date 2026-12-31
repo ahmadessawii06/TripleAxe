@@ -20,3 +20,6 @@ export const NODES = LEVELS.map((level, i) => ({
   x: 0.5 + 0.27 * Math.sin((2 * Math.PI * (i + 0.5)) / STONES),
   y: (i + 0.5) / STONES + LIFT,
 }));
+
+// الثلج بغطي الموسم كله
+export const ICE_END = LEVELS.length;
