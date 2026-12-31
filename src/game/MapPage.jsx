@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { Hero } from './Hero';
+import { waitingChests } from './album';
 import { nameOfHero } from './heroes';
 import { Icon, Stars } from './Icon';
 import { Dock, TopBar } from './Bars';
@@ -121,7 +122,7 @@ export function MapPage({ player, progress, dev, hop, onArrive, go }) {
       </div>
 
       {toast && <div key={toast.id} className="toast" role="status">{toast.text}</div>}
-      <Dock label={progress.level > LEVELS.length ? 'خلّصتهم كلهم!' : `المرحلة ${progress.level}`} onPlay={() => open(target)} go={go} />
+      <Dock label={progress.level > LEVELS.length ? 'خلّصتهم كلهم!' : `المرحلة ${progress.level}`} onPlay={() => open(target)} go={go} chests={waitingChests(progress).length} />
     </main>
   );
 }

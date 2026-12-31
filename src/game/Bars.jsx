@@ -13,10 +13,10 @@ export function TopBar({ title, gems, button, onButton, buttonLabel }) {
 }
 
 // الكبسة الكبيرة بالنص، والألبوم والتصنيفات على الجوانب
-export function Dock({ label, onPlay, go }) {
+export function Dock({ label, onPlay, go, chests = 0 }) {
   return (
     <nav className="dock">
-      <button className="dock-side" onClick={() => go('album')}><Icon name="album" size={26} />الألبوم</button>
+      <button className="dock-side" onClick={() => go('album')}><Icon name="album" size={26} />الألبوم{chests > 0 && <span className="badge" role="img" aria-label={`${chests} صناديق`}>{chests}</span>}</button>
       <button className="btn" onClick={onPlay}>{label}</button>
       <button className="dock-side" onClick={() => go('rank')}><Icon name="rank" size={26} />الترتيب</button>
     </nav>

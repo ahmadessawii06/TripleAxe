@@ -70,6 +70,8 @@
 .show-card .snow i { width: 2px; height: 2px; }
 .map-friend .show-card .card-art { width: 30px; height: 30px; border-radius: 8px; }
 .podium .show-card { margin-bottom: -4px; }
+.dock-side { position: relative; }
+.badge { position: absolute; top: -7px; right: -5px; min-width: 25px; height: 25px; padding: 0 6px; border-radius: 99px; background: var(--bad); color: #fff; font: 800 15px/25px var(--block); }
 
 .xp-gems { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; color: #fff; }
 .chest-shelf { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; width: 100%; }

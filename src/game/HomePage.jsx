@@ -1,5 +1,6 @@
 import { Dock, Gems } from './Bars';
 import { Icon } from './Icon';
+import { waitingChests } from './album';
 
 export function HomePage({ progress, gift, onGift, go, onSettings }) {
   return (
@@ -16,7 +17,7 @@ export function HomePage({ progress, gift, onGift, go, onSettings }) {
         </div>
       </header>
       <h1>الفأس الثلاثي</h1>
-      <Dock label={progress.level === 1 ? 'ابدأ' : 'العب'} onPlay={() => go('map')} go={go} />
+      <Dock label={progress.level === 1 ? 'ابدأ' : 'العب'} onPlay={() => go('map')} go={go} chests={waitingChests(progress).length} />
     </main>
   );
 }
