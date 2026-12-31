@@ -38,7 +38,7 @@ export const WORLD2 = [
   { kind: 'puzzle', bg: 'forest', q: 'ركّب صورة المطوّرين: نوتش وجيب!', image: pic('devs'), size: 3, why: 'نوتش اخترع ماينكرافت، وجيب استلمها من بعده' },
   { kind: 'number', bg: 'forest', art: ['b:dirt', 'i:filled_map'], q: 'كم بلوك عرض الـChunk الواحد؟', answer: 16 },
   { kind: 'simon', bg: 'smithy', art: ['b:note_block'], q: 'لحن أطول.. ركّز!', length: 7 },
-  { kind: 'craft', bg: 'library', art: ['i:crossbow_standby'], q: 'اصنع القوس الآلي (Crossbow)', grid: [STICK, 'i:iron_ingot', STICK, 'i:string', 'i:tripwire_hook', 'i:string', _, STICK, _], extra: ['i:redstone', PLANK] },
+  { kind: 'craft', bg: 'library', art: ['i:crossbow_standby'], q: 'اصنع الكروس بو', grid: [STICK, 'i:iron_ingot', STICK, 'i:string', 'i:tripwire_hook', 'i:string', _, STICK, _], extra: ['i:redstone', PLANK] },
   { kind: 'words', bg: 'cave', art: ['i:coal'], q: 'لاقي أسماء الصور بين الحروف', words: [['اسفنج', 'b:sponge'], ['فحم', 'i:coal'], ['عظم', 'i:bone'], ['كتاب', 'i:book']] },
   { kind: 'multi', bg: 'forest', art: ['i:bone'], q: 'مين فيهم فيك تروّضه ويصير إلك؟', right: ['m:wolf', 'm:cat', 'm:parrot', 'm:horse'], wrong: ['m:panda', 'm:polar_bear'] },
 
