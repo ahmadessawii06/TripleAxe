@@ -58,3 +58,20 @@ export function pour(tubes, from, to) {
   while (many < a.length && a[a.length - 1 - many] === color && b.length + many < DEEP) many++;
   return tubes.map((tube, i) => (i === from ? tube.slice(0, -many) : i === to ? [...tube, ...Array(many).fill(color)] : tube));
 }
+// في حل ولا لا؟ بندوّر عليه لحد 20 ألف خطوة
+function canSort(tubes) {
+  const seen = new Set();
+  const paths = [tubes];
+  while (paths.length && seen.size < 20000) {
+    const now = paths.pop();
+    if (sorted(now)) return true;
+    const key = now.map((tube) => tube.join('')).sort().join('|');
+    if (seen.has(key)) continue;
+    seen.add(key);
+    now.forEach((__, from) => now.forEach((___, to) => {
+      const next = pour(now, from, to);
+      if (next) paths.push(next);
+    }));
+  }
+  return false;
+}
