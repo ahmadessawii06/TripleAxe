@@ -60,6 +60,7 @@ export function WinPanel({ number, result, go, onNext }) {
       {result.gems > 0 && <p className="win-gems"><Gem size={30} /><span dir="ltr">+{gems}</span></p>}
       {result.streak > 1 && <p className="win-note"><Icon name="star" size={20} />{result.streak} مراحل ورا بعض بـ3 نجوم!</p>}
       <button className="btn" autoFocus onClick={() => (number < LEVELS.length ? onNext() : go('map'))}>{number < LEVELS.length ? 'كمّل' : 'للخريطة'}</button>
+      {result.helped && <p className="win-note">استعملت مساعدة، جرّب بكرا لـ3 نجوم</p>}
     </div>
   );
 }
