@@ -28,7 +28,7 @@ export function useAccount(player, onSignedOut) {
     const answer = await ask(syncBody(player, packed));
     busy.current = false;
     if (answer.state) {
-      setAccount((a) => settle(a, packed.outbox, answer.state));
+      setAccount((a) => settle(a, packed.outbox, answer.state, packed.progress.show));
       setFailed(0);
     } else if (answer.error === 'login') onSignedOut();
     else setFailed((n) => n + 1);

@@ -27,6 +27,7 @@ export function bestStars(a, b) {
 //   outbox    زمرد مبعوث وما وصل تأكيده. بنعيد نفس العملية، والسيرفر بيحسبها مرة وحدة
 export const hasNews = ({ progress, base }) =>
   progress.gems !== base.gems || progress.level > base.level || latest(progress.gift, base.gift) !== latest(base.gift) ||
+  progress.show !== base.show || progress.legacy > base.legacy || progress.opened.some((id) => !base.opened.includes(id)) ||
   Object.entries(progress.stars).some(([n, count]) => count > (base.stars[n] ?? 0));
 
 export function pack(account) {
@@ -35,12 +36,12 @@ export function pack(account) {
 }
 
 export function syncBody(player, { progress, base, outbox }) {
-  const { level, stars, gift } = progress;
-  return { do: 'sync', player, epoch: base.epoch, level, stars, gift, ...outbox };
+  const { level, stars, gift, opened, legacy, show } = progress;
+  return { do: 'sync', player, epoch: base.epoch, level, stars, gift, opened, legacy, show, ...outbox };
 }
 
 // رد السيرفر فوق اللي لعبه اللاعب بين ما وصل الرد
-export function settle(account, sent, state) {
+export function settle(account, sent, state, shown) {
   const { progress, base, outbox } = account;
   if (state.epoch < base.epoch) return account;
   if (state.epoch > base.epoch) return { progress: { ...progress, ...state }, base: state, outbox: null };
@@ -50,6 +51,9 @@ export function settle(account, sent, state) {
       level: Math.max(progress.level, state.level),
       stars: bestStars(progress.stars, state.stars),
       gift: latest(progress.gift, state.gift),
+      opened: [...new Set([...state.opened, ...progress.opened])],
+      legacy: Math.max(progress.legacy, state.legacy),
+      show: progress.show === base.show || progress.show === shown ? state.show : progress.show,
       gems: Math.max(0, progress.gems - base.gems - (sent?.gems ?? 0) + state.gems),
     },
     base: state,
@@ -69,6 +73,8 @@ export function adopt(account, old, startGems) {
       level: Math.max(progress.level, old.level),
       stars: bestStars(progress.stars, old.stars),
       gift: latest(progress.gift, old.gift),
+      opened: [...new Set([...progress.opened, ...old.opened])],
+      legacy: Math.max(progress.legacy, old.legacy),
       gems: Math.max(0, progress.gems + (isNew ? gems : Math.max(0, gems))),
     },
   };
