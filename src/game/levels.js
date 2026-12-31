@@ -124,7 +124,6 @@ const WORLD1 = [
   { kind: 'pics', bg: 'forest', art: ['m:horse'], q: 'بشو بتخلي حصانين يجيبوا مهر؟', options: ['i:golden_carrot', 'i:carrot', 'i:wheat', 'i:apple'], why: 'أو بتفاحة ذهبية' },
   { kind: 'order', bg: 'smithy', art: ['b:cobblestone'], q: 'رتّب الوقود: مين بضل شغال بالفرن أكثر؟', items: ['i:lava_bucket', 'b:coal_block', 'i:blaze_rod', 'i:coal'], why: 'سطل لافا واحد بشوي 100 غرض' },
   { kind: 'memory', bg: 'deepdark', art: ['m:zombie', 'm:husk'], q: 'لاقي كل زوجين، وانتبه من الشبه!', cards: ['m:zombie', 'm:husk', 'm:drowned', 'm:skeleton', 'm:stray', 'm:wither_skeleton', 'm:evoker', 'm:pillager'] },
-
   { kind: 'simon', bg: 'smithy', art: ['b:note_block'], q: 'كرّر لحن النوت بلوك', length: 6 },
   {
     kind: 'clips', badge: 'die', bg: 'forest', art: ['i:water_bucket'],
