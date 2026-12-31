@@ -91,6 +91,8 @@ export const MOVES = {
   'cart-in': mount('cart', 14, { ride: (t) => ({ ...crouch(0.2), ra: [-2.6 + sin(t * 9) * 0.2, 0, 0.4], la: [-0.7, 0, -0.5], roll: sin(t * 14) * 0.04 }), lift: 4.5 }),
   'boat-in': mount('boat', 4, { ride: (t) => ({ ...seat, ra: [-1.1 + sin(t * 7) * 0.4, 0, 0.35], la: [-1.1 + sin(t * 7) * 0.4, 0, -0.35], re: -0.5, le: -0.5, roll: sin(t * 4) * 0.05 }), float: 1, trail: 'bubble' }),
 
+  // دخلات الإند: قاعد على شولكر طاير، أو راكب التنين ونازل من السما
+  'shulker-in': mount('shulker', 14.4, { ride: (t) => ({ ...seat, rk: 0.9 + sin(t * 9) * 0.35, lk: 0.9 - sin(t * 9) * 0.35, ra: [-2.7 + sin(t * 10) * 0.2, 0, 0.35], la: [0.35, 0, -0.45], roll: sin(t * 5) * 0.06 }), float: 7, high: 10, trail: 'ender', park: [6, -13, 0.85], after: 'peek', sound: [[1.6, 'pop']] }),
   // بيطلع من بوابة النذر
   'portal-in': [1.9, (t) => { const k = ease((t - 1.1) / 0.3); const go = ease((t - 0.3) / 0.8); return { ...mix({ ...walk(t, 0.9), yaw: 0.35, wings: 0 }, breathe(t), k), z: -11 + go * 11, grow: t < 0.3 ? 0 : 1 }; }, 1.45, { mate: 'portal', after: 'gone', at: (t) => ({ x: 0, y: 0, z: -7, yaw: -0.1, grow: ease(t / 0.3), gait: 1 }), land: 1.12, fx: [[0.4, 'ender', 14], [0.7, 'ender', 10]] }],
   // إندر بيرل: خط بنفسجي وبيظهر
