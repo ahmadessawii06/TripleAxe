@@ -143,3 +143,5 @@ const crowd = (n, i, hard) => ({
     return [cast[0], 3 + ((i * 3 + r * 2) % (hard ? 6 : 4)), rest, (hard ? 2.2 : 3) - Math.min(0.8, n / SEASON)];
   }),
 });
+const CUBES = ['t:diamond_block', 't:gold_block', 't:emerald_block', 't:redstone_block', 't:amethyst_block', 't:iron_block', 't:copper_block'];
+const tubes = (n, i, hard) => ({ kind: 'tubes', hard, bg: bgOf(i + 13), art: ['b:chest'], q: 'رتّب البلوكات: كل عمود نوع واحد', faces: pick(CUBES, hard ? range(n, 5, 7) : range(n, 3, 5), i) });
