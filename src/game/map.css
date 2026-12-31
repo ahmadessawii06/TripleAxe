@@ -54,3 +54,5 @@
 .map-back:active { translate: 0 3px; box-shadow: 0 2px 0 var(--sun-edge); }
 .map-back i { width: 0; border: 9px solid transparent; border-top: 0; border-bottom: 12px solid; }
 .map-back .map-back-down { rotate: 180deg; }
+
+@keyframes ice-bit { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 34px)) rotate(var(--r)); } }
