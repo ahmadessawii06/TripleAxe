@@ -31,7 +31,8 @@ const NAMES = {
   'i:elytra': 'إليترا', 'm:portal': 'بوابة النذر', 'i:bone': 'عظم',
   'i:golden_pickaxe': 'ذهب', 'i:netherite_pickaxe': 'نذرايت', 'i:diamond_pickaxe': 'دايموند', 'i:iron_pickaxe': 'حديد',
 };
-export const nameOf = (key) => NAMES[key] ?? '';
+const ICE_NAMES = { 'ice:warden': 'الواردن الجليدي', 'ice:wither': 'الويذر الجليدي', 'ice:dragon': 'التنين الجليدي' };
+export const nameOf = (key) => NAMES[key] ?? ICE_NAMES[key] ?? '';
 
 // ===== أنواع المراحل =====
 export const KINDS = {
