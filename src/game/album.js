@@ -1,8 +1,14 @@
 // كروت الوحوش: كل 3 مراحل كرت جديد (محسوبة من رقم المرحلة، ما بدها حفظ)
 export const CARD_EVERY = 3;
+// الألبوم: كروت بدرجات، بتطلع من صناديق. السيرفر بيستعمل نفس الملف
 // محتوى كل صندوق ثابت (من اسم اللاعب ورقم الصندوق)، فبنحفظ بس أي صناديق انفتحت
 
 export const CHEST_EVERY = 3;
+export const ICE_COST = 10; // قطع ثلج لكرت جليدي
+export const ICE_LEVEL_COST = 5; // وبعدها لكل مستوى
+export const TOP = 5;
+const COPIES = [1, 2, 4, 7, 11]; // كم نسخة لكل مستوى
+
 export const RARITIES = {
   common: { name: 'عادي', plural: 'العاديين' },
   rare: { name: 'نادر', plural: 'النادرين' },
@@ -175,3 +181,32 @@ export function nearestShulker({ level, stars }) {
   return best;
 }
 
+// كل اللي مع اللاعب: مستوى كل كرت وكم نسخة، وقطع الثلج
+export function albumOf(owner, { opened, legacy }) {
+  const copies = {};
+  const add = (id) => { copies[id] = (copies[id] ?? 0) + 1; };
+  CARDS.slice(0, legacy).forEach(([id]) => add(id));
+  let shards = 0;
+  const ice = {};
+  for (const id of opened) {
+    if (id[0] === 'n' && Number(id.slice(1)) <= legacy) continue;
+    const loot = lootOf(owner, id);
+    shards += loot.shards;
+    for (const card of loot.cards) {
+      if (rankOf(card) < 3) add(card);
+      else if (ice[card]) shards += ICE_LEVEL_COST;
+      else ice[card] = 1;
+    }
+  }
+  const levels = Object.fromEntries(Object.entries(copies).map(([id, n]) => [id, COPIES.filter((need) => n >= need).length]));
+  // القطع: أول إشي كرت جليدي ناقص، وبعدها مستويات. target = الكرت اللي عم نركّبه هلأ
+  const targetOf = () => ICE.find(([id]) => !ice[id])?.[0] ?? ICE.find(([id]) => ice[id] < TOP)?.[0] ?? null;
+  const costOf = (id) => (ice[id] ? ICE_LEVEL_COST : ICE_COST);
+  let target = targetOf();
+  while (target && shards >= costOf(target)) {
+    shards -= costOf(target);
+    ice[target] = (ice[target] ?? 0) + 1;
+    target = targetOf();
+  }
+  return { levels: { ...levels, ...ice }, copies, shards: target ? shards : 0, need: target ? costOf(target) : ICE_LEVEL_COST, target };
+}
