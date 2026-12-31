@@ -182,6 +182,10 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
             saveDevMode(!dev);
             setDev(!dev);
           }}
+          onTour={() => {
+            setSettingsOpen(false);
+            go('tour');
+          }}
           onLab={() => {
             setSettingsOpen(false);
             go('lab');
