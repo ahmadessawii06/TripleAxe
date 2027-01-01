@@ -61,7 +61,7 @@
 .reel-rare { --c: #3f9bf2; }
 .reel-legend { --c: #ffb92e; }
 .reel-ice { --c: #c9f3ff; }
-.reel-secret { display: grid; place-items: center; font-size: 96px; line-height: 1; color: #fff; text-shadow: 0 0 18px #9fe6ff, 0 0 4px #fff; }
+.reel-secret { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-height: 0; border-radius: 13px; background: radial-gradient(circle at 50% 40%, #e4f9ff, #5fb4dc); }
 .reel-stopped .reel-tile { opacity: .28; transition: opacity .3s; }
 .reel-stopped .reel-won { z-index: 3; opacity: 1; box-shadow: inset 0 -5px 0 var(--c), 0 0 0 3px #fff, 0 0 34px var(--c); animation: won .45s var(--out); }
 .land-legend { --edge-c: #ffb92e; }

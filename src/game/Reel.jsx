@@ -1,13 +1,15 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { CardArt, NewSign } from './AlbumCard';
-import { CHESTS, cardOf, randomCard } from './album';
+import { CHESTS, ICE, cardOf, randomCard } from './album';
 import { nameOf } from './levels';
+import { Shade } from './Shade';
 import { playSound, voiceOf } from './sfx';
 
 const WIN = 40; // مكان الكرت الفايز بالشريط
 // سلم كل صندوق (أنصاف نغمات من لا): بطلع مع الشريط، والضربة بترجع عاللا
 const SCALES = { n: [0, 3, 5, 7, 10], g: [0, 4, 6, 7, 11], e: [0, 1, 4, 7, 8] };
 const SETTLE = 260;
+const ICE_IDS = ICE.map(([id]) => id);
 const ease = (t) => 1 - (1 - t) ** 3.2;
 
 // الشريط هو اللي بعزف: كل كرت بمرق نغمة، فالإيقاع ببطّئ معه بالزبط
@@ -26,7 +28,7 @@ const Tile = ({ id, won, isNew }) => {
   return (
     <span className={`reel-tile reel-${rarity}${won ? ' reel-won' : ''}`}>
       {/* الجليدي بضل سر لحد ما ينفتح */}
-      {rarity === 'ice' ? <b className="reel-secret">؟</b> : <CardArt id={id} still />}
+      {rarity === 'ice' ? <span className="reel-secret"><Shade ids={ICE_IDS} /></span> : <CardArt id={id} still />}
       <small>{rarity === 'ice' ? 'جليدي' : nameOf(id)}</small>
       {won && isNew && <NewSign />}
     </span>
