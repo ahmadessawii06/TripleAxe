@@ -11,10 +11,43 @@
 .opening-more { position: absolute; bottom: calc(26px + env(safe-area-inset-bottom)); color: #ffffffd9; font-size: 17px; font-weight: 600; }
 .opening-crate { position: relative; display: grid; justify-items: center; gap: 4px; animation: crate-drop .6s var(--out); }
 .opening-crate h2 { margin-top: 12px; font-size: 38px; line-height: 1.3; }
-.opening-crate p { font-size: 18px; font-weight: 600; color: #ffffffd9; }
 .opening-beam { position: absolute; bottom: 45%; left: 50%; width: 300px; height: 70cqh; translate: -50% 0; background: linear-gradient(to top, #fff, #fff0 85%); clip-path: polygon(36% 100%, 64% 100%, 100% 0, 0 0); opacity: 0; }
 .opening-lid .opening-beam { opacity: .5; animation: beam .7s .15s backwards; }
-.opening-lid { animation: crate-zoom .4s .75s forwards cubic-bezier(.6, 0, 1, .6); }
+.opening-crate { transition: transform .45s var(--out); }
+.opening-lid { transform: translateY(7cqh); }
+.opening-leave { animation: crate-zoom .38s forwards cubic-bezier(.6, 0, 1, .6); }
+
+/* الكروت محشورة جوا الصندوق: واقفين جوا المجسم نفسه، فحافته بتغطي تحتهم */
+.opening-crate p { font-size: 22px; font-weight: 700; color: #ffffffe6; }
+.box-n { --frame: #ffd98a; --face: radial-gradient(circle at 50% 38%, #e8b45c, #8a5a20); }
+.box-g { --frame: #d8ff8a; --face: radial-gradient(circle at 50% 38%, #b6f23f, #4d8f12); }
+.box-e { --frame: #8dffe0; --face: radial-gradient(circle at 50% 38%, #35d6ae, #0c5a50); }
+.stuffed { --h0: 192px; --turn: 21deg; --z: 14px; --gap: 8px; position: absolute; bottom: calc((var(--base) - 3) * var(--u)); left: calc(50% - 48px); width: 96px; height: var(--h0); transform-origin: 50% 100%; backface-visibility: hidden; transform: rotateX(20deg) translate3d(calc(var(--at) * var(--gap)), 0, calc(var(--z) - var(--at) * var(--at) * 4px)) rotate(calc(var(--at) * var(--turn))); animation: stuffed .6s cubic-bezier(.2, 1.4, .45, 1) backwards; }
+.stuffed .card-art { width: 100%; height: 100%; place-items: start center; box-shadow: 0 0 0 4px #fff; }
+.stuffed .card-art img { height: 124px; }
+.stuffed-front .card-art { background: var(--face); box-shadow: 0 0 0 5px var(--frame), 0 0 26px var(--frame); }
+.stuffed-behind { --h0: 262px; --turn: 15deg; --z: -24px; }
+.stuffed-behind .card-art { filter: brightness(.82); }
+.stuffed-rare .card-art { box-shadow: 0 0 0 4px #bfe0ff; }
+.stuffed-legend .card-art { box-shadow: 0 0 0 4px #ffe08a; }
+.box-n .stuffed-front { --h0: 206px; left: calc(50% - 56px); width: 112px; }
+.box-n .stuffed-front img { height: 142px; }
+.box-n .stuffed-behind { --turn: 32deg; --h0: 226px; }
+/* الشولكر: غطاه بطير لورا، وكروته معلّقة بالهوا */
+.crate-g .stuffed { bottom: calc(6 * var(--u)); }
+.opening .crate-open.crate-g .crate-lid { transform: translate3d(0, calc(-20 * var(--u)), calc(var(--size) * -1.75)) rotateY(270deg) scale3d(1.012, 1, 1.012); }
+.box-g .stuffed-front { --turn: 27deg; --gap: 34px; }
+.box-g .stuffed-behind { --turn: 20deg; }
+.box-e .stuffed-front { --turn: 25deg; --gap: 14px; }
+.box-g .stuffed .card-art { animation: levitate 1.5s calc(var(--i, 1) * -.6s) ease-in-out infinite alternate; }
+/* الإندر: شرار البوابة */
+.ender-sparks { position: absolute; z-index: 2; inset: 0 -60px 45%; pointer-events: none; }
+.ender-sparks i { position: absolute; bottom: 0; width: 8px; height: 8px; background: #d66bff; box-shadow: 0 0 10px #c04dff; animation: ender-spark 1.5s linear infinite; }
+[data-motion='less'] .ender-sparks { display: none; }
+.ender-sparks i:nth-child(3n) { width: 5px; height: 5px; background: #7dffd9; box-shadow: 0 0 10px #2affc0; }
+
+.opening-crate-g .opening-lid { transform: translateY(13cqh); }
+@media (max-height: 700px) { .opening-crate-g .opening-lid { transform: translateY(12cqh) scale(.84); } }
 
 /* الشريط */
 .reel-title { font-size: 26px; }
@@ -28,7 +61,7 @@
 .reel-rare { --c: #3f9bf2; }
 .reel-legend { --c: #ffb92e; }
 .reel-ice { --c: #c9f3ff; }
-.reel-secret { display: grid; place-items: center; font-size: 96px; line-height: 1; color: #fff; text-shadow: 0 0 18px #9fe6ff, 0 0 4px #fff; }
+.reel-secret { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-height: 0; border-radius: 13px; background: radial-gradient(circle at 50% 40%, #e4f9ff, #5fb4dc); }
 .reel-stopped .reel-tile { opacity: .28; transition: opacity .3s; }
 .reel-stopped .reel-won { z-index: 3; opacity: 1; box-shadow: inset 0 -5px 0 var(--c), 0 0 0 3px #fff, 0 0 34px var(--c); animation: won .45s var(--out); }
 .land-legend { --edge-c: #ffb92e; }
@@ -52,8 +85,8 @@
 
 .reel-got { display: flex; justify-content: center; gap: 10px; }
 .reel-got > * { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 12px; }
-.reel-got > span:not(.card-art) { background: #ffffff1f; color: #ffffff8c; font-size: 24px; font-weight: 700; }
-.reel-got > .got-now { box-shadow: 0 0 0 3px var(--sun); color: #fff; }
+.reel-got > span:not(.card-art) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); background: #ffffff52; }
+.reel-got > .got-now { box-shadow: 0 0 0 3px var(--sun); background: #ffe2a0; }
 
 .opening-end { position: relative; z-index: 4; display: grid; gap: 12px; width: min(100% - 32px, 380px); }
 .opening-end > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 14px; }
@@ -72,11 +105,14 @@
 .end-card small, .prize small { min-height: 1.5em; font-size: 14.5px; font-weight: 700; color: #ffffffd9; }
 .prize small { font-size: 19px; }
 .xp-up { color: #9dff5c; animation: xp-pop .4s var(--out); }
-.end-card .xp { width: 88%; }
-.prize .xp { width: 210px; }
+.end-card .xp { width: 100%; }
+.prize .xp { width: 250px; margin-top: 6px; }
 
 @keyframes crate-drop { from { transform: translateY(-70cqh); } 70% { transform: scale(1.08, .9); } }
 @keyframes crate-zoom { to { transform: scale(2.6); opacity: 0; } }
+@keyframes stuffed { from { transform: rotateX(20deg) translate3d(0, 20px, 0) scale(.3); } }
+@keyframes levitate { from { transform: translateY(5px); } to { transform: translateY(-7px); } }
+@keyframes ender-spark { from { translate: 0 0; scale: 0; } 20% { scale: 1; } to { translate: 0 -46cqh; scale: 0; } }
 @keyframes beam { from { opacity: 0; scale: .2 0; } }
 @keyframes won { 40% { transform: scale(1.09); } }
 @keyframes prize { from { transform: scale(.3); opacity: 0; } }

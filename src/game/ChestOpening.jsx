@@ -5,8 +5,9 @@ import { Crate } from './Crate';
 import { Gem } from './Icon';
 import { IcePane, LoosePiece } from './IcePane';
 import { Reel } from './Reel';
-import { CHESTS, ICE_LEVEL_COST, RANKS, RARITIES, TOP, cardOf, countOf, isBoss, levelGems } from './album';
-import { nameOf } from './levels';
+import { Shade } from './Shade';
+import { CARDS, CHESTS, ICE_LEVEL_COST, RANKS, RARITIES, TOP, cardOf, countOf, isBoss, levelGems } from './album';
+import { artSrc, nameOf } from './levels';
 import { isIce, resultOf, special } from './loot';
 import { loadSound, playSound, sfx, voiceOf } from './sfx';
 import './opening.css';
@@ -28,9 +29,9 @@ function XpGain({ id, from, to, wait = 500, quiet = false }) {
   const left = to.size - to.filled;
   let text = `ضايل ${countOf(left, 'نسخة', 'نسختين', 'نسخ', 'نسخة')}`;
   if (up) text = <>ارتفع مستواه <span className="xp-gems" dir="ltr"><Gem size={18} />+{levelGems(id, to.level)}</span></>;
-  else if (to.level >= TOP) text = 'أعلى مستوى';
+  else if (to.level >= TOP) text = '';
   else if (isIce(id)) text = `+${ICE_LEVEL_COST} قطع ثلج`;
-  return <><XpBar {...now} gain={stage > 0} ice={isIce(id)} /><small className={up && stage === 2 ? 'xp-up' : ''}>{up && stage < 2 ? '\u00a0' : text}</small></>;
+  return <><XpBar {...now} rarity={cardOf(id)[1]} up={up && stage === 2} /><small className={up && stage === 2 ? 'xp-up' : ''}>{up && stage < 2 ? '\u00a0' : text}</small></>;
 }
 
 function Moment({ id, level, was, from, to, piece, fit }) {
@@ -43,24 +44,62 @@ function Moment({ id, level, was, from, to, piece, fit }) {
   return <><span className="signed"><CardArt id={id} level={level} />{!was && <NewSign />}</span><h2>{nameOf(id)}</h2><b className={`tag tag-${rarity}`}>{RARITIES[rarity].name}</b>{was > 0 && <XpGain id={id} from={from} to={to} wait={1500} />}</>;
 }
 
+// قدام: كروت بعدد الصندوق عليها خيالات، هدول اللي إله. وورا: عينة حقيقية من نفس الصندوق
+const BEHIND = { n: ['common', 'common'], g: ['common', 'rare', 'legend'], e: ['rare', 'legend', 'legend', 'rare'] };
+const shuffle = (list) => list.map((id) => [Math.random(), id]).sort((a, b) => a[0] - b[0]).map(([, id]) => id);
+function stuffedOf(kind) {
+  const pool = shuffle(CARDS.filter(([, rarity]) => CHESTS[kind].odds[rarity] > 0).map(([id]) => id));
+  const behind = [];
+  for (const rarity of BEHIND[kind]) behind.push(pool.find((id) => cardOf(id)[1] === rarity && !behind.includes(id)));
+  return { behind, shades: pool.filter((id) => !behind.includes(id)).slice(0, 10) };
+}
+const RISE_AT = 260;
+const RISE_GAP = 90;
+const FRONT_GAP = 170;
+const SPARKS = Array.from({ length: 14 }, (_, i) => ({ left: `${(i * 37 + 9) % 94}%`, animationDelay: `${-((i * 610) % 1500)}ms` }));
+
+function Stuffed({ behind, shades, count }) {
+  const frontAt = RISE_AT + behind.length * RISE_GAP + 120;
+  useEffect(() => {
+    const timers = [
+      ...behind.map((_, i) => setTimeout(() => sfx('flip'), RISE_AT + i * RISE_GAP)),
+      ...Array.from({ length: count }, (_, i) => setTimeout(() => sfx('note', i + 1), frontAt + i * FRONT_GAP)),
+    ];
+    return () => timers.forEach(clearTimeout);
+  }, [behind, count, frontAt]);
+  return (
+    <>
+      {behind.map((id, i) => (
+        <span key={id} className={`stuffed stuffed-behind stuffed-${cardOf(id)[1]}`} style={{ '--at': i - (behind.length - 1) / 2, animationDelay: `${RISE_AT + i * RISE_GAP}ms` }}><CardArt id={id} still /></span>
+      ))}
+      {Array.from({ length: count }, (_, i) => (
+        <span key={i} className="stuffed stuffed-front" style={{ '--at': i - (count - 1) / 2, '--i': i, animationDelay: `${frontAt + i * FRONT_GAP}ms` }}><span className="card-art"><Shade ids={shades} every={380 + i * 70} /></span></span>
+      ))}
+    </>
+  );
+}
+
 const SOUNDS = ['hit-common', 'hit-rare', 'hit-legend', 'hit-ice', 'thud', 'levelup', 'ice-break'];
 
 // صندوق واحد: بنفتح، وبعدها كل كرت لحاله، والأفخم بالآخر
 export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
   const kind = chest[0];
   const [{ cards, piece, steps }] = useState(() => resultOf(owner, progress, chest));
-  const [phase, setPhase] = useState('closed'); // closed, lid, وبعدها رقم الخطوة، وآخرها end
+  const [stuffed] = useState(() => stuffedOf(kind));
+  const [phase, setPhase] = useState('closed'); // closed, lid (بنفتح), inside (طلع اللي جواه), leave, وبعدها رقم الخطوة، وآخرها end
   const [hurry, setHurry] = useState(false);
   const step = typeof phase === 'number' ? steps[phase] : null;
   const moment = step && step.spin === undefined ? step : null;
   const top = cards.reduce((best, { id }) => (RANKS.indexOf(cardOf(id)[1]) > RANKS.indexOf(best) ? cardOf(id)[1] : best), 'common');
   const got = phase === 'end' ? cards.length : typeof phase === 'number' ? steps.slice(0, phase).filter(({ spin }) => spin !== undefined).length : 0;
 
+  useEffect(() => { [...stuffed.behind, ...stuffed.shades].forEach((id) => { new Image().src = artSrc(id); }); }, [stuffed]);
   useEffect(() => { [`open-${kind}`, `bed-${kind}-3`, `bed-${kind}-5`, `note-${kind}`, ...SOUNDS, ...steps.flatMap(({ id }) => (id ? voiceOf(id) : [])), ...cards.map(({ id }) => voiceOf(id)), ...steps.flatMap(({ id, was }) => (id && !was && isBoss(id) ? `boss-${id.replace(':', '-')}` : []))].forEach(loadSound); }, [kind, cards, steps]);
 
   useEffect(() => {
-    if (phase !== 'lid') return undefined;
-    const timer = setTimeout(() => setPhase(0), 1150);
+    const [after, wait] = { lid: ['inside', 800], inside: ['leave', 3000], leave: [0, 380] }[phase] ?? [];
+    if (!wait) return undefined;
+    const timer = setTimeout(() => setPhase(after), wait);
     return () => clearTimeout(timer);
   }, [phase]);
 
@@ -99,28 +138,31 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
       playSound(`open-${kind}`);
       onOpened(chest);
       setPhase('lid');
-    } else if (moment) next();
+    } else if (phase === 'inside') setPhase('leave');
+    else if (moment) next();
     else setHurry(true);
   };
 
+  const opened = phase === 'lid' || phase === 'inside' || phase === 'leave';
   const mood = moment ? (moment.id ? cardOf(moment.id)[1] : 'ice') : phase === 'end' ? top : `crate-${kind}`;
   return (
     <div className={`opening opening-${mood}`} role="dialog" aria-modal="true" aria-label={CHESTS[kind].name}>
-      {phase !== 'end' && !boss && <button className="opening-tap" onClick={tap} disabled={phase === 'lid'} aria-label={phase === 'closed' ? 'افتح الصندوق' : moment ? 'كمّل' : 'أسرع'} autoFocus />}
+      {phase !== 'end' && !boss && <button className="opening-tap" onClick={tap} disabled={phase === 'lid' || phase === 'leave'} aria-label={phase === 'closed' ? 'افتح الصندوق' : moment || opened ? 'كمّل' : 'أسرع'} autoFocus />}
 
-      {(phase === 'closed' || phase === 'lid') && (
-        <div className={`opening-crate${phase === 'lid' ? ' opening-lid' : ''}`}>
+      {(phase === 'closed' || opened) && (
+        <div className={`opening-crate box-${kind}${opened ? ' opening-lid' : ''}${phase === 'leave' ? ' opening-leave' : ''}`}>
           <span className="opening-beam" />
-          <Crate kind={kind} unit={kind === 'g' ? 9.5 : 11} className={phase === 'lid' ? 'crate-open' : ''} />
+          <Crate kind={kind} unit={kind === 'g' ? 9.5 : 11} className={opened ? 'crate-open' : ''}>{opened && <Stuffed {...stuffed} count={cards.length} />}</Crate>
+          {opened && kind === 'e' && <span className="ender-sparks" aria-hidden="true">{SPARKS.map((style, i) => <i key={i} style={style} />)}</span>}
           <h2>{CHESTS[kind].name}</h2>
-          <p>{CHESTS[kind].inside}</p>
+          <p>{countOf(cards.length, 'كرت واحد', 'كرتين', 'كروت', 'كرت')}{CHESTS[kind].shard === 100 && ' وقطعة ثلج'}</p>
         </div>
       )}
       {step && !moment && (
         <>
           <h2 className="reel-title">{cards.length === 1 ? 'شو طلعلك؟' : `الكرت ${step.spin + 1} من ${cards.length}`}</h2>
           <Reel key={phase} kind={kind} card={cards[step.spin].id} isNew={!cards[step.spin].was} last={step.spin === cards.length - 1} hurry={hurry} voice={!special(cards[step.spin])} boss={isBoss(cards[step.spin].id) && !cards[step.spin].was} onDone={next} />
-          {cards.length > 1 && <div className="reel-got">{cards.map(({ id }, i) => (i < got ? <CardArt key={i} id={id} still /> : <span key={i} className={i === got ? 'got-now' : ''}>؟</span>))}</div>}
+          {cards.length > 1 && <div className="reel-got">{cards.map(({ id }, i) => (i < got ? <CardArt key={i} id={id} still /> : <span key={i} className={i === got ? 'got-now' : ''}><Shade ids={stuffed.shades} every={380 + i * 70} /></span>))}</div>}
         </>
       )}
       {boss && <BossWin key={phase} id={moment.id} text="كرت جديد بألبومك" onDone={next} />}
@@ -130,13 +172,13 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
           <Moment {...moment} />
         </div>
       )}
-      {phase !== 'end' && phase !== 'lid' && !boss && <small className="opening-more">{phase === 'closed' ? 'اكبس عشان تفتحه' : moment ? 'اكبس عشان تكمّل' : 'اكبس للتسريع'}</small>}
+      {phase !== 'end' && phase !== 'lid' && phase !== 'leave' && !boss && <small className="opening-more">{phase === 'closed' ? 'اكبس عشان تفتحه' : moment || opened ? 'اكبس عشان تكمّل' : 'اكبس للتسريع'}</small>}
 
       {phase === 'end' && (
         <div className="opening-end">
           <div>
             {cards.map((card, i) => <span key={card.id} className="end-card"><span className="signed"><CardArt id={card.id} level={card.level} />{!card.was && <NewSign />}</span><b>{nameOf(card.id)}</b>{card.was > 0 && <XpGain id={card.id} from={card.from} to={card.to} wait={600 + i * 350} quiet={special(card)} />}</span>)}
-            {piece && <span className="end-card"><span className="end-pane"><IcePane {...piece} have={piece.index + 1} /></span><b>قطعة ثلج</b><XpBar filled={piece.index + 1} size={piece.need} ice /></span>}
+            {piece && <span className="end-card"><span className="end-pane"><IcePane {...piece} have={piece.index + 1} /></span><b>قطعة ثلج</b><XpBar rarity="ice" filled={piece.index + 1} size={piece.need} /></span>}
           </div>
           <button className="btn" autoFocus onClick={() => { sfx('button'); onClose(); }}>{cards.length === 1 && !piece ? 'خذه' : 'خذهم'}</button>
         </div>
