@@ -33,6 +33,12 @@
 .box-n .stuffed-front { --h0: 206px; left: calc(50% - 56px); width: 112px; }
 .box-n .stuffed-front img { height: 142px; }
 .box-n .stuffed-behind { --turn: 32deg; --h0: 226px; }
+/* الشولكر: غطاه بطير لورا، وكروته معلّقة بالهوا */
+.crate-g .stuffed { bottom: calc(6 * var(--u)); }
+.opening .crate-open.crate-g .crate-lid { transform: translate3d(0, calc(-20 * var(--u)), calc(var(--size) * -1.75)) rotateY(270deg) scale3d(1.012, 1, 1.012); }
+
+.opening-crate-g .opening-lid { transform: translateY(13cqh); }
+@media (max-height: 700px) { .opening-crate-g .opening-lid { transform: translateY(12cqh) scale(.84); } }
 
 /* الشريط */
 .reel-title { font-size: 26px; }
