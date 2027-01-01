@@ -116,7 +116,7 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
           <span className="opening-beam" />
           <Crate kind={kind} unit={kind === 'g' ? 9.5 : 11} className={opened ? 'crate-open' : ''} />
           <h2>{CHESTS[kind].name}</h2>
-          <p>{CHESTS[kind].inside}</p>
+          <p>{countOf(cards.length, 'كرت واحد', 'كرتين', 'كروت', 'كرت')}{CHESTS[kind].shard === 100 && ' وقطعة ثلج'}</p>
         </div>
       )}
       {step && !moment && (
