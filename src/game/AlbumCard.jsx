@@ -21,7 +21,7 @@ export function CardArt({ id, level = 1, still = false }) {
 
 export const NewSign = () => <span className="new-sign"><b>جديد</b></span>;
 
-const ShardIcon = () => (
+export const ShardIcon = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path d="M9 1 20 7 22 16 12 23 3 17 2 8Z" fill="#8fdcfa" stroke="#0d2c4b" strokeWidth="2" strokeLinejoin="round" />
     <path d="M9 1 20 7 12 11 2 8Z" fill="#f4fdff" />
