@@ -101,9 +101,9 @@
 
 <table align="center">
   <tr>
-    <td align="center"><img src="docs/screens/chest.webp" alt="صندوق خشب عم ينفتح" width="200"></td>
-    <td align="center"><img src="docs/screens/shulker.webp" alt="شولكر أخضر عم ينفتح" width="200"></td>
-    <td align="center"><img src="docs/screens/ender.webp" alt="إندر تشست عم ينفتح" width="200"></td>
+    <td align="center"><img src="docs/screens/chest.webp" alt="صندوق خشب مفتوح وطالع منه كرت واحد عليه خيال موب" width="200"></td>
+    <td align="center"><img src="docs/screens/shulker.webp" alt="شولكر أخضر مفتوح وطالع منه كرتين عليهم خيال موب" width="200"></td>
+    <td align="center"><img src="docs/screens/ender.webp" alt="إندر تشست مفتوح وطالع منه 3 كروت عليهم خيال موب" width="200"></td>
     <td align="center"><img src="docs/screens/cards.webp" alt="كروت الموبات بالألبوم" width="200"></td>
   </tr>
   <tr>
