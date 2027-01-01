@@ -142,7 +142,7 @@ export function AlbumPage({ player, epoch, progress, dev, onOpenChest, onShow, o
               level={levelOf(id)}
               onClick={() => tap(id)}
               art={id !== DRAGON && !levelOf(id) && <span className="mob-pane"><IcePane card={id} have={id === album.target ? album.shards : 0} need={ICE_COST} /></span>}
-              note={id === DRAGON ? <small>{dragonText(holder, player)}</small> : id === album.target ? <small dir="ltr">{album.shards}/{album.need}</small> : undefined}
+              note={id === DRAGON ? <small>{dragonText(holder, player)}</small> : id === album.target ? <XpBar rarity="ice" filled={album.shards} size={album.need} mini /> : undefined}
             />
           ))}
         </div>

@@ -105,6 +105,8 @@
 .xp-top .xp-track, .xp-shard + .xp-track { margin-inline-end: 0; }
 .xp-pop { animation: xp-pop .55s var(--out); }
 .xp-pop::after { content: ''; position: absolute; inset: -6px; border: 4px solid var(--sun); border-radius: 17px; opacity: 0; animation: xp-ring .7s .1s ease-out; }
+.xp-mini { width: 84px; height: 24px; }
+.xp-mini .xp-track { height: 24px; margin: 0; border-color: #071d33; }
 
 @keyframes sign-in { from { transform: translateY(-34px) scale(1.7) rotate(-9deg); opacity: 0; } }
 @keyframes xp-pop { from { transform: scale(2.1) rotate(-14deg); } }
