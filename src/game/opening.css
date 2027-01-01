@@ -36,6 +36,8 @@
 /* الشولكر: غطاه بطير لورا، وكروته معلّقة بالهوا */
 .crate-g .stuffed { bottom: calc(6 * var(--u)); }
 .opening .crate-open.crate-g .crate-lid { transform: translate3d(0, calc(-20 * var(--u)), calc(var(--size) * -1.75)) rotateY(270deg) scale3d(1.012, 1, 1.012); }
+.box-g .stuffed-front { --turn: 27deg; --gap: 34px; }
+.box-g .stuffed-behind { --turn: 20deg; }
 
 .opening-crate-g .opening-lid { transform: translateY(13cqh); }
 @media (max-height: 700px) { .opening-crate-g .opening-lid { transform: translateY(12cqh) scale(.84); } }
