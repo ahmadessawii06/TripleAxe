@@ -59,6 +59,13 @@ const FRONT_GAP = 170;
 
 function Stuffed({ behind, shades, count }) {
   const frontAt = RISE_AT + behind.length * RISE_GAP + 120;
+  useEffect(() => {
+    const timers = [
+      ...behind.map((_, i) => setTimeout(() => sfx('flip'), RISE_AT + i * RISE_GAP)),
+      ...Array.from({ length: count }, (_, i) => setTimeout(() => sfx('note', i + 1), frontAt + i * FRONT_GAP)),
+    ];
+    return () => timers.forEach(clearTimeout);
+  }, [behind, count, frontAt]);
   return (
     <>
       {behind.map((id, i) => (
