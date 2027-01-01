@@ -43,7 +43,7 @@ function CardSheet({ id, album, holder, player, showing, onShow, onClose }) {
         <h2>{nameOf(id)}</h2>
         <b className={`tag tag-${rarity}`}>{RARITIES[rarity].name}</b>
         <p>{fact}</p>
-        {level > 0 && id !== DRAGON && <XpBar {...xpOf(album, id)} ice={rarity === 'ice'} />}
+        {level > 0 && id !== DRAGON && <XpBar {...xpOf(album, id)} rarity={rarity} />}
         <small>{progress}</small>
         {level > 0 && player && <button className="btn" disabled={showing} onClick={() => onShow(id)}>{showing ? 'معروض جنب اسمك' : 'اعرضه جنب اسمي'}</button>}
         <button className="btn btn-quiet" onClick={onClose}>رجوع</button>

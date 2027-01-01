@@ -21,12 +21,17 @@ export function CardArt({ id, level = 1, still = false }) {
 
 export const NewSign = () => <span className="new-sign"><b>جديد</b></span>;
 
-// شريط خبرة ماينكرافت: كل خانة نسخة، ولما يتعبّى بطلع المستوى
-export function XpBar({ level, filled, size, gain = false, ice = false }) {
+// شريط التطوير: شارة المستوى، وكل خانة نسخة (أو قطعة ثلج)، وبآخره المستوى الجاي
+export function XpBar({ rarity, level, filled, size }) {
+  const top = level >= TOP;
   return (
-    <span className={`xp${ice ? ' xp-ice' : ''}`} role="img" aria-label={level ? `مستوى ${level}، ${filled} من ${size}` : `${filled} من ${size}`} dir="ltr">
-      <b key={level ?? filled}>{level ?? `${filled}/${size}`}</b>
-      <span>{Array.from({ length: size }, (_, i) => <i key={i} className={i < filled ? `on${gain && i === filled - 1 ? ' xp-gain' : ''}` : ''} />)}</span>
+    <span className={`xp xp-${rarity}${top ? ' xp-top' : ''}`} role="img" aria-label={`${level ? `مستوى ${level}، ` : ''}${top ? 'أعلى مستوى' : `${filled} من ${size}`}`}>
+      {level > 0 && <b key={level} className="xp-badge">{level}</b>}
+      <span key={`bar-${level}`} className="xp-track">
+        <i className="xp-fill" style={{ width: `${(filled / size) * 100}%` }} />
+        {!top && Array.from({ length: size - 1 }, (_, i) => <i key={i} className="xp-tick" style={{ right: `${((i + 1) / size) * 100}%` }} />)}
+        <em dir="ltr">{filled}/{size}</em>
+      </span>
     </span>
   );
 }

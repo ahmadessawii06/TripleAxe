@@ -31,7 +31,7 @@ function XpGain({ id, from, to, wait = 500, quiet = false }) {
   if (up) text = <>ارتفع مستواه <span className="xp-gems" dir="ltr"><Gem size={18} />+{levelGems(id, to.level)}</span></>;
   else if (to.level >= TOP) text = 'أعلى مستوى';
   else if (isIce(id)) text = `+${ICE_LEVEL_COST} قطع ثلج`;
-  return <><XpBar {...now} gain={stage > 0} ice={isIce(id)} /><small className={up && stage === 2 ? 'xp-up' : ''}>{up && stage < 2 ? '\u00a0' : text}</small></>;
+  return <><XpBar {...now} rarity={cardOf(id)[1]} /><small className={up && stage === 2 ? 'xp-up' : ''}>{up && stage < 2 ? '\u00a0' : text}</small></>;
 }
 
 function Moment({ id, level, was, from, to, piece, fit }) {
@@ -178,7 +178,7 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
         <div className="opening-end">
           <div>
             {cards.map((card, i) => <span key={card.id} className="end-card"><span className="signed"><CardArt id={card.id} level={card.level} />{!card.was && <NewSign />}</span><b>{nameOf(card.id)}</b>{card.was > 0 && <XpGain id={card.id} from={card.from} to={card.to} wait={600 + i * 350} quiet={special(card)} />}</span>)}
-            {piece && <span className="end-card"><span className="end-pane"><IcePane {...piece} have={piece.index + 1} /></span><b>قطعة ثلج</b><XpBar filled={piece.index + 1} size={piece.need} ice /></span>}
+            {piece && <span className="end-card"><span className="end-pane"><IcePane {...piece} have={piece.index + 1} /></span><b>قطعة ثلج</b><XpBar rarity="ice" filled={piece.index + 1} size={piece.need} /></span>}
           </div>
           <button className="btn" autoFocus onClick={() => { sfx('button'); onClose(); }}>{cards.length === 1 && !piece ? 'خذه' : 'خذهم'}</button>
         </div>
