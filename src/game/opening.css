@@ -38,6 +38,7 @@
 .opening .crate-open.crate-g .crate-lid { transform: translate3d(0, calc(-20 * var(--u)), calc(var(--size) * -1.75)) rotateY(270deg) scale3d(1.012, 1, 1.012); }
 .box-g .stuffed-front { --turn: 27deg; --gap: 34px; }
 .box-g .stuffed-behind { --turn: 20deg; }
+.box-e .stuffed-front { --turn: 25deg; --gap: 14px; }
 .box-g .stuffed .card-art { animation: levitate 1.5s calc(var(--i, 1) * -.6s) ease-in-out infinite alternate; }
 
 .opening-crate-g .opening-lid { transform: translateY(13cqh); }
