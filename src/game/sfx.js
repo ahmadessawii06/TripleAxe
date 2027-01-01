@@ -83,7 +83,8 @@ const effects = {
 };
 
 export function sfx(name, arg) {
-  if (!enabled) return;
+  // قبل أول لمسة المتصفح بجمّع الأصوات، وبطلّعهم كلهم مرة وحدة
+  if (!enabled || navigator.userActivation?.hasBeenActive === false) return;
   try {
     effects[name](arg);
   } catch {
