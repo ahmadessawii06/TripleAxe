@@ -72,7 +72,7 @@ function Stuffed({ behind, shades, count }) {
         <span key={id} className={`stuffed stuffed-behind stuffed-${cardOf(id)[1]}`} style={{ '--at': i - (behind.length - 1) / 2, animationDelay: `${RISE_AT + i * RISE_GAP}ms` }}><CardArt id={id} still /></span>
       ))}
       {Array.from({ length: count }, (_, i) => (
-        <span key={i} className="stuffed stuffed-front" style={{ '--at': i - (count - 1) / 2, animationDelay: `${frontAt + i * FRONT_GAP}ms` }}><span className="card-art"><Shade ids={shades} every={380 + i * 70} /></span></span>
+        <span key={i} className="stuffed stuffed-front" style={{ '--at': i - (count - 1) / 2, '--i': i, animationDelay: `${frontAt + i * FRONT_GAP}ms` }}><span className="card-art"><Shade ids={shades} every={380 + i * 70} /></span></span>
       ))}
     </>
   );

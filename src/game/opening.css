@@ -38,6 +38,7 @@
 .opening .crate-open.crate-g .crate-lid { transform: translate3d(0, calc(-20 * var(--u)), calc(var(--size) * -1.75)) rotateY(270deg) scale3d(1.012, 1, 1.012); }
 .box-g .stuffed-front { --turn: 27deg; --gap: 34px; }
 .box-g .stuffed-behind { --turn: 20deg; }
+.box-g .stuffed .card-art { animation: levitate 1.5s calc(var(--i, 1) * -.6s) ease-in-out infinite alternate; }
 
 .opening-crate-g .opening-lid { transform: translateY(13cqh); }
 @media (max-height: 700px) { .opening-crate-g .opening-lid { transform: translateY(12cqh) scale(.84); } }
@@ -104,6 +105,7 @@
 @keyframes crate-drop { from { transform: translateY(-70cqh); } 70% { transform: scale(1.08, .9); } }
 @keyframes crate-zoom { to { transform: scale(2.6); opacity: 0; } }
 @keyframes stuffed { from { transform: rotateX(20deg) translate3d(0, 20px, 0) scale(.3); } }
+@keyframes levitate { from { transform: translateY(5px); } to { transform: translateY(-7px); } }
 @keyframes beam { from { opacity: 0; scale: .2 0; } }
 @keyframes won { 40% { transform: scale(1.09); } }
 @keyframes prize { from { transform: scale(.3); opacity: 0; } }
