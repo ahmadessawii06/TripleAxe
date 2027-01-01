@@ -79,6 +79,11 @@ const storyKey = (player) => `tripleaxe-story-${player ?? 'guest'}`;
 export const readStories = (player) => read(storyKey(player)) ?? [];
 export const sawStory = (player, id) => write(storyKey(player), [...new Set([...readStories(player), id])]);
 
+// آخر يوم فتح فيه اللعبة، وشو أحمد حكاله
+const visitKey = (player) => `tripleaxe-visit-${player ?? 'guest'}`;
+export const readVisit = (player) => read(visitKey(player));
+export const saveVisit = (player, visit) => write(visitKey(player), visit);
+
 const accountKey = (player) => `${KEY}-${player}`;
 export function loadAccount(player) {
   if (!player) return { progress: loadLocal() };
