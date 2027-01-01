@@ -30,6 +30,9 @@
 .stuffed-behind .card-art { filter: brightness(.82); }
 .stuffed-rare .card-art { box-shadow: 0 0 0 4px #bfe0ff; }
 .stuffed-legend .card-art { box-shadow: 0 0 0 4px #ffe08a; }
+.box-n .stuffed-front { --h0: 206px; left: calc(50% - 56px); width: 112px; }
+.box-n .stuffed-front img { height: 142px; }
+.box-n .stuffed-behind { --turn: 32deg; --h0: 226px; }
 
 /* الشريط */
 .reel-title { font-size: 26px; }
