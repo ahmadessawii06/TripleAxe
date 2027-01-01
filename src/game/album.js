@@ -108,9 +108,9 @@ const rankOf = (id) => RANKS.indexOf(cardOf(id)[1]);
 
 // كل صندوق شو ممكن يطلّع
 export const CHESTS = {
-  n: { name: 'صندوق خشب', inside: 'كرت، ويمكن قطعة ثلج', cards: 1, odds: { common: 74, rare: 22, legend: 4 }, shard: 8, ice: 0.2 },
-  g: { name: 'شولكر', inside: 'كرتين، ويمكن قطعة ثلج', cards: 2, odds: { common: 52, rare: 37, legend: 11 }, shard: 40, ice: 0.5 },
-  e: { name: 'إندر تشست', inside: '3 كروت نادرة وفوق، وقطعة ثلج أكيد', cards: 3, odds: { common: 0, rare: 68, legend: 32 }, shard: 100, ice: 2 },
+  n: { name: 'صندوق خشب', cards: 1, odds: { common: 74, rare: 22, legend: 4 }, shard: 8, ice: 0.2 },
+  g: { name: 'شولكر', cards: 2, odds: { common: 52, rare: 37, legend: 11 }, shard: 40, ice: 0.5 },
+  e: { name: 'إندر تشست', cards: 3, odds: { common: 0, rare: 68, legend: 32 }, shard: 100, ice: 2 },
 };
 export const ENDER_EVERY = 10;
 
