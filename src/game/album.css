@@ -89,6 +89,7 @@
 
 /* شريط الخبرة */
 .xp { --c1: #a6ee8b; --c2: #4bb84a; position: relative; display: flex; align-items: center; width: 230px; max-width: 100%; height: 38px; }
+.xp-rare { --c1: #9fd4ff; --c2: #2f86dd; }
 .xp-track { position: relative; flex: 1; height: 26px; margin-inline: -9px; overflow: hidden; border: 3px solid var(--ink); border-radius: 9px; background: #2b4a63; box-shadow: inset 0 3px 0 #0003; }
 .xp-fill { position: absolute; inset: 0 0 0 auto; background: linear-gradient(var(--c1) 38%, var(--c2) 38%); transition: width .5s var(--out); }
 .xp-tick { position: absolute; top: 0; bottom: 0; width: 2px; background: #16324a73; }
