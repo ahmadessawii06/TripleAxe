@@ -14,9 +14,9 @@ export function Crate({ kind, unit = 5, className = '' }) {
   useLayoutEffect(() => {
     const [spin] = open ? turn.current.getAnimations() : [];
     if (!spin) return;
-    const angle = 36 + 360 * (spin.effect.getComputedTiming().progress ?? 0);
+    const angle = (36 + 360 * (spin.effect.getComputedTiming().progress ?? 0)) % 360;
     spin.cancel();
-    turn.current.animate([{ transform: `rotateX(-27deg) rotateY(${angle}deg)` }, { transform: 'rotateX(-27deg) rotateY(396deg)' }], { duration: 450, easing: 'cubic-bezier(.2, .8, .3, 1)' });
+    turn.current.animate([{ transform: `rotateX(-27deg) rotateY(${angle}deg)` }, { transform: 'rotateX(-27deg) rotateY(360deg)' }], { duration: 450, easing: 'cubic-bezier(.2, .8, .3, 1)' });
   }, [open]);
 
   return (

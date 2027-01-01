@@ -27,6 +27,7 @@
 .crate-n i { filter: brightness(1.12); }
 
 @keyframes crate-spin { to { transform: rotateX(-27deg) rotateY(396deg); } }
+.crate-open .crate-turn { transform: rotateX(-27deg); animation: none; }
 .crate-open .glow { opacity: 1; }
 .crate-open .crate-lid { transform: rotateX(105deg); transition: transform .5s cubic-bezier(.3, 1.5, .6, 1); }
 .crate-open.crate-g .crate-lid { transform: translateY(calc(-9 * var(--u))) rotateY(270deg) scale3d(1.012, 1, 1.012); transition: transform .8s var(--out); }
