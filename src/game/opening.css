@@ -85,8 +85,8 @@
 
 .reel-got { display: flex; justify-content: center; gap: 10px; }
 .reel-got > * { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 12px; }
-.reel-got > span:not(.card-art) { background: #ffffff1f; color: #ffffff8c; font-size: 24px; font-weight: 700; }
-.reel-got > .got-now { box-shadow: 0 0 0 3px var(--sun); color: #fff; }
+.reel-got > span:not(.card-art) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); background: #ffffff52; }
+.reel-got > .got-now { box-shadow: 0 0 0 3px var(--sun); background: #ffe2a0; }
 
 .opening-end { position: relative; z-index: 4; display: grid; gap: 12px; width: min(100% - 32px, 380px); }
 .opening-end > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 14px; }

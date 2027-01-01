@@ -162,7 +162,7 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
         <>
           <h2 className="reel-title">{cards.length === 1 ? 'شو طلعلك؟' : `الكرت ${step.spin + 1} من ${cards.length}`}</h2>
           <Reel key={phase} kind={kind} card={cards[step.spin].id} isNew={!cards[step.spin].was} last={step.spin === cards.length - 1} hurry={hurry} voice={!special(cards[step.spin])} boss={isBoss(cards[step.spin].id) && !cards[step.spin].was} onDone={next} />
-          {cards.length > 1 && <div className="reel-got">{cards.map(({ id }, i) => (i < got ? <CardArt key={i} id={id} still /> : <span key={i} className={i === got ? 'got-now' : ''}>؟</span>))}</div>}
+          {cards.length > 1 && <div className="reel-got">{cards.map(({ id }, i) => (i < got ? <CardArt key={i} id={id} still /> : <span key={i} className={i === got ? 'got-now' : ''}><Shade ids={stuffed.shades} every={380 + i * 70} /></span>))}</div>}
         </>
       )}
       {boss && <BossWin key={phase} id={moment.id} text="كرت جديد بألبومك" onDone={next} />}
