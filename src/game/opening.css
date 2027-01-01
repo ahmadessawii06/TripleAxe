@@ -19,9 +19,13 @@
 
 /* الكروت محشورة جوا الصندوق: واقفين جوا المجسم نفسه، فحافته بتغطي تحتهم */
 .opening-crate p { font-size: 22px; font-weight: 700; color: #ffffffe6; }
+.box-n { --frame: #ffd98a; --face: radial-gradient(circle at 50% 38%, #e8b45c, #8a5a20); }
+.box-g { --frame: #d8ff8a; --face: radial-gradient(circle at 50% 38%, #b6f23f, #4d8f12); }
+.box-e { --frame: #8dffe0; --face: radial-gradient(circle at 50% 38%, #35d6ae, #0c5a50); }
 .stuffed { --h0: 192px; --turn: 21deg; --z: 14px; --gap: 8px; position: absolute; bottom: calc((var(--base) - 3) * var(--u)); left: calc(50% - 48px); width: 96px; height: var(--h0); transform-origin: 50% 100%; backface-visibility: hidden; transform: rotateX(20deg) translate3d(calc(var(--at) * var(--gap)), 0, calc(var(--z) - var(--at) * var(--at) * 4px)) rotate(calc(var(--at) * var(--turn))); animation: stuffed .6s cubic-bezier(.2, 1.4, .45, 1) backwards; }
 .stuffed .card-art { width: 100%; height: 100%; place-items: start center; box-shadow: 0 0 0 4px #fff; }
 .stuffed .card-art img { height: 124px; }
+.stuffed-front .card-art { background: var(--face); box-shadow: 0 0 0 5px var(--frame), 0 0 26px var(--frame); }
 .stuffed-behind { --h0: 262px; --turn: 15deg; --z: -24px; }
 .stuffed-behind .card-art { filter: brightness(.82); }
 .stuffed-rare .card-art { box-shadow: 0 0 0 4px #bfe0ff; }

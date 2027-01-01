@@ -149,7 +149,7 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
       {phase !== 'end' && !boss && <button className="opening-tap" onClick={tap} disabled={phase === 'lid' || phase === 'leave'} aria-label={phase === 'closed' ? 'افتح الصندوق' : moment || opened ? 'كمّل' : 'أسرع'} autoFocus />}
 
       {(phase === 'closed' || opened) && (
-        <div className={`opening-crate${opened ? ' opening-lid' : ''}${phase === 'leave' ? ' opening-leave' : ''}`}>
+        <div className={`opening-crate box-${kind}${opened ? ' opening-lid' : ''}${phase === 'leave' ? ' opening-leave' : ''}`}>
           <span className="opening-beam" />
           <Crate kind={kind} unit={kind === 'g' ? 9.5 : 11} className={opened ? 'crate-open' : ''}>{opened && <Stuffed {...stuffed} count={cards.length} />}</Crate>
           <h2>{CHESTS[kind].name}</h2>
