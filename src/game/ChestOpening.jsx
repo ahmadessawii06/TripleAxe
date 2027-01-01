@@ -5,6 +5,7 @@ import { Crate } from './Crate';
 import { Gem } from './Icon';
 import { IcePane, LoosePiece } from './IcePane';
 import { Reel } from './Reel';
+import { Shade } from './Shade';
 import { CARDS, CHESTS, ICE_LEVEL_COST, RANKS, RARITIES, TOP, cardOf, countOf, isBoss, levelGems } from './album';
 import { nameOf } from './levels';
 import { isIce, resultOf, special } from './loot';
@@ -43,23 +44,28 @@ function Moment({ id, level, was, from, to, piece, fit }) {
   return <><span className="signed"><CardArt id={id} level={level} />{!was && <NewSign />}</span><h2>{nameOf(id)}</h2><b className={`tag tag-${rarity}`}>{RARITIES[rarity].name}</b>{was > 0 && <XpGain id={id} from={from} to={to} wait={1500} />}</>;
 }
 
-// ورا: عينة حقيقية من نفس الصندوق
+// قدام: كروت بعدد الصندوق عليها خيالات، هدول اللي إله. وورا: عينة حقيقية من نفس الصندوق
 const BEHIND = { n: ['common', 'common'], g: ['common', 'rare', 'legend'], e: ['rare', 'legend', 'legend', 'rare'] };
 const shuffle = (list) => list.map((id) => [Math.random(), id]).sort((a, b) => a[0] - b[0]).map(([, id]) => id);
 function stuffedOf(kind) {
   const pool = shuffle(CARDS.filter(([, rarity]) => CHESTS[kind].odds[rarity] > 0).map(([id]) => id));
   const behind = [];
   for (const rarity of BEHIND[kind]) behind.push(pool.find((id) => cardOf(id)[1] === rarity && !behind.includes(id)));
-  return { behind };
+  return { behind, shades: pool.filter((id) => !behind.includes(id)).slice(0, 10) };
 }
 const RISE_AT = 260;
 const RISE_GAP = 90;
+const FRONT_GAP = 170;
 
-function Stuffed({ behind }) {
+function Stuffed({ behind, shades, count }) {
+  const frontAt = RISE_AT + behind.length * RISE_GAP + 120;
   return (
     <>
       {behind.map((id, i) => (
         <span key={id} className={`stuffed stuffed-behind stuffed-${cardOf(id)[1]}`} style={{ '--at': i - (behind.length - 1) / 2, animationDelay: `${RISE_AT + i * RISE_GAP}ms` }}><CardArt id={id} still /></span>
+      ))}
+      {Array.from({ length: count }, (_, i) => (
+        <span key={i} className="stuffed stuffed-front" style={{ '--at': i - (count - 1) / 2, animationDelay: `${frontAt + i * FRONT_GAP}ms` }}><span className="card-art"><Shade ids={shades} every={380 + i * 70} /></span></span>
       ))}
     </>
   );
@@ -137,7 +143,7 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
       {(phase === 'closed' || opened) && (
         <div className={`opening-crate${opened ? ' opening-lid' : ''}${phase === 'leave' ? ' opening-leave' : ''}`}>
           <span className="opening-beam" />
-          <Crate kind={kind} unit={kind === 'g' ? 9.5 : 11} className={opened ? 'crate-open' : ''}>{opened && <Stuffed {...stuffed} />}</Crate>
+          <Crate kind={kind} unit={kind === 'g' ? 9.5 : 11} className={opened ? 'crate-open' : ''}>{opened && <Stuffed {...stuffed} count={cards.length} />}</Crate>
           <h2>{CHESTS[kind].name}</h2>
           <p>{countOf(cards.length, 'كرت واحد', 'كرتين', 'كروت', 'كرت')}{CHESTS[kind].shard === 100 && ' وقطعة ثلج'}</p>
         </div>
