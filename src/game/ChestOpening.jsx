@@ -56,6 +56,7 @@ function stuffedOf(kind) {
 const RISE_AT = 260;
 const RISE_GAP = 90;
 const FRONT_GAP = 170;
+const SPARKS = Array.from({ length: 14 }, (_, i) => ({ left: `${(i * 37 + 9) % 94}%`, animationDelay: `${-((i * 610) % 1500)}ms` }));
 
 function Stuffed({ behind, shades, count }) {
   const frontAt = RISE_AT + behind.length * RISE_GAP + 120;
@@ -152,6 +153,7 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
         <div className={`opening-crate box-${kind}${opened ? ' opening-lid' : ''}${phase === 'leave' ? ' opening-leave' : ''}`}>
           <span className="opening-beam" />
           <Crate kind={kind} unit={kind === 'g' ? 9.5 : 11} className={opened ? 'crate-open' : ''}>{opened && <Stuffed {...stuffed} count={cards.length} />}</Crate>
+          {opened && kind === 'e' && <span className="ender-sparks" aria-hidden="true">{SPARKS.map((style, i) => <i key={i} style={style} />)}</span>}
           <h2>{CHESTS[kind].name}</h2>
           <p>{countOf(cards.length, 'كرت واحد', 'كرتين', 'كروت', 'كرت')}{CHESTS[kind].shard === 100 && ' وقطعة ثلج'}</p>
         </div>

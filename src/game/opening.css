@@ -40,6 +40,11 @@
 .box-g .stuffed-behind { --turn: 20deg; }
 .box-e .stuffed-front { --turn: 25deg; --gap: 14px; }
 .box-g .stuffed .card-art { animation: levitate 1.5s calc(var(--i, 1) * -.6s) ease-in-out infinite alternate; }
+/* الإندر: شرار البوابة */
+.ender-sparks { position: absolute; z-index: 2; inset: 0 -60px 45%; pointer-events: none; }
+.ender-sparks i { position: absolute; bottom: 0; width: 8px; height: 8px; background: #d66bff; box-shadow: 0 0 10px #c04dff; animation: ender-spark 1.5s linear infinite; }
+[data-motion='less'] .ender-sparks { display: none; }
+.ender-sparks i:nth-child(3n) { width: 5px; height: 5px; background: #7dffd9; box-shadow: 0 0 10px #2affc0; }
 
 .opening-crate-g .opening-lid { transform: translateY(13cqh); }
 @media (max-height: 700px) { .opening-crate-g .opening-lid { transform: translateY(12cqh) scale(.84); } }
@@ -107,6 +112,7 @@
 @keyframes crate-zoom { to { transform: scale(2.6); opacity: 0; } }
 @keyframes stuffed { from { transform: rotateX(20deg) translate3d(0, 20px, 0) scale(.3); } }
 @keyframes levitate { from { transform: translateY(5px); } to { transform: translateY(-7px); } }
+@keyframes ender-spark { from { translate: 0 0; scale: 0; } 20% { scale: 1; } to { translate: 0 -46cqh; scale: 0; } }
 @keyframes beam { from { opacity: 0; scale: .2 0; } }
 @keyframes won { 40% { transform: scale(1.09); } }
 @keyframes prize { from { transform: scale(.3); opacity: 0; } }
