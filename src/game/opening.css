@@ -14,7 +14,10 @@
 .opening-crate p { font-size: 18px; font-weight: 600; color: #ffffffd9; }
 .opening-beam { position: absolute; bottom: 45%; left: 50%; width: 300px; height: 70cqh; translate: -50% 0; background: linear-gradient(to top, #fff, #fff0 85%); clip-path: polygon(36% 100%, 64% 100%, 100% 0, 0 0); opacity: 0; }
 .opening-lid .opening-beam { opacity: .5; animation: beam .7s .15s backwards; }
-.opening-lid { animation: crate-zoom .4s .75s forwards cubic-bezier(.6, 0, 1, .6); }
+.opening-crate { transition: transform .45s var(--out); }
+.opening-lid { transform: translateY(7cqh); }
+.opening-leave { animation: crate-zoom .38s forwards cubic-bezier(.6, 0, 1, .6); }
+
 
 /* الشريط */
 .reel-title { font-size: 26px; }

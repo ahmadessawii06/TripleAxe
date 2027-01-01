@@ -49,7 +49,7 @@ const SOUNDS = ['hit-common', 'hit-rare', 'hit-legend', 'hit-ice', 'thud', 'leve
 export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
   const kind = chest[0];
   const [{ cards, piece, steps }] = useState(() => resultOf(owner, progress, chest));
-  const [phase, setPhase] = useState('closed'); // closed, lid, وبعدها رقم الخطوة، وآخرها end
+  const [phase, setPhase] = useState('closed'); // closed, lid (بنفتح), inside (طلع اللي جواه), leave, وبعدها رقم الخطوة، وآخرها end
   const [hurry, setHurry] = useState(false);
   const step = typeof phase === 'number' ? steps[phase] : null;
   const moment = step && step.spin === undefined ? step : null;
@@ -59,8 +59,9 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
   useEffect(() => { [`open-${kind}`, `bed-${kind}-3`, `bed-${kind}-5`, `note-${kind}`, ...SOUNDS, ...steps.flatMap(({ id }) => (id ? voiceOf(id) : [])), ...cards.map(({ id }) => voiceOf(id)), ...steps.flatMap(({ id, was }) => (id && !was && isBoss(id) ? `boss-${id.replace(':', '-')}` : []))].forEach(loadSound); }, [kind, cards, steps]);
 
   useEffect(() => {
-    if (phase !== 'lid') return undefined;
-    const timer = setTimeout(() => setPhase(0), 1150);
+    const [after, wait] = { lid: ['inside', 800], inside: ['leave', 3000], leave: [0, 380] }[phase] ?? [];
+    if (!wait) return undefined;
+    const timer = setTimeout(() => setPhase(after), wait);
     return () => clearTimeout(timer);
   }, [phase]);
 
@@ -99,19 +100,21 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
       playSound(`open-${kind}`);
       onOpened(chest);
       setPhase('lid');
-    } else if (moment) next();
+    } else if (phase === 'inside') setPhase('leave');
+    else if (moment) next();
     else setHurry(true);
   };
 
+  const opened = phase === 'lid' || phase === 'inside' || phase === 'leave';
   const mood = moment ? (moment.id ? cardOf(moment.id)[1] : 'ice') : phase === 'end' ? top : `crate-${kind}`;
   return (
     <div className={`opening opening-${mood}`} role="dialog" aria-modal="true" aria-label={CHESTS[kind].name}>
-      {phase !== 'end' && !boss && <button className="opening-tap" onClick={tap} disabled={phase === 'lid'} aria-label={phase === 'closed' ? 'افتح الصندوق' : moment ? 'كمّل' : 'أسرع'} autoFocus />}
+      {phase !== 'end' && !boss && <button className="opening-tap" onClick={tap} disabled={phase === 'lid' || phase === 'leave'} aria-label={phase === 'closed' ? 'افتح الصندوق' : moment || opened ? 'كمّل' : 'أسرع'} autoFocus />}
 
-      {(phase === 'closed' || phase === 'lid') && (
-        <div className={`opening-crate${phase === 'lid' ? ' opening-lid' : ''}`}>
+      {(phase === 'closed' || opened) && (
+        <div className={`opening-crate${opened ? ' opening-lid' : ''}${phase === 'leave' ? ' opening-leave' : ''}`}>
           <span className="opening-beam" />
-          <Crate kind={kind} unit={kind === 'g' ? 9.5 : 11} className={phase === 'lid' ? 'crate-open' : ''} />
+          <Crate kind={kind} unit={kind === 'g' ? 9.5 : 11} className={opened ? 'crate-open' : ''} />
           <h2>{CHESTS[kind].name}</h2>
           <p>{CHESTS[kind].inside}</p>
         </div>
@@ -130,7 +133,7 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
           <Moment {...moment} />
         </div>
       )}
-      {phase !== 'end' && phase !== 'lid' && !boss && <small className="opening-more">{phase === 'closed' ? 'اكبس عشان تفتحه' : moment ? 'اكبس عشان تكمّل' : 'اكبس للتسريع'}</small>}
+      {phase !== 'end' && phase !== 'lid' && phase !== 'leave' && !boss && <small className="opening-more">{phase === 'closed' ? 'اكبس عشان تفتحه' : moment || opened ? 'اكبس عشان تكمّل' : 'اكبس للتسريع'}</small>}
 
       {phase === 'end' && (
         <div className="opening-end">
