@@ -40,6 +40,7 @@ export function XpBar({ rarity, level, filled, size }) {
         {!top && Array.from({ length: size - 1 }, (_, i) => <i key={i} className="xp-tick" style={{ right: `${((i + 1) / size) * 100}%` }} />)}
         <em dir="ltr">{filled}/{size}</em>
       </span>
+      {level > 0 && !top && <b className="xp-next">{level + 1}</b>}
     </span>
   );
 }
