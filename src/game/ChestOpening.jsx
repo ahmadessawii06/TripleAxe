@@ -5,7 +5,7 @@ import { Crate } from './Crate';
 import { Gem } from './Icon';
 import { IcePane, LoosePiece } from './IcePane';
 import { Reel } from './Reel';
-import { CHESTS, ICE_LEVEL_COST, RANKS, RARITIES, TOP, cardOf, countOf, isBoss, levelGems } from './album';
+import { CARDS, CHESTS, ICE_LEVEL_COST, RANKS, RARITIES, TOP, cardOf, countOf, isBoss, levelGems } from './album';
 import { nameOf } from './levels';
 import { isIce, resultOf, special } from './loot';
 import { loadSound, playSound, sfx, voiceOf } from './sfx';
@@ -43,12 +43,35 @@ function Moment({ id, level, was, from, to, piece, fit }) {
   return <><span className="signed"><CardArt id={id} level={level} />{!was && <NewSign />}</span><h2>{nameOf(id)}</h2><b className={`tag tag-${rarity}`}>{RARITIES[rarity].name}</b>{was > 0 && <XpGain id={id} from={from} to={to} wait={1500} />}</>;
 }
 
+// ورا: عينة حقيقية من نفس الصندوق
+const BEHIND = { n: ['common', 'common'], g: ['common', 'rare', 'legend'], e: ['rare', 'legend', 'legend', 'rare'] };
+const shuffle = (list) => list.map((id) => [Math.random(), id]).sort((a, b) => a[0] - b[0]).map(([, id]) => id);
+function stuffedOf(kind) {
+  const pool = shuffle(CARDS.filter(([, rarity]) => CHESTS[kind].odds[rarity] > 0).map(([id]) => id));
+  const behind = [];
+  for (const rarity of BEHIND[kind]) behind.push(pool.find((id) => cardOf(id)[1] === rarity && !behind.includes(id)));
+  return { behind };
+}
+const RISE_AT = 260;
+const RISE_GAP = 90;
+
+function Stuffed({ behind }) {
+  return (
+    <>
+      {behind.map((id, i) => (
+        <span key={id} className={`stuffed stuffed-behind stuffed-${cardOf(id)[1]}`} style={{ '--at': i - (behind.length - 1) / 2, animationDelay: `${RISE_AT + i * RISE_GAP}ms` }}><CardArt id={id} still /></span>
+      ))}
+    </>
+  );
+}
+
 const SOUNDS = ['hit-common', 'hit-rare', 'hit-legend', 'hit-ice', 'thud', 'levelup', 'ice-break'];
 
 // صندوق واحد: بنفتح، وبعدها كل كرت لحاله، والأفخم بالآخر
 export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
   const kind = chest[0];
   const [{ cards, piece, steps }] = useState(() => resultOf(owner, progress, chest));
+  const [stuffed] = useState(() => stuffedOf(kind));
   const [phase, setPhase] = useState('closed'); // closed, lid (بنفتح), inside (طلع اللي جواه), leave, وبعدها رقم الخطوة، وآخرها end
   const [hurry, setHurry] = useState(false);
   const step = typeof phase === 'number' ? steps[phase] : null;
@@ -114,7 +137,7 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
       {(phase === 'closed' || opened) && (
         <div className={`opening-crate${opened ? ' opening-lid' : ''}${phase === 'leave' ? ' opening-leave' : ''}`}>
           <span className="opening-beam" />
-          <Crate kind={kind} unit={kind === 'g' ? 9.5 : 11} className={opened ? 'crate-open' : ''} />
+          <Crate kind={kind} unit={kind === 'g' ? 9.5 : 11} className={opened ? 'crate-open' : ''}>{opened && <Stuffed {...stuffed} />}</Crate>
           <h2>{CHESTS[kind].name}</h2>
           <p>{countOf(cards.length, 'كرت واحد', 'كرتين', 'كروت', 'كرت')}{CHESTS[kind].shard === 100 && ' وقطعة ثلج'}</p>
         </div>
