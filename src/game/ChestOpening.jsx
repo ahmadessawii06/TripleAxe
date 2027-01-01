@@ -7,7 +7,7 @@ import { IcePane, LoosePiece } from './IcePane';
 import { Reel } from './Reel';
 import { Shade } from './Shade';
 import { CARDS, CHESTS, ICE_LEVEL_COST, RANKS, RARITIES, TOP, cardOf, countOf, isBoss, levelGems } from './album';
-import { nameOf } from './levels';
+import { artSrc, nameOf } from './levels';
 import { isIce, resultOf, special } from './loot';
 import { loadSound, playSound, sfx, voiceOf } from './sfx';
 import './opening.css';
@@ -85,6 +85,7 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
   const top = cards.reduce((best, { id }) => (RANKS.indexOf(cardOf(id)[1]) > RANKS.indexOf(best) ? cardOf(id)[1] : best), 'common');
   const got = phase === 'end' ? cards.length : typeof phase === 'number' ? steps.slice(0, phase).filter(({ spin }) => spin !== undefined).length : 0;
 
+  useEffect(() => { [...stuffed.behind, ...stuffed.shades].forEach((id) => { new Image().src = artSrc(id); }); }, [stuffed]);
   useEffect(() => { [`open-${kind}`, `bed-${kind}-3`, `bed-${kind}-5`, `note-${kind}`, ...SOUNDS, ...steps.flatMap(({ id }) => (id ? voiceOf(id) : [])), ...cards.map(({ id }) => voiceOf(id)), ...steps.flatMap(({ id, was }) => (id && !was && isBoss(id) ? `boss-${id.replace(':', '-')}` : []))].forEach(loadSound); }, [kind, cards, steps]);
 
   useEffect(() => {
