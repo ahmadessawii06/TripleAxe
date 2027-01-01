@@ -32,7 +32,7 @@ function CardSheet({ id, album, holder, player, showing, onShow, onClose }) {
   const [, rarity, fact] = cardOf(id);
   const level = id === DRAGON ? Number(holder === player && Boolean(player)) : album.levels[id] ?? 0;
   const next = rarity !== 'ice' && nextCopies(level);
-  let progress = level >= TOP ? 'وصل أعلى مستوى' : next ? `كمان ${countOf(next - album.copies[id], 'نسخة', 'نسختين', 'نسخ', 'نسخة')} للمستوى ${level + 1}، وبتاخد ${levelGems(id, level + 1)} زمردة` : '';
+  let progress = next ? `كمان ${countOf(next - album.copies[id], 'نسخة', 'نسختين', 'نسخ', 'نسخة')} للمستوى ${level + 1}، وبتاخد ${levelGems(id, level + 1)} زمردة` : '';
   if (id === DRAGON) progress = dragonText(holder, player);
   else if (rarity === 'ice' && level < TOP) progress = id === album.target ? `معك ${album.shards} من ${album.need} قطع ${level ? 'للمستوى الجاي' : ''}` : 'دوره بعد ما تكمّل اللي قبله';
   const pane = rarity === 'ice' && id !== DRAGON && (!level || (id === album.target && album.shards > 0));
@@ -44,7 +44,7 @@ function CardSheet({ id, album, holder, player, showing, onShow, onClose }) {
         <b className={`tag tag-${rarity}`}>{RARITIES[rarity].name}</b>
         <p>{fact}</p>
         {level > 0 && id !== DRAGON && <XpBar {...xpOf(album, id)} rarity={rarity} />}
-        <small>{progress}</small>
+        {progress && <small>{progress}</small>}
         {level > 0 && player && <button className="btn" disabled={showing} onClick={() => onShow(id)}>{showing ? 'معروض جنب اسمك' : 'اعرضه جنب اسمي'}</button>}
         <button className="btn btn-quiet" onClick={onClose}>رجوع</button>
       </div>

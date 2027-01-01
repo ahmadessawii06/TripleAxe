@@ -29,7 +29,7 @@ function XpGain({ id, from, to, wait = 500, quiet = false }) {
   const left = to.size - to.filled;
   let text = `ضايل ${countOf(left, 'نسخة', 'نسختين', 'نسخ', 'نسخة')}`;
   if (up) text = <>ارتفع مستواه <span className="xp-gems" dir="ltr"><Gem size={18} />+{levelGems(id, to.level)}</span></>;
-  else if (to.level >= TOP) text = 'أعلى مستوى';
+  else if (to.level >= TOP) text = '';
   else if (isIce(id)) text = `+${ICE_LEVEL_COST} قطع ثلج`;
   return <><XpBar {...now} rarity={cardOf(id)[1]} up={up && stage === 2} /><small className={up && stage === 2 ? 'xp-up' : ''}>{up && stage < 2 ? '\u00a0' : text}</small></>;
 }
