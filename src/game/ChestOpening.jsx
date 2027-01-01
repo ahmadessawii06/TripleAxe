@@ -31,7 +31,7 @@ function XpGain({ id, from, to, wait = 500, quiet = false }) {
   if (up) text = <>ارتفع مستواه <span className="xp-gems" dir="ltr"><Gem size={18} />+{levelGems(id, to.level)}</span></>;
   else if (to.level >= TOP) text = 'أعلى مستوى';
   else if (isIce(id)) text = `+${ICE_LEVEL_COST} قطع ثلج`;
-  return <><XpBar {...now} rarity={cardOf(id)[1]} /><small className={up && stage === 2 ? 'xp-up' : ''}>{up && stage < 2 ? '\u00a0' : text}</small></>;
+  return <><XpBar {...now} rarity={cardOf(id)[1]} up={up && stage === 2} /><small className={up && stage === 2 ? 'xp-up' : ''}>{up && stage < 2 ? '\u00a0' : text}</small></>;
 }
 
 function Moment({ id, level, was, from, to, piece, fit }) {

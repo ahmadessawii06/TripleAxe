@@ -30,11 +30,11 @@ const ShardIcon = () => (
 );
 
 // شريط التطوير: شارة المستوى، وكل خانة نسخة (أو قطعة ثلج)، وبآخره المستوى الجاي
-export function XpBar({ rarity, level, filled, size }) {
+export function XpBar({ rarity, level, filled, size, up = false }) {
   const top = level >= TOP;
   return (
     <span className={`xp xp-${rarity}${top ? ' xp-top' : ''}`} role="img" aria-label={`${level ? `مستوى ${level}، ` : ''}${top ? 'أعلى مستوى' : `${filled} من ${size}`}`}>
-      <b key={level} className={`xp-badge${level ? '' : ' xp-shard'}`}>{level || <ShardIcon />}</b>
+      <b key={level} className={`xp-badge${level ? '' : ' xp-shard'}${up ? ' xp-pop' : ''}`}>{level || <ShardIcon />}</b>
       <span key={`bar-${level}`} className="xp-track">
         <i className="xp-fill" style={{ width: `${(filled / size) * 100}%` }} />
         {!top && Array.from({ length: size - 1 }, (_, i) => <i key={i} className="xp-tick" style={{ right: `${((i + 1) / size) * 100}%` }} />)}
