@@ -105,8 +105,8 @@
 .end-card small, .prize small { min-height: 1.5em; font-size: 14.5px; font-weight: 700; color: #ffffffd9; }
 .prize small { font-size: 19px; }
 .xp-up { color: #9dff5c; animation: xp-pop .4s var(--out); }
-.end-card .xp { width: 88%; }
-.prize .xp { width: 210px; }
+.end-card .xp { width: 100%; }
+.prize .xp { width: 250px; margin-top: 6px; }
 
 @keyframes crate-drop { from { transform: translateY(-70cqh); } 70% { transform: scale(1.08, .9); } }
 @keyframes crate-zoom { to { transform: scale(2.6); opacity: 0; } }
