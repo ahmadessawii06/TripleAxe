@@ -1,4 +1,4 @@
-import { withAlbum } from './album';
+import { withAlbum } from '../album/album';
 
 const KEY = 'tripleaxe-progress-v1';
 const DEV_KEY = 'tripleaxe-dev-mode';
@@ -20,7 +20,7 @@ export function saveDevMode(on) {
   }
 }
 
-export const FRESH = { level: 1, gems: 60, stars: {}, gift: '', opened: [], legacy: 0, show: '', name: '', sound: true, vibrate: true };
+export const FRESH = { level: 1, gems: 60, stars: {}, gift: '', opened: [], legacy: 0, show: '', wins: 0, name: '', sound: true, vibrate: true };
 const PLAYER_KEY = 'tripleaxe-player';
 const OLD_KEY = 'tripleaxe-progress-before-login'; // نسخة احتياط من التقدم القديم، ما بتنمسح
 
@@ -81,6 +81,16 @@ export const sawStory = (player, id) => write(storyKey(player), [...new Set([...
 
 // آخر يوم فتح فيه اللعبة، وشو أحمد حكاله
 const visitKey = (player) => `tripleaxe-visit-${player ?? 'guest'}`;
+// التحدي المستحيل: آخر إشي ما وصل السيرفر لأن النت قطع، بنعيد نبعثه
+const dailyKey = (player) => `tripleaxe-daily-${player}`;
+// الافتتاحية الكاملة مرة باليوم عالجهاز، وباقي اليوم القصيرة
+const OPENING_KEY = 'tripleaxe-opening';
+export const sawOpening = () => read(OPENING_KEY) === dayOf(new Date());
+export const saveOpening = () => write(OPENING_KEY, dayOf(new Date()));
+
+export const readStep = (player) => read(dailyKey(player));
+export const saveStep = (player, step) => (step ? write(dailyKey(player), step) : remove(dailyKey(player)));
+
 export const readVisit = (player) => read(visitKey(player));
 export const saveVisit = (player, visit) => write(visitKey(player), visit);
 

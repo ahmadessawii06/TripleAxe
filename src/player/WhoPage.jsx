@@ -1,10 +1,10 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useState } from 'react';
-import { Hero } from './Hero';
-import { Heart, Icon } from './Icon';
-import { HEROES, nameOfHero } from './heroes';
+import { Hero } from '../hero/Hero';
+import { Heart, Icon } from '../shared/Icon';
+import { HEROES, nameOfHero } from '../hero/heroes';
 import { adopt, ask, isDown, starsOf } from './online';
 import { FRESH, loadAccount, newAccount, oldProgress, retireOld, saveAccount, wantsMotion } from './progress';
-import { setSoundEnabled, sfx } from './sfx';
+import { setSoundEnabled, sfx } from '../shared/sfx';
 
 const ENTER = { amer: 'swoop-in', ahmad: 'drop-in', akram: 'left-dash-in' };
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'];

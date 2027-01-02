@@ -53,6 +53,7 @@ export function settle(account, sent, state, shown) {
       gift: latest(progress.gift, state.gift),
       opened: [...new Set([...state.opened, ...progress.opened])],
       legacy: Math.max(progress.legacy, state.legacy),
+      wins: Math.max(progress.wins ?? 0, state.wins ?? 0),
       show: progress.show === base.show || progress.show === shown ? state.show : progress.show,
       gems: Math.max(0, progress.gems - base.gems - (sent?.gems ?? 0) + state.gems),
     },

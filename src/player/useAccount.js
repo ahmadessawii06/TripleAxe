@@ -54,6 +54,8 @@ export function useAccount(player, onSignedOut) {
 
   const setProgress = (change) => setAccount((a) => ({ ...a, progress: change(a.progress) }));
 
+  const take = (state) => setAccount((a) => settle(a, null, state));
+
   // بترجع false إذا ما في اتصال: المسح لازم يوصل السيرفر، وإلا بيرجع التقدم القديم
   const reset = async () => {
     const answer = await ask({ do: 'reset', player, epoch: now.current.base.epoch });
@@ -62,5 +64,5 @@ export function useAccount(player, onSignedOut) {
     return Boolean(answer.state);
   };
 
-  return { progress: account.progress, epoch: account.base?.epoch, setProgress, reset, send, offline: failed > 0 };
+  return { progress: account.progress, epoch: account.base?.epoch, setProgress, reset, send, take, offline: failed > 0 };
 }
