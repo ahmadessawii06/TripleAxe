@@ -1,23 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
-import { CardArt } from './AlbumCard';
-import { TopBar } from './Bars';
-import { BossWin } from './BossWin';
-import { ChestOpening } from './ChestOpening';
-import { Crate } from './Crate';
-import { DragonNews } from './DragonNews';
-import { Hero } from './Hero';
-import { LevelPage } from './LevelPage';
-import { MapPage } from './MapPage';
-import { MapStory } from './MapStory';
-import { CARDS, CHESTS, DRAGON, ICE } from './album';
-import { SETS } from './heroMoves';
-import { HEROES } from './heroes';
-import { readyJeer } from './jeers';
+import { CardArt } from '../album/AlbumCard';
+import { TopBar } from '../shared/Bars';
+import { BossWin } from '../boxes/BossWin';
+import { ChestOpening } from '../boxes/ChestOpening';
+import { Crate } from '../boxes/Crate';
+import { DragonNews } from '../home/DragonNews';
+import { Hero } from '../hero/Hero';
+import { LevelPage } from '../level/LevelPage';
+import { MapPage } from '../map/MapPage';
+import { MapStory } from '../map/MapStory';
+import { CARDS, CHESTS, DRAGON, ICE } from '../album/album';
+import { SETS } from '../hero/heroMoves';
+import { HEROES } from '../hero/heroes';
+import { readyJeer } from '../level/jokeSounds';
 import { CASES, CHEST_SOUNDS, EMPTY, JOKES, MOVE_NAMES, OWNER, MAPS, QUESTION_SOUNDS, UI_SOUNDS, WINS, randomChest } from './lab';
-import { LEVELS, nameOf } from './levels';
-import { STORIES } from './mapData';
-import { wantsMotion } from './progress';
-import { playSound, sfx, stopClip, voiceOf } from './sfx';
+import { LEVELS, nameOf } from '../data/levels';
+import { STORIES } from '../map/mapData';
+import { wantsMotion } from '../player/progress';
+import { playSound, sfx, stopClip, voiceOf } from '../shared/sfx';
 import './lab.css';
 
 const TABS = { moves: 'الحركات', win: 'الفوز', lose: 'الخسارة', chests: 'الصناديق', big: 'الإنجازات', sounds: 'الأصوات' };
@@ -128,7 +128,7 @@ export default function LabPage({ progress, onBack }) {
       {(tab === 'moves' || tab === 'lose') && (
         <div className="lab-stage">
           <div className="lab-heroes">
-            {HEROES.map(({ id, name }) => <button key={id} aria-label={name} aria-pressed={hero === id} onClick={() => { sfx('button'); setHero(id); }}><i className="face" style={{ '--skin': `url(/game/skin-${id}.png)` }} /></button>)}
+            {HEROES.map(({ id, name }) => <button key={id} aria-label={name} aria-pressed={hero === id} onClick={() => { sfx('button'); setHero(id); }}><i className="face" style={{ '--skin': `url(/images/hero/${id}.png)` }} /></button>)}
           </div>
           <Hero key={hero} id={hero} yaw={-0.2} play={act.play} cue={act.cue} />
         </div>
@@ -193,7 +193,7 @@ export default function LabPage({ progress, onBack }) {
         {tab === 'sounds' && (
           <>
             <Group title="المزح والاحتفالات">{sounds(JOKES)}</Group>
-            <Group title="الإنجازات">{sounds(BOSSES.map((id) => [id.replace(':', '-'), nameOf(id)]), 'boss-')}</Group>
+            <Group title="الإنجازات">{sounds(BOSSES.map((id) => [id.replace(':', '-'), nameOf(id)]), 'bosses/')}</Group>
             <Group title="الصناديق">{sounds(CHEST_SOUNDS)}</Group>
             <Group title="اللعب">{UI_SOUNDS.map(([name, label]) => button(`u-${name}`, label, () => { hush(); sfx(name); }))}</Group>
             <Group title="أصوات الأسئلة">{sounds(QUESTION_SOUNDS)}</Group>

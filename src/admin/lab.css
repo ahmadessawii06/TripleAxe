@@ -5,7 +5,7 @@
 .lab-tabs button { height: 42px; border-radius: 12px; background: #2b4c66; color: #fff; font-size: 16px; font-weight: 700; }
 .lab-tabs [aria-pressed='true'] { background: var(--sun); color: var(--ink); }
 .lab-off { flex: none; padding: 6px 14px; background: var(--bad); color: #fff; font-size: 15px; font-weight: 600; text-align: center; }
-.lab-stage { position: relative; flex: none; height: min(30cqh, 240px); overflow: hidden; background: url(/art/bg-forest.webp) center 78% / cover; }
+.lab-stage { position: relative; flex: none; height: min(30cqh, 240px); overflow: hidden; background: url(/images/backgrounds/forest.webp) center 78% / cover; }
 .lab-stage .hero { position: absolute; left: 50%; bottom: 12px; height: 82%; translate: -50% 0; }
 .lab-heroes { position: absolute; z-index: 2; top: 10px; right: 12px; display: grid; gap: 6px; }
 .lab-heroes button { padding: 3px; border-radius: 13px; background: var(--card); }

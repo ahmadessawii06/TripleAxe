@@ -1,5 +1,5 @@
-import { CARDS, ICE, lootOf } from './album';
-import { resultOf } from './loot';
+import { CARDS, ICE, lootOf } from '../album/album';
+import { resultOf } from '../boxes/loot';
 
 // كل اللي بغرفة التجارب: أسامي الحركات والأصوات، والحالات اللي بدنا نشوفها
 
@@ -11,10 +11,10 @@ export const MOVE_NAMES = {
   throw: 'رمية', lob: 'رمية عالية', kick: 'شوتة', summon: 'سحر', talk: 'بحكي', 'talk-point': 'بحكي وبأشّر', 'talk-wide': 'بشرح', 'talk-sit': 'بحكي وهو قاعد', 'talk-lean': 'بهمس',
 };
 
-export const JOKES = [['meme-siu', 'رونالدو'], ['meme-wawa', 'ميسي'], ['meme-lqm-1', 'دحومي 1'], ['meme-lqm-2', 'دحومي 2'], ['meme-lqm-3', 'دحومي 3'], ['meme-hqood', 'تريسر الحقود']];
-export const CHEST_SOUNDS = [['open-n', 'فتح الخشب'], ['open-g', 'فتح الشولكر'], ['open-e', 'فتح الإندر'], ['bed-n-5', 'موسيقى الخشب'], ['bed-g-5', 'موسيقى الشولكر'], ['bed-e-5', 'موسيقى الإندر'], ['hit-common', 'كرت عادي'], ['hit-rare', 'كرت نادر'], ['hit-legend', 'كرت أسطوري'], ['hit-ice', 'كرت جليدي'], ['ice-break', 'تكسير الثلج'], ['levelup', 'ارتفع مستواه']];
+export const JOKES = [['jokes/siu', 'رونالدو'], ['jokes/wawa', 'ميسي'], ['jokes/lqm-1', 'دحومي 1'], ['jokes/lqm-2', 'دحومي 2'], ['jokes/lqm-3', 'دحومي 3'], ['jokes/hqood', 'تريسر الحقود']];
+export const CHEST_SOUNDS = [['boxes/open-wood', 'فتح الخشب'], ['boxes/open-shulker', 'فتح الشولكر'], ['boxes/open-ender', 'فتح الإندر'], ['boxes/music-wood-5', 'موسيقى الخشب'], ['boxes/music-shulker-5', 'موسيقى الشولكر'], ['boxes/music-ender-5', 'موسيقى الإندر'], ['boxes/hit-common', 'كرت عادي'], ['boxes/hit-rare', 'كرت نادر'], ['boxes/hit-legend', 'كرت أسطوري'], ['boxes/hit-ice', 'كرت جليدي'], ['boxes/ice-break', 'تكسير الثلج'], ['boxes/level-up', 'ارتفع مستواه']];
 export const UI_SOUNDS = [['correct', 'جواب صح'], ['wrong', 'جواب غلط'], ['win', 'فوز'], ['star', 'قلب'], ['gem', 'زمرد'], ['good', 'خطوة صح'], ['hint', 'مساعدة'], ['button', 'كبسة زر'], ['letter', 'حرف'], ['remove', 'شيل حرف'], ['flip', 'قلب كرت'], ['locked', 'مقفول'], ['dig', 'حفر'], ['pickup', 'التقاط'], ['boom', 'انفجار'], ['fit', 'اللوح كمل'], ['xp', 'خبرة']];
-export const QUESTION_SOUNDS = [['anvil', 'سندان'], ['cat', 'قطة'], ['chestOpen', 'صندوق'], ['creeper', 'كريبر'], ['dog', 'كلب'], ['doorOpen', 'باب'], ['eat', 'أكل'], ['fire', 'نار'], ['glassBreak', 'زجاج'], ['horse', 'حصان'], ['llama', 'لاما'], ['skeleton', 'سكيلتون'], ['spider', 'عنكبوت'], ['tnt', 'TNT'], ['villager', 'قروي'], ['water', 'مي'], ['zombie', 'زومبي']];
+export const QUESTION_SOUNDS = [['world/anvil', 'سندان'], ['world/cat', 'قطة'], ['world/chest-open', 'صندوق'], ['world/creeper', 'كريبر'], ['world/dog', 'كلب'], ['world/door-open', 'باب'], ['world/eat', 'أكل'], ['world/fire', 'نار'], ['world/glass-break', 'زجاج'], ['world/horse', 'حصان'], ['world/llama', 'لاما'], ['world/skeleton', 'سكيلتون'], ['world/spider', 'عنكبوت'], ['world/tnt', 'TNT'], ['world/villager', 'قروي'], ['world/water', 'مي'], ['world/zombie', 'زومبي']];
 
 // أشكال الخريطة: وين واصل، وليل ولا نهار
 export const MAPS = [
