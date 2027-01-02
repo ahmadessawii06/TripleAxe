@@ -1,4 +1,4 @@
-import { ICE, albumOf, cardOf, lootOf, xpOf } from './album';
+import { ICE, albumOf, cardOf, lootOf, xpOf } from '../album/album';
 
 export const isIce = (id) => cardOf(id)[1] === 'ice';
 

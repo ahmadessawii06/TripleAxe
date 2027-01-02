@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { CardArt } from './AlbumCard';
-import { DRAGON, RARITIES, cardOf } from './album';
-import { artSrc, nameOf } from './levels';
-import { loadSound, playSound } from './sfx';
+import { CardArt } from '../album/AlbumCard';
+import { DRAGON, RARITIES, cardOf } from '../album/album';
+import { artSrc, nameOf } from '../data/levels';
+import { loadSound, playSound, sceneOf } from '../shared/sfx';
 import './boss.css';
 
 const HIT = 2200; // الزئير بملف الصوت، والومضة لازم تيجي معه
@@ -19,12 +19,12 @@ export function BossWin({ id, text, button = 'كمّل', ask = false, onDone }) 
   const quiet = useRef(null);
   const [, rarity] = cardOf(id);
 
-  useEffect(() => { loadSound(`boss-${id.replace(':', '-')}`); }, [id]);
+  useEffect(() => { loadSound(sceneOf(id)); }, [id]);
   useEffect(() => {
     if (stage !== 'run') return undefined;
     const calm = document.documentElement.dataset.motion === 'less';
     quiet.current?.();
-    quiet.current = playSound(`boss-${id.replace(':', '-')}`, { from: calm ? HIT / 1000 : 0 });
+    quiet.current = playSound(sceneOf(id), { from: calm ? HIT / 1000 : 0 });
     const roar = setTimeout(() => navigator.vibrate?.([350, 60, 120, 60, 400]), calm ? 0 : HIT);
     const ready = setTimeout(() => setStage('ready'), calm ? 300 : HIT + 1900);
     return () => {
@@ -38,7 +38,7 @@ export function BossWin({ id, text, button = 'كمّل', ask = false, onDone }) 
     <div className={`boss boss-${rarity}${id === DRAGON ? ' boss-dragon' : ''}${stage === 'ask' ? ' boss-ask' : ''}`} role="dialog" aria-modal="true" aria-label={nameOf(id)}>
       {stage === 'ask' ? (
         <button className="boss-start" autoFocus onClick={() => setStage('run')}>
-          <img src={id === DRAGON ? '/art/ice-dragon-still.webp' : artSrc(id)} alt="" />
+          <img src={id === DRAGON ? '/images/bosses/dragon-still.webp' : artSrc(id)} alt="" />
           <b>في إشي جاي لعندك...</b>
           <small>اكبس عشان تشوف</small>
         </button>

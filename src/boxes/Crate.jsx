@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
+import { CHESTS } from '../album/album';
 import './crate.css';
 
 const SHAPE = { n: { w: 14, lid: 5, base: 10 }, g: { w: 16, lid: 12, base: 8 }, e: { w: 14, lid: 5, base: 10 } };
@@ -20,7 +21,7 @@ export function Crate({ kind, unit = 5, className = '', children }) {
   }, [open]);
 
   return (
-    <span className={`crate crate-${kind} ${className}`} style={{ '--w': w, '--lid': lid, '--base': base, '--u': `${unit}px`, '--skin': `url(/art/crate-${kind}.png)` }} aria-hidden="true">
+    <span className={`crate crate-${kind} ${className}`} style={{ '--w': w, '--lid': lid, '--base': base, '--u': `${unit}px`, '--skin': `url(/images/boxes/${CHESTS[kind].file}.png)` }} aria-hidden="true">
       <span ref={turn} className="crate-turn">
         {SIDES.map((side) => <i key={side} className={`base ${side}`} />)}
         <i className="floor" />

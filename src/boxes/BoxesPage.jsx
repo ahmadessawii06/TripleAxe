@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlbumCard, CardArt, ShardIcon } from './AlbumCard';
-import { TopBar } from './Bars';
+import { AlbumCard, CardArt, ShardIcon } from '../album/AlbumCard';
+import { TopBar } from '../shared/Bars';
 import { Crate } from './Crate';
-import { Icon } from './Icon';
-import { Shade } from './Shade';
-import { CARDS, CHESTS, CHEST_EVERY, ENDER_EVERY, ICE, RARITIES, albumOf, countOf, ownerKey } from './album';
-import { playSound, sfx, voiceOf } from './sfx';
+import { Icon } from '../shared/Icon';
+import { Shade } from '../shared/Shade';
+import { CARDS, CHESTS, CHEST_EVERY, ENDER_EVERY, ICE, RARITIES, albumOf, countOf, ownerKey } from '../album/album';
+import { playSound, sfx, voiceOf } from '../shared/sfx';
 import './boxes.css';
 
 const HOW = { n: `كل ${CHEST_EVERY} مراحل`, g: `${CHEST_EVERY} مراحل كلهم بـ3 قلوب`, e: `كل ${ENDER_EVERY} مراحل` };

@@ -1,9 +1,9 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { CardArt, NewSign } from './AlbumCard';
-import { CHESTS, ICE, cardOf, randomCard } from './album';
-import { nameOf } from './levels';
-import { Shade } from './Shade';
-import { playSound, voiceOf } from './sfx';
+import { CardArt, NewSign } from '../album/AlbumCard';
+import { CHESTS, ICE, cardOf, randomCard } from '../album/album';
+import { nameOf } from '../data/levels';
+import { Shade } from '../shared/Shade';
+import { playSound, voiceOf } from '../shared/sfx';
 
 const WIN = 40; // مكان الكرت الفايز بالشريط
 // سلم كل صندوق (أنصاف نغمات من لا): بطلع مع الشريط، والضربة بترجع عاللا
@@ -19,8 +19,8 @@ function playTile(kind, tile, t) {
   const place = scale.length * 3 - 1 - (WIN - tile);
   const octave = Math.floor(place / scale.length);
   const semis = place < 0 ? scale[((place % scale.length) + scale.length) % scale.length] : scale[place % scale.length] + octave * 12;
-  playSound(`note-${kind}`, { rate: 2 ** ((semis - 12) / 12), vol: 0.1 + 0.5 * t ** 2 });
-  if (t > 0.3) playSound('thud', { vol: t * 0.55 });
+  playSound(`boxes/note-${CHESTS[kind].file}`, { rate: 2 ** ((semis - 12) / 12), vol: 0.1 + 0.5 * t ** 2 });
+  if (t > 0.3) playSound('boxes/thud', { vol: t * 0.55 });
 }
 
 const Tile = ({ id, won, isNew }) => {
@@ -57,7 +57,7 @@ export function Reel({ kind, card, isNew, last, hurry, voice, boss, onDone }) {
     const calm = document.documentElement.dataset.motion === 'less';
     const stop = last ? 5600 : 3600;
     const rarity = cardOf(card)[1];
-    if (!calm) music.current = playSound(`bed-${kind}-${last ? 5 : 3}`, { vol: 1.1 });
+    if (!calm) music.current = playSound(`boxes/music-${CHESTS[kind].file}-${last ? 5 : 3}`, { vol: 1.1 });
     let frame;
     let end;
     let talk;
@@ -86,7 +86,7 @@ export function Reel({ kind, card, isNew, last, hurry, voice, boss, onDone }) {
         setStopped(true);
         music.current?.();
         // قبل البوس ضربة خفيفة بس، لأن الانفجار جاي بعدها
-        playSound(boss ? 'hit-common' : `hit-${rarity}`);
+        playSound(boss ? 'boxes/hit-common' : `boxes/hit-${rarity}`);
         navigator.vibrate?.(rarity === 'legend' || rarity === 'ice' ? [60, 40, 60, 40, 220] : 30);
       }
       if (clock < stop + SETTLE) frame = requestAnimationFrame(draw);

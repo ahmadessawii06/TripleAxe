@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
-import { CardArt, NewSign, XpBar } from './AlbumCard';
+import { CardArt, NewSign, XpBar } from '../album/AlbumCard';
 import { BossWin } from './BossWin';
 import { Crate } from './Crate';
-import { Gem } from './Icon';
-import { IcePane, LoosePiece } from './IcePane';
+import { Gem } from '../shared/Icon';
+import { IcePane, LoosePiece } from '../album/IcePane';
 import { Reel } from './Reel';
-import { Shade } from './Shade';
-import { CARDS, CHESTS, ICE_LEVEL_COST, RANKS, RARITIES, TOP, cardOf, countOf, isBoss, levelGems } from './album';
-import { artSrc, nameOf } from './levels';
+import { Shade } from '../shared/Shade';
+import { CARDS, CHESTS, ICE_LEVEL_COST, RANKS, RARITIES, TOP, cardOf, countOf, isBoss, isPrize, levelGems } from '../album/album';
+import { artSrc, nameOf } from '../data/levels';
 import { isIce, resultOf, special } from './loot';
-import { loadSound, playSound, sfx, voiceOf } from './sfx';
-import './opening.css';
+import { loadSound, playSound, sfx, sceneOf, voiceOf } from '../shared/sfx';
+import './chest-opening.css';
 
 const RAYS = Array.from({ length: 12 }, (_, i) => ({ rotate: `${i * 30}deg` }));
 // الشريط بتعبّى قدامك: من وين كان، لوين صار. wait = متى يبلش
@@ -19,7 +19,7 @@ function XpGain({ id, from, to, wait = 500, quiet = false }) {
   const [stage, setStage] = useState(0); // 0 قبل، 1 تعبّى، 2 المستوى الجديد
   useEffect(() => {
     const fill = setTimeout(() => { setStage(1); if (!quiet) sfx('xp', to.filled); }, wait);
-    const rise = up && setTimeout(() => { setStage(2); if (!quiet) playSound('levelup', { vol: 0.6 }); }, wait + 550);
+    const rise = up && setTimeout(() => { setStage(2); if (!quiet) playSound('boxes/level-up', { vol: 0.6 }); }, wait + 550);
     return () => {
       clearTimeout(fill);
       clearTimeout(rise);
@@ -79,7 +79,7 @@ function Stuffed({ behind, shades, count }) {
   );
 }
 
-const SOUNDS = ['hit-common', 'hit-rare', 'hit-legend', 'hit-ice', 'thud', 'levelup', 'ice-break'];
+const SOUNDS = ['boxes/hit-common', 'boxes/hit-rare', 'boxes/hit-legend', 'boxes/hit-ice', 'boxes/thud', 'boxes/level-up', 'boxes/ice-break'];
 
 // صندوق واحد: بنفتح، وبعدها كل كرت لحاله، والأفخم بالآخر
 export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
@@ -94,7 +94,7 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
   const got = phase === 'end' ? cards.length : typeof phase === 'number' ? steps.slice(0, phase).filter(({ spin }) => spin !== undefined).length : 0;
 
   useEffect(() => { [...stuffed.behind, ...stuffed.shades].forEach((id) => { new Image().src = artSrc(id); }); }, [stuffed]);
-  useEffect(() => { [`open-${kind}`, `bed-${kind}-3`, `bed-${kind}-5`, `note-${kind}`, ...SOUNDS, ...steps.flatMap(({ id }) => (id ? voiceOf(id) : [])), ...cards.map(({ id }) => voiceOf(id)), ...steps.flatMap(({ id, was }) => (id && !was && isBoss(id) ? `boss-${id.replace(':', '-')}` : []))].forEach(loadSound); }, [kind, cards, steps]);
+  useEffect(() => { [`boxes/open-${CHESTS[kind].file}`, `boxes/music-${CHESTS[kind].file}-3`, `boxes/music-${CHESTS[kind].file}-5`, `boxes/note-${CHESTS[kind].file}`, ...SOUNDS, ...steps.flatMap(({ id }) => (id ? voiceOf(id) : [])), ...cards.map(({ id }) => voiceOf(id)), ...steps.flatMap(({ id, was }) => (id && !was && isBoss(id) ? sceneOf(id) : []))].forEach(loadSound); }, [kind, cards, steps]);
 
   useEffect(() => {
     const [after, wait] = { lid: ['inside', 800], inside: ['leave', 3000], leave: [0, 380] }[phase] ?? [];
@@ -111,15 +111,15 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
       const timer = setTimeout(() => {
         // ركبت باللوح: نفس صوت الثلج بس أنعم، وإذا كمل اللوح بصوت كامل ورنّة
         const full = moment.piece.index + 1 === moment.piece.need;
-        playSound('ice-break', full ? {} : { rate: 1.5, vol: 0.55 });
+        playSound('boxes/ice-break', full ? {} : { rate: 1.5, vol: 0.55 });
         if (full) sfx('fit');
       }, 1250);
       return () => clearTimeout(timer);
     }
-    if (moment.piece) playSound('ice-break');
+    if (moment.piece) playSound('boxes/ice-break');
     if (moment.piece) return undefined;
     // اللي طلع من الشريط ضربته بلشت من هناك، بس اللي كمل من القطع بدها ضربة إله
-    const quiet = moment.built && playSound('hit-ice');
+    const quiet = moment.built && playSound('boxes/hit-ice');
     let hush;
     const talk = setTimeout(() => { hush = playSound(voiceOf(moment.id)); }, moment.built ? 1300 : 500);
     return () => {
@@ -135,7 +135,7 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
   };
   const tap = () => {
     if (phase === 'closed') {
-      playSound(`open-${kind}`);
+      playSound(`boxes/open-${CHESTS[kind].file}`);
       onOpened(chest);
       setPhase('lid');
     } else if (phase === 'inside') setPhase('leave');
@@ -155,7 +155,7 @@ export function ChestOpening({ owner, progress, chest, onOpened, onClose }) {
           <Crate kind={kind} unit={kind === 'g' ? 9.5 : 11} className={opened ? 'crate-open' : ''}>{opened && <Stuffed {...stuffed} count={cards.length} />}</Crate>
           {opened && kind === 'e' && <span className="ender-sparks" aria-hidden="true">{SPARKS.map((style, i) => <i key={i} style={style} />)}</span>}
           <h2>{CHESTS[kind].name}</h2>
-          <p>{countOf(cards.length, 'كرت واحد', 'كرتين', 'كروت', 'كرت')}{CHESTS[kind].shard === 100 && ' وقطعة ثلج'}</p>
+          <p>{countOf(cards.length, 'كرت واحد', 'كرتين', 'كروت', 'كرت')}{CHESTS[kind].shard === 100 && !isPrize(chest) && ' وقطعة ثلج'}</p>
         </div>
       )}
       {step && !moment && (
