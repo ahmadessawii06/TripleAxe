@@ -56,3 +56,22 @@
 .boot-bar b { position: absolute; z-index: 1; inset: 0; font-size: 19px; font-weight: 800; line-height: 33px; text-shadow: 0 2px 0 var(--ink), 0 0 5px var(--ink); }
 .boot-full i { background: linear-gradient(#fff0b0 0 22%, #ffc531 22% 74%, #d08f1c 74%); }
 
+@keyframes boot-slam { from { transform: translateY(-75cqh) rotate(-8deg); } 99% { transform: none; } }
+@keyframes boot-shake { 46% { translate: 0; } 48% { translate: -3px 13px; } 51% { translate: 4px -6px; } 55% { translate: 0; } 71% { translate: 0; } 73% { translate: 3px 14px; } 76% { translate: -4px -6px; } 80% { translate: 0; } 95% { translate: 0; } 97% { translate: -3px 16px; } }
+@keyframes boot-chip { from { opacity: 1; transform: none; } 45% { opacity: 1; transform: translate(calc(var(--x) * .7), var(--h)); } to { opacity: 0; transform: translate(var(--x), 26px) rotate(180deg); } }
+@keyframes boot-bang { 0% { scale: 1.16; filter: brightness(3.2); } 12% { translate: -9px 12px; } 24% { translate: 9px -9px; } 38% { translate: -6px 6px; filter: brightness(1.3); } 54% { translate: 4px -3px; } 72% { translate: -2px 1px; } }
+@keyframes boot-float { to { translate: 0 -10px; } }
+@keyframes boot-peek { from { transform: translateY(110%) scale(.6); opacity: 0; } }
+@keyframes boot-name { from { transform: scale(1.7); opacity: 0; } }
+@keyframes dove-land { from { transform: translate(46cqw, -62cqh) scale(1.5); opacity: 0; } 15% { opacity: 1; } 92% { transform: translate(0, 0); } 96% { transform: scale(1.15, .8); } }
+@keyframes dove-frames { 0.00% { background-position-x: 0%; } 1.08% { background-position-x: 10%; } 2.15% { background-position-x: 20%; } 3.23% { background-position-x: 10%; } 4.31% { background-position-x: 0%; } 5.38% { background-position-x: 10%; } 6.46% { background-position-x: 20%; } 7.54% { background-position-x: 10%; } 8.46% { background-position-x: 0%; } 9.23% { background-position-x: 30%; } 10.46% { background-position-x: 40%; } 12.00% { background-position-x: 50%; } 18.92% { background-position-x: 40%; } 21.23% { background-position-x: 30%; } 25.08% { background-position-x: 70%; } 26.62% { background-position-x: 80%; } 36.62% { background-position-x: 70%; } 38.15% { background-position-x: 30%; } 39.69% { background-position-x: 90%; } 41.23% { background-position-x: 100%; } 52.00% { background-position-x: 90%; } 54.31% { background-position-x: 30%; } 61.23% { background-position-x: 40%; } 62.77% { background-position-x: 50%; } 68.92% { background-position-x: 40%; } 71.23% { background-position-x: 30%; } 74.31% { background-position-x: 70%; } 75.54% { background-position-x: 80%; } 81.23% { background-position-x: 70%; } 82.15% { background-position-x: 30%; } 83.08% { background-position-x: 90%; } 84.31% { background-position-x: 100%; } 89.69% { background-position-x: 90%; } 90.77% { background-position-x: 30%; } 93.54% { background-position-x: 60%; } 95.38% { background-position-x: 30%; } }
+@keyframes dove-walk { 25.85% { translate: 0px; rotate: 0deg; } 27.69% { translate: 9px; rotate: 5deg; } 29.85% { translate: 18px; rotate: -4deg; } 32.00% { translate: 27px; rotate: 5deg; } 34.31% { translate: 34px; rotate: 0deg; } 39.69% { translate: 34px; rotate: 0deg; } 41.54% { translate: 20px; rotate: -5deg; } 43.38% { translate: 6px; rotate: 4deg; } 45.23% { translate: -8px; rotate: -5deg; } 47.08% { translate: -22px; rotate: 4deg; } 49.23% { translate: -34px; rotate: 0deg; } 52.77% { translate: -34px; rotate: 0deg; } 55.08% { translate: -20px; rotate: 5deg; } 56.92% { translate: -9px; rotate: -4deg; } 58.92% { translate: 0px; rotate: 0deg; } }
+@keyframes dove-coo { 30% { transform: scale(1.12, 1.06); } 75% { transform: scale(1.1, 1.05); } }
+@keyframes boot-huge { from { transform: scale(9); opacity: 0; } 60% { opacity: 1; } }
+@keyframes boot-hold { from { scale: 1.3; } }
+@keyframes boot-quake { 0% { filter: brightness(1.9); } 10% { translate: -7px 9px; } 22% { translate: 7px -7px; } 36% { translate: -5px 5px; filter: none; } 52% { translate: 4px -3px; } 70% { translate: -2px 2px; } }
+@keyframes boot-title { from { transform: translateY(-30px) scale(.8); opacity: 0; } }
+@keyframes boot-pulse { to { scale: 1.06; } }
+
+[data-motion='less'] .boot * { animation: none; }
+
