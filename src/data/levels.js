@@ -1,13 +1,14 @@
-import { BANK_NAMES } from './bank';
+import { BANK_NAMES } from './minecraft';
 import { buildSeason } from './season';
-import { STASH } from './stash';
-import { WORLD2 } from './world2';
+import { STASH } from './spareLevels';
+import { WORLD2 } from './secondWorld';
 
 // ===== الصور =====
 // i: غرض، b: بلوك ثلاثي الأبعاد، m: وحش أو حيوان، t: وجه بلوك (للزوم)
+const FOLDERS = { i: 'items', b: 'blocks', m: 'mobs', t: 'textures', ice: 'bosses' };
 export const artSrc = (key) => {
   const [kind, name] = key.split(':');
-  return `/art/${kind}-${name}.${kind === 'i' || kind === 't' ? 'png' : 'webp'}`;
+  return `/images/${FOLDERS[kind]}/${name}.${kind === 'i' || kind === 't' ? 'png' : 'webp'}`;
 };
 
 const NAMES = {
@@ -66,7 +67,7 @@ export const KINDS = {
   versus: { label: 'مين أكثر؟', color: '#ff5d5d', icon: 'rank' },
   liar: { label: 'وين الكذبة؟', color: '#8a5cf0', icon: 'eye' },
   redstone: { label: 'شبكة الريدستون', color: '#e23b2f', icon: 'link' },
-  code: { label: 'شيفرة الصندوق', color: '#c58a2a', icon: 'search' },
+  slide: { label: 'زحلقة الثلج', color: '#3aa5e0', icon: 'grid' },
   recipe: { label: 'شو بطلع؟', color: '#b5793a', icon: 'grid' },
   zoom: { label: 'شو هاد البلوك؟', color: '#22b8a6', icon: 'eye' },
   ears: { label: 'كل صوت لمين؟', color: '#b14dff', icon: 'sound' },
@@ -85,9 +86,9 @@ const OBSIDIAN = 'b:obsidian';
 
 // كل مرحلة:
 //   kind  طريقة الحل        badge  نوع الشارة إذا بتختلف عن طريقة الحل
-//   bg    الخلفية (public/art/bg-*)     art  الصور اللي بالمشهد     shadow  خيال أسود لحد ما ينحل
+//   bg    الخلفية (public/images/backgrounds)     art  الصور اللي بالمشهد     shadow  خيال أسود لحد ما ينحل
 //   why   معلومة بتظهر بعد الحل
-//   film    مقطع من public/clips (أوقاته بـ films.js)     who  يوتيوبر، وإذا إله ملف بـ src/clips بينعرض قبل السؤال
+//   film    مقطع من public/videos (أوقاته بـ films.js)
 //   hard    مرحلة صعبة كثير: لونها غير بالخريطة وزمردها ضعف
 //   steps   كذا سؤال ورا بعض بنفس المرحلة (kind: clips)
 // بالخيارات: الجواب الصح دايماً أول واحد، واللعبة بتخلطهم
@@ -107,7 +108,7 @@ const WORLD1 = [
       ['المي بتطفي الـTNT وهو مولّع', 'السرير بنفجر بالإند', 'اليقطينة عراسك بتحميك من نظرة الاندرمان', 'الواردن ما بشوف أبداً'],
     ],
   },
-  { kind: 'code', hard: true, bg: 'cave', art: ['b:chest'], q: 'الصندوق مقفول بشيفرة! 4 خامات بدون تكرار', length: 4 },
+  { kind: 'slide', hard: true, bg: 'snow', art: ['b:chest'], q: 'الأرض ثلج! اسحب بإصبعك، وبتزحلق لحد ما تخبط. وصّل للصندوق', size: 6, moves: 4, spare: 6 },
   { kind: 'match', bg: 'nether', art: ['i:diamond_sword'], q: 'مين بوقّع شو؟', pairs: [['m:blaze', 'i:blaze_rod'], ['m:ghast', 'i:ghast_tear'], ['m:enderman', 'i:ender_pearl'], ['m:slime', 'i:slime_ball']] },
   {
     kind: 'boss', bg: 'cave', art: ['m:piglin'],
@@ -162,7 +163,7 @@ const WORLD1 = [
       { text: 'خنزير ضربه برق بصير زومبي بيجلن', answer: true, art: ['m:pig', 'm:zpiglin'] },
     ],
   },
-  { kind: 'letters', badge: 'sound', bg: 'cave', clip: 'spider', q: 'صوت مين هاد؟', answer: 'عنكبوت', solvedArt: ['m:spider'] },
+  { kind: 'letters', badge: 'sound', bg: 'cave', clip: 'world/spider', q: 'صوت مين هاد؟', answer: 'عنكبوت', solvedArt: ['m:spider'] },
   { kind: 'match', bg: 'smithy', art: ['b:furnace'], q: 'حطيناهم بالفرن، شو بطلع؟', pairs: [['b:sand', 'b:glass'], ['i:clay_ball', 'i:brick'], ['b:cobblestone', 'b:stone'], ['i:raw_iron', 'i:iron_ingot']] },
   { kind: 'number', bg: 'nether', art: ['m:portal'], q: 'كم أوبسيديان أقل إشي للنذر بورتال؟ (بدون الزوايا)', answer: 10 },
   { kind: 'letters', badge: 'boss_who', bg: 'snow', art: ['m:goat'], shadow: true, hints: ['بنطّ أعلى من كل الحيوانات', 'إذا وقفت قدامي بدفشك', 'من قروني بينعمل بوق'], answer: 'ماعز' },
@@ -227,7 +228,7 @@ const WORLD1 = [
     ],
   },
   { kind: 'catch', bg: 'forest', art: ['i:chest_minecart', 'i:emerald'], q: 'جمّع الزمرد وابعد عن الـTNT', goal: 20 },
-  { kind: 'puzzle', bg: 'forest', q: 'رجّع الصورة زي ما كانت', image: '/art/puzzle-house.webp', size: 3 },
+  { kind: 'puzzle', bg: 'forest', q: 'رجّع الصورة زي ما كانت', image: '/images/puzzles/house.webp', size: 3 },
   {
     kind: 'clips', bg: 'cave', art: ['m:creeper'],
     steps: [

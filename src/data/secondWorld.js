@@ -3,7 +3,7 @@ const _ = null;
 const STICK = 'i:stick';
 const PLANK = 'b:oak_planks';
 const COBBLE = 'b:cobblestone';
-const pic = (name) => `/art/puzzle-${name}.webp`;
+const pic = (name) => `/images/puzzles/${name}.webp`;
 
 export const WORLD2 = [
   { kind: 'puzzle', bg: 'forest', q: 'ركّب مزرعة الحيوانات', image: pic('animals'), size: 3 },
@@ -17,7 +17,7 @@ export const WORLD2 = [
     why: 'التوتم بنقذك بس إذا كان بإيدك',
   },
   { kind: 'letters', bg: 'ocean', art: ['m:zombie', 'i:water_bucket'], q: 'زومبي ضل تحت المي كثير، شو بصير اسمه؟', answer: 'دراوند', solvedArt: ['m:drowned'], why: 'وممكن يكون ماسك ترايدنت!' },
-  { art: ['i:spyglass'], kind: 'peek', icon: 'question', bg: 'nether', q: 'مين مخبّى ورا البلوكات؟', image: '/art/m-strider.webp', options: ['سترايدر', 'ماغما كيوب', 'بيجلن', 'غاست'] },
+  { art: ['i:spyglass'], kind: 'peek', icon: 'question', bg: 'nether', q: 'مين مخبّى ورا البلوكات؟', image: '/images/mobs/strider.webp', options: ['سترايدر', 'ماغما كيوب', 'بيجلن', 'غاست'] },
   { kind: 'number', bg: 'smithy', art: ['i:iron_helmet', 'i:iron_chestplate', 'i:iron_leggings', 'i:iron_boots'], q: 'كم سبيكة حديد بدك لدرع كامل؟', answer: 24, why: '5 + 8 + 7 + 4' },
   { kind: 'choice', bg: 'end', zoom: 't:end_stone', q: 'قرّبنا الصورة كثير.. شو هاد البلوك؟', options: ['إند ستون', 'رمل', 'حجر رملي', 'إسفنج'], solvedArt: ['b:end_stone'] },
   { kind: 'puzzle', spin: true, bg: 'cave', q: 'كل قطعة ملفوفة، رجّعها لوضعها', image: pic('icons'), size: 4 },
@@ -34,7 +34,7 @@ export const WORLD2 = [
     ],
     why: 'الويذر بنعمل من 4 سول ساند و3 جماجم',
   },
-  { kind: 'letters', badge: 'sound', bg: 'smithy', clip: 'anvil', q: 'شو البلوك اللي سمعته؟', answer: 'سندان', solvedArt: ['i:anvil_face'] },
+  { kind: 'letters', badge: 'sound', bg: 'smithy', clip: 'world/anvil', q: 'شو البلوك اللي سمعته؟', answer: 'سندان', solvedArt: ['i:anvil_face'] },
   { kind: 'puzzle', bg: 'forest', q: 'ركّب صورة المطوّرين: نوتش وجيب!', image: pic('devs'), size: 3, why: 'نوتش اخترع ماينكرافت، وجيب استلمها من بعده' },
   { kind: 'number', bg: 'forest', art: ['b:dirt', 'i:filled_map'], q: 'كم بلوك عرض الـChunk الواحد؟', answer: 16 },
   { kind: 'simon', bg: 'smithy', art: ['b:note_block'], q: 'لحن أطول.. ركّز!', length: 7 },
@@ -42,7 +42,7 @@ export const WORLD2 = [
   { kind: 'words', bg: 'cave', art: ['i:coal'], q: 'لاقي أسماء الصور بين الحروف', words: [['اسفنج', 'b:sponge'], ['فحم', 'i:coal'], ['عظم', 'i:bone'], ['كتاب', 'i:book']] },
   { kind: 'multi', bg: 'forest', love: true, art: ['i:heart'], q: 'مين فيهم فيك تروّضه ويصير إلك؟', right: ['m:wolf', 'm:cat', 'm:parrot', 'm:horse'], wrong: ['m:panda', 'm:polar_bear'] },
 
-  { art: ['i:spyglass'], kind: 'peek', icon: 'question', bg: 'snow', q: 'مين مخبّى ورا البلوكات؟', image: '/art/m-goat.webp', options: ['ماعز', 'دب قطبي', 'حصان', 'ذئب'] },
+  { art: ['i:spyglass'], kind: 'peek', icon: 'question', bg: 'snow', q: 'مين مخبّى ورا البلوكات؟', image: '/images/mobs/goat.webp', options: ['ماعز', 'دب قطبي', 'حصان', 'ذئب'] },
   {
     kind: 'clips', bg: 'forest', art: ['m:cat'],
     steps: [
@@ -52,7 +52,7 @@ export const WORLD2 = [
   },
   { kind: 'letters', bg: 'nether', art: ['i:glowstone_dust'], q: 'بلوك مضوي معلّق بسقف النذر، وبنكسر لغبار. شو اسمه؟', answer: 'غلوستون', solvedArt: ['b:glowstone'] },
   { kind: 'puzzle', bg: 'nether', q: 'ركّب عالم النذر', image: pic('netherworld'), size: 3 },
-  { kind: 'pics', badge: 'sound', bg: 'library', clip: 'villager', q: 'صوت مين هاد؟', options: ['m:villager', 'm:pillager', 'm:piglin', 'm:evoker'] },
+  { kind: 'pics', badge: 'sound', bg: 'library', clip: 'world/villager', q: 'صوت مين هاد؟', options: ['m:villager', 'm:pillager', 'm:piglin', 'm:evoker'] },
   { kind: 'match', bg: 'nether', art: ['i:brewing_stand'], q: 'كل مكوّن شو بعمل بالجرعة؟', pairs: [['i:sugar', 'سرعة'], ['i:magma_cream', 'ضد النار'], ['i:golden_carrot', 'رؤية ليلية'], ['i:blaze_powder', 'قوة']] },
   { kind: 'bridge', bg: 'nether', art: ['i:lava_bucket'], q: 'جسر جديد، طريق جديد!' },
   { kind: 'letters', badge: 'boss_who', bg: 'nether', art: ['m:ghast'], shadow: true, hints: ['صوتي زي بكاء القطط', 'فيك ترجّع ضربتي عليّ', 'دمعتي بتنفع للجرعات'], answer: 'غاست' },
@@ -77,7 +77,7 @@ export const WORLD2 = [
   { kind: 'craft', bg: 'library', art: ['b:bookshelf'], q: 'اصنع رف الكتب', grid: [PLANK, PLANK, PLANK, 'i:book', 'i:book', 'i:book', PLANK, PLANK, PLANK], extra: ['i:paper', STICK] },
   { kind: 'choice', bg: 'deepdark', zoom: 't:sculk', q: 'قرّبنا الصورة كثير.. وين بتلاقي هاد البلوك؟', options: ['بالإنشنت سيتي', 'بالإند سيتي', 'بالأوشن مونيومنت', 'بالنذر فورترس'], solvedArt: ['b:sculk'], why: 'هاد السكالك، بيته الـDeep Dark' },
   { kind: 'catch', bg: 'forest', art: ['i:chest_minecart', 'i:emerald'], q: 'زمرد أكثر، وTNT أكثر!', goal: 26 },
-  { art: ['i:spyglass'], kind: 'peek', icon: 'question', bg: 'deepdark', q: 'مين مخبّى ورا البلوكات؟', image: '/art/m-warden.webp', options: ['واردن', 'ويذر سكيلتون', 'دراوند', 'اندرمان'] },
+  { art: ['i:spyglass'], kind: 'peek', icon: 'question', bg: 'deepdark', q: 'مين مخبّى ورا البلوكات؟', image: '/images/mobs/warden.webp', options: ['واردن', 'ويذر سكيلتون', 'دراوند', 'اندرمان'] },
 
   { kind: 'clips', badge: 'die', bg: 'nether', art: ['i:ender_pearl'], steps: [{ film: 'pearl', q: 'رمى إندر بيرل ونطّ فوق اللافا! بموت ولا بنجو؟', options: ['بنجو', 'بموت'] }], why: 'وصلت البيرل قبل ما يوقع، فنقلته معها' },
   { kind: 'puzzle', bg: 'snow', q: 'ركّب عالم الثلج', image: pic('snow'), size: 4 },

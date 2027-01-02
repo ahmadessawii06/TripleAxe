@@ -1,7 +1,7 @@
-import { ALIKE, BANK_NAMES, FACES, RECIPES, SOUNDS } from './bank';
+import { ALIKE, BANK_NAMES, FACES, RECIPES, SOUNDS } from './minecraft';
 import { ALSO, CLAIMS, FOOD, FUEL, GROUPS, HITS, LASTS, MOBS, NUMBERS, PAIRS, SORTS, TRIVIA, WORDS } from './facts';
 
-// بيبني مراحل الموسم من المعلومات (bank.js و facts.js). نفس المراحل كل مرة وعند كل اللاعبين
+// بيبني مراحل الموسم من المعلومات (minecraft.js و facts.js). نفس المراحل كل مرة وعند كل اللاعبين
 // كل نوع إله قائمة، وبنوزّعهم بحيث كل قائمة تنتشر على كل الموسم وما يجي نفس النوع ورا بعض
 
 export const SEASON = 1000;
@@ -66,7 +66,7 @@ const zoomOf = (face, seed) => ({ zoom: face[0], close: seed, options: [label(fa
 const ZOOM_Q = ['قرّبنا الصورة كثير.. شو هاد البلوك؟', 'شو هاد البلوك؟ ركّز بالألوان', 'لو بعدنا شوي، شو البلوك اللي بطلع؟', 'شقفة من بلوك.. مين هو؟'];
 
 // ===== الأصوات =====
-const mobSound = ({ id }) => [`voice-${id.replace(':', '-')}`, mobName(id), id, 'mob'];
+const mobSound = ({ id }) => [`mobs/${id.slice(2)}`, mobName(id), id, 'mob'];
 const soundOptions = ([, name, , family], seed) => {
   const same = SOUNDS.filter(([, n, , f]) => f === family && n !== name);
   return [name, ...pick(same.length > 2 ? same : SOUNDS.filter(([, n]) => n !== name), 3, seed).map(([, n]) => n)];
@@ -80,7 +80,7 @@ const who = (mob, i) => () => {
   const base = { badge: 'boss_who', bg: HOME_BG[mob.home] ?? bgOf(i + 5), art: [mob.id], shadow: true, hints: mob.hints, q: 'من أنا؟' };
   return name.length < 9 && !name.includes(' ') ? { ...base, kind: 'letters', answer: name } : { ...base, kind: 'choice', options: [name, ...others(mob, 3, i + 9).map((m) => mobName(m.id))] };
 };
-const peek = (mob, i) => () => ({ kind: 'peek', art: ['i:spyglass'], icon: 'question', bg: HOME_BG[mob.home] ?? bgOf(i), q: 'مين مخبّى ورا البلوكات؟', image: `/art/${mob.id.replace(':', '-')}.webp`, options: [mobName(mob.id), ...others(mob, 3, i + 77).map((m) => mobName(m.id))] });
+const peek = (mob, i) => () => ({ kind: 'peek', art: ['i:spyglass'], icon: 'question', bg: HOME_BG[mob.home] ?? bgOf(i), q: 'مين مخبّى ورا البلوكات؟', image: `/images/mobs/${mob.id.slice(2)}.webp`, options: [mobName(mob.id), ...others(mob, 3, i + 77).map((m) => mobName(m.id))] });
 
 const droppers = MOBS.filter(({ drop }) => drop);
 const dropQ = (mob, seed) => {
@@ -151,16 +151,18 @@ const bow = (n, i, hard) => ({ kind: 'bow', hard, bg: 'desert', art: ['i:bow'], 
 const sort = (n, i, hard) => ({ kind: 'sort', hard, bg: bgOf(i + 21), art: ['b:chest'], ...SORTS[i % SORTS.length], goal: hard ? 18 : 12, seconds: hard ? range(n, 19, 15) : range(n, 18, 14) });
 
 // المختلفة: الأزواج الأشبه للآخر. turned = نفس البلوك بس ملفوف
-const TURNED = ['t:furnace_front', 't:crafting_table_top', 't:jukebox_top', 't:loom_front', 't:dispenser_front', 't:observer_front', 't:barrel_top', 't:bookshelf', 't:tnt_side', 't:lime_glazed_terracotta', 't:white_glazed_terracotta', 't:cartography_table_top', 't:smithing_table_top', 't:beehive_front', 't:composter_side', 't:crafter_north', 't:end_portal_frame_top', 't:sculk_shrieker_top'];
+// بس اللي ببين عليها إنها ملفوفة. الكرافتينك تيبل والبرميل وأمثالهم نفسهم من الجهتين، فانشالوا
+const TURNED = ['t:furnace_front', 't:loom_front', 't:dispenser_front', 't:observer_front', 't:bookshelf', 't:tnt_side', 't:lime_glazed_terracotta', 't:white_glazed_terracotta', 't:cartography_table_top', 't:beehive_front', 't:composter_side', 't:crafter_north'];
+const CLOSE = ALIKE.slice(12); // أول 12 زوج العين ما بتفرّقهم
 const odd = (n, i, hard) => {
-  const span = ALIKE.length / 3;
+  const span = CLOSE.length / 3;
   const zone = hard ? 0 : n < SEASON / 2 ? span * 1.6 : span * 0.8; // الصعبة من الأشبه
   return {
     kind: 'odd', hard, bg: 'cave', art: ['i:spyglass'], q: 'وين البلوكة المختلفة؟', seconds: hard ? 3.6 - (n / SEASON) * 0.6 : 4.5 - (n / SEASON) * 0.7,
     rounds: times(hard ? 7 : 6, (r) => {
       const size = Math.min(7, (hard ? 6 : 5) + Math.floor(r / 3));
       if (r % 3 === 2) return [size, TURNED[(i * 5 + r) % TURNED.length], 'turned'];
-      const [a, b] = ALIKE[Math.floor(zone + ((i * 37 + r * 53) % (hard ? span * 0.6 : span)))];
+      const [a, b] = CLOSE[Math.floor(zone + ((i * 37 + r * 53) % (hard ? span * 0.6 : span)))];
       return (i + r) % 2 ? [size, a, b] : [size, b, a];
     }),
   };
@@ -170,7 +172,8 @@ const memory = (n, i, hard) => ({ kind: 'memory', hard, bg: bgOf(i + 41), art: [
 const letters = 'أإآ';
 const words = (n, i, hard) => ({ kind: 'words', hard, bg: bgOf(i + 51), art: ['i:book'], q: 'لاقي أسماء الصور بين الحروف', words: pick(WORDS.filter(([word]) => ![...letters].some((c) => word.includes(c)) && word.length < 7), 4, i + 6) });
 const redstone = (n, i) => ({ kind: 'redstone', hard: true, bg: ['smithy', 'cave', 'deepdark'][i % 3], art: ['i:redstone'], q: ['لفّ القطع ووصّل الكهربا لكل اللمبات', 'اللمبات طافية! رجّعلهم الكهربا', 'الشبكة خربانة، صلّحها قبل ما يخلص الوقت'][i % 3], size: range(n, 5, 7), seconds: range(n, 60, 95) });
-const code = (n, i) => ({ kind: 'code', hard: true, bg: ['cave', 'library', 'nether'][i % 3], art: ['b:chest'], q: ['الصندوق مقفول بشيفرة! 4 خامات بدون تكرار', 'صندوق ثاني، وشيفرة جديدة', 'افتح الصندوق قبل ما يخلصوا المحاولات'][i % 3], length: 4 });
+// size: كم خانة، moves: أقصر حل، spare: كم نقلة زيادة معك
+const slide = (n, i) => ({ kind: 'slide', hard: true, bg: 'snow', art: ['b:chest'], q: ['الأرض ثلج! اسحب بإصبعك، وبتزحلق لحد ما تخبط. وصّل للصندوق', 'زحلقة جديدة! فكّر وين رح تخبط قبل ما تتحرك', 'الصندوق قريب، بس الثلج ما برحم'][i % 3], size: range(n, 7, 9), moves: range(n, 5, 10), spare: range(n, 6, 4) });
 const simon = (n, i, hard) => ({ kind: 'simon', hard, bg: 'smithy', art: ['b:note_block'], q: 'كرّر لحن النوت بلوك', length: hard ? 8 : 6 + (i % 2) });
 const versus = (n, i, hard) => {
   const scale = SCALES[i % SCALES.length];
@@ -265,8 +268,8 @@ export function buildSeason(old, from, names) {
     bridge: [(n, i) => ({ kind: 'bridge', bg: 'nether', art: ['i:lava_bucket'], q: ['اعبر بحر اللافا', 'جسر جديد، طريق جديد!'][i % 2] }), 5],
     catch: [(n) => ({ kind: 'catch', bg: 'forest', art: ['i:chest_minecart', 'i:emerald'], q: 'جمّع الزمرد وابعد عن الـTNT', goal: range(n, 20, 28) }), 5],
   };
-  const tough = { redstone: 36, code: 26, odd: 34, tubes: 20, tower: 14, count: 16, versus: 14, sort: 12, bow: 12, memory: 8, liar: 8, simon: 6 };
-  const makers = { ...Object.fromEntries(Object.entries(extra).map(([kind, [build]]) => [kind, build])), redstone, code };
+  const tough = { redstone: 36, slide: 26, odd: 34, tubes: 20, tower: 14, count: 16, versus: 14, sort: 12, bow: 12, memory: 8, liar: 8, simon: 6 };
+  const makers = { ...Object.fromEntries(Object.entries(extra).map(([kind, [build]]) => [kind, build])), redstone, slide };
 
   // مكان كل مرحلة: كل 10 زعيم. والصعبة كثير بتبدأ وحدة كل 6 تقريباً (عشان البداية ما تكون كلها سهلة) وبتصير نص المراحل بآخر الموسم
   const slots = Array.from({ length: SEASON - from + 1 }, (_, i) => from + i);

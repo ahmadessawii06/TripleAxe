@@ -24,7 +24,7 @@ export const STASH = [
   },
   { kind: 'match', bg: 'forest', art: ['i:wheat'], q: 'مين بعطيك شو؟', pairs: [['m:cow', 'i:milk_bucket'], ['m:sheep', 'b:white_wool'], ['m:chicken', 'i:egg'], ['m:bee', 'i:honeycomb']] },
   { kind: 'number', bg: 'forest', art: ['i:apple'], q: 'كم قلب عندك وإنت كامل الصحة؟', answer: 10, why: 'وكل قلب بنحسب نقطتين صحة' },
-  { kind: 'pics', badge: 'sound', bg: 'forest', clip: 'dog', q: 'صوت مين هاد؟', options: ['m:wolf', 'm:cat', 'm:fox', 'm:pig'], why: 'أعطيه عظام وبصير كلبك' },
+  { kind: 'pics', badge: 'sound', bg: 'forest', clip: 'world/dog', q: 'صوت مين هاد؟', options: ['m:wolf', 'm:cat', 'm:fox', 'm:pig'], why: 'أعطيه عظام وبصير كلبك' },
   {
     kind: 'boss', bg: 'forest', art: ['m:cow'],
     rounds: [
@@ -73,7 +73,7 @@ export const STASH = [
       { text: 'الكريبر بهرب من القطط', answer: true, art: ['m:creeper', 'm:cat'] },
     ],
   },
-  { kind: 'pics', badge: 'sound', bg: 'cave', clip: 'skeleton', q: 'صوت مين هاد؟', options: ['m:skeleton', 'm:spider', 'm:zombie', 'm:enderman'] },
+  { kind: 'pics', badge: 'sound', bg: 'cave', clip: 'world/skeleton', q: 'صوت مين هاد؟', options: ['m:skeleton', 'm:spider', 'm:zombie', 'm:enderman'] },
   { kind: 'number', bg: 'library', art: ['b:bookshelf', 'i:enchanted_book'], q: 'كم رف كتب بدك حول الإنشانتنغ تيبل لأقوى مستوى؟', answer: 15 },
   { kind: 'multi', bg: 'nether', art: ['m:portal'], q: 'مين فيهم بعيش بالنذر؟', right: ['m:ghast', 'm:strider', 'm:piglin', 'm:magma_cube'], wrong: ['m:shulker', 'm:evoker'] },
   { kind: 'craft', bg: 'desert', art: ['b:tnt'], q: 'اصنع الـTNT', grid: ['i:gunpowder', 'b:sand', 'i:gunpowder', 'b:sand', 'i:gunpowder', 'b:sand', 'i:gunpowder', 'b:sand', 'i:gunpowder'], extra: ['i:redstone', 'i:coal'] },
