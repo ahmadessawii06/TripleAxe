@@ -210,6 +210,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
   };
 
   const Board = BOARDS[level.kind];
+  const playing = !result && lost !== 'panel';
   const round = boss ? level.rounds[step] : null;
   const scene = level.steps?.[step];
   const part = round ?? scene;
@@ -241,7 +242,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
     <main ref={page} className={`level world-${worldOf(number)}`}>
       <img className="level-bg" src={`/images/backgrounds/${level.bg ?? 'forest'}.webp`} alt="" draggable="false" />
       {result && <Confetti />}
-      <TopBar title={<>{boss ? 'الزعيم' : `المرحلة ${number}`}{level.hard && <span className="hard-tag">صعبة</span>}</>} gems={gems} button="back" buttonLabel="رجوع للخريطة" onButton={() => go('map')} under={!result && lost !== 'panel' && <LevelHearts left={lost ? 0 : Math.max(1, HEARTS - faults)} />}><span ref={setHelpSlot} /></TopBar>
+      <TopBar title={boss ? 'الزعيم' : `المرحلة ${number}`} gems={gems} button="back" buttonLabel="رجوع للخريطة" onButton={() => go('map')} under={(level.hard || playing) && <div className="level-row">{level.hard && <span className="hard-tag">صعبة</span>}{playing && <LevelHearts left={lost ? 0 : Math.max(1, HEARTS - faults)} />}</div>}><span ref={setHelpSlot} /></TopBar>
 
       <div className={`level-body board-${level.kind}${watching ? ' watching' : ''}${arrived ? '' : ' arriving'}${result ? ' won' : ''}${lost ? ' lost' : ''}`}>
         <section className={`stage${film && !result ? ' stage-film' : ''}`} ref={stage} inert={Boolean(lost)}>

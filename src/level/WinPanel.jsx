@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Gem, Heart, Icon } from '../shared/Icon';
 import { ChestOpening } from '../boxes/ChestOpening';
@@ -44,6 +44,9 @@ export function WinChest({ chests, owner, progress, onOpenChest }) {
 // الفوز بصير بنفس المكان: هاد بس اللي بحل محل الأجوبة
 export function WinPanel({ number, result, go, onNext, onRetry }) {
   const [gems, setGems] = useState(0);
+  const next = useRef(null);
+  // بدون preventScroll الشاشة القصيرة بتنزل وبتنقص القلوب من فوق
+  useEffect(() => next.current.focus({ preventScroll: true }), []);
 
   useEffect(() => {
     sfx('win');
@@ -66,7 +69,7 @@ export function WinPanel({ number, result, go, onNext, onRetry }) {
       )}
       {result.helped && <p className="win-note">استعملت مساعدة، جرّب بكرا لـ3 قلوب</p>}
       <div className="win-go">
-        <button className="btn" autoFocus onClick={() => (number < LEVELS.length ? onNext() : go('map'))}>{number < LEVELS.length ? 'المرحلة الجاية' : 'للخريطة'}</button>
+        <button ref={next} className="btn" onClick={() => (number < LEVELS.length ? onNext() : go('map'))}>{number < LEVELS.length ? 'المرحلة الجاية' : 'للخريطة'}</button>
         <button className="btn win-retry" onClick={() => { sfx('button'); onRetry(); }}><Icon name="retry" size={24} />إعادة</button>
       </div>
     </div>

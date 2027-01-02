@@ -27,8 +27,3 @@
 .wire-glow { fill: #8d6845; }
 .wire-on .wire-lamp { fill: #e08a1e; }
 .wire-on .wire-glow { fill: #fff0a6; }
-
-
-/* وسام المرحلة الصعبة جنب الرقم */
-.hard-tag { margin-inline-start: 8px; padding: 1px 10px 3px; border-radius: 9px; background: #7a48cc; color: #fff; font-size: 16px; text-shadow: none; vertical-align: 3px; }
-@media (max-width: 370px) { .hard-tag { font-size: 14px; padding-inline: 7px; margin-inline-start: 5px; } }
