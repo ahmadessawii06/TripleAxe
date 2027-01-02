@@ -1,4 +1,4 @@
-import { shuffle } from './levels';
+import { shuffle } from '../data/levels';
 
 const FILL = 'ابتجحدرسعفقكلمنهوي';
 

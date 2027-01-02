@@ -1,10 +1,10 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { HelpButton, Helps } from './HelpButton';
-import { Icon } from './Icon';
+import { HelpButton, Helps } from '../level/HelpButton';
+import { Icon } from '../shared/Icon';
 import { ChoiceBoard } from './Boards';
-import { artSrc, shuffle } from './levels';
+import { artSrc, shuffle } from '../data/levels';
 import { makePath, makeWordGrid } from './gridTools';
-import { sfx } from './sfx';
+import { sfx } from '../shared/sfx';
 
 // ألعاب صغيرة. نفس نظام اللوحات: onSolved للفوز، onMiss للغلطة (مع صوت)، onFault بتنقص قلب بصمت
 
@@ -413,7 +413,7 @@ export function CatchBoard({ level, onSolved, onMiss }) {
       <div className="score-line"><b>{world.score} / {level.goal}</b><span className="lives" aria-label={`باقي ${world.lives} محاولات`}>{Array.from({ length: Math.max(0, world.lives) }, (_, i) => <Icon key={i} name="heart" size={26} />)}</span></div>
       <div className="catch" onPointerDown={steer} onPointerMove={steer}>
         {world.items.map((item) => (
-          <img key={item.id} className="falling" data-tnt={item.tnt || undefined} src={item.tnt ? artSrc('b:tnt') : '/game/gem.webp'} alt="" draggable="false" style={{ left: `${item.x}%`, top: `${item.y}%` }} />
+          <img key={item.id} className="falling" data-tnt={item.tnt || undefined} src={item.tnt ? artSrc('b:tnt') : '/images/ui/gem.webp'} alt="" draggable="false" style={{ left: `${item.x}%`, top: `${item.y}%` }} />
         ))}
         <img className="cart" src={artSrc('i:chest_minecart')} alt="" draggable="false" style={{ left: `${cart}%` }} />
       </div>
@@ -514,7 +514,7 @@ export function PeekBoard({ level, seed, onSolved, onMiss, onFault }) {
     <>
       <p className="tip">{open.length < 6 ? `اكسر بلوكات واحزر. باقيلك ${5 - open.length} للـ3 قلوب` : 'كل ما كسرت أقل، قلوبك أكثر'}</p>
       <div className="peek" dir="ltr">
-        <img className="peek-bg" src={`/art/bg-${level.bg}.webp`} alt="" />
+        <img className="peek-bg" src={`/images/backgrounds/${level.bg}.webp`} alt="" />
         <img className="peek-art" src={level.image} alt="" draggable="false" />
         <div className="peek-covers">
           {Array.from({ length: COVERS }, (_, i) => (

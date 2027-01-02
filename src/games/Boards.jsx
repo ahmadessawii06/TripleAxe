@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { HelpButton, Helps } from './HelpButton';
-import { Icon } from './Icon';
-import { artSrc, nameOf, sameRecipe, shuffle } from './levels';
-import { sfx } from './sfx';
+import { HelpButton, Helps } from '../level/HelpButton';
+import { Icon } from '../shared/Icon';
+import { artSrc, nameOf, sameRecipe, shuffle } from '../data/levels';
+import { sfx } from '../shared/sfx';
 
 // كل لوحة بتاخد: level, seed, pay(cost), onSolved(), onMiss()
 const Art = ({ id }) => <img className={`art art-${id[0]}`} src={artSrc(id)} alt="" draggable="false" />;

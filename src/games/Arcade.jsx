@@ -1,9 +1,9 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Start, TimeBar } from './Games';
 import { DEEP, dealTubes, pour, sorted } from './gridTools';
-import { Icon } from './Icon';
-import { artSrc, nameOf, shuffle } from './levels';
-import { playClip, sfx } from './sfx';
+import { Icon } from '../shared/Icon';
+import { artSrc, nameOf, shuffle } from '../data/levels';
+import { playClip, sfx } from '../shared/sfx';
 import './arcade.css';
 
 // الألعاب الجديدة: شو بطلع؟ وصّل الأصوات، البرج، كم واحد شفت، الفرز السريع، القوس، رتّب البلوكات

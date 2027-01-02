@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { HelpButton, Helps } from './HelpButton';
-import { makeTiles } from './levels';
-import { sfx } from './sfx';
+import { HelpButton, Helps } from '../level/HelpButton';
+import { makeTiles } from '../data/levels';
+import { sfx } from '../shared/sfx';
 
 const REVEAL_COST = 20;
 const REMOVE_COST = 30;
