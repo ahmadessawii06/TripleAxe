@@ -81,8 +81,8 @@
 [data-motion='less'] .map-melt { transition: none; }
 
 /* لافتة القصة */
-.story { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; padding: 0 16px calc(20px + env(safe-area-inset-bottom)); overflow: hidden; background: url(/art/bg-forest.webp) 50% 70% / cover; animation: arrive .4s var(--out); }
-.story-snow { background-image: url(/art/bg-snow.webp); }
+.story { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; padding: 0 16px calc(20px + env(safe-area-inset-bottom)); overflow: hidden; background: url(/images/backgrounds/forest.webp) 50% 70% / cover; animation: arrive .4s var(--out); }
+.story-snow { background-image: url(/images/backgrounds/snow.webp); }
 .story-dragon { position: absolute; top: 7%; left: 0; width: 100%; opacity: 0; animation: dragon-by 6s linear infinite; }
 .story-say { position: relative; display: grid; justify-items: center; gap: 4px; }
 .story .bubble { max-width: 400px; }

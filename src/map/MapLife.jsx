@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { playSound, sfx } from './sfx';
+import { playSound, sfx } from '../shared/sfx';
 import { BLEND, FLIERS, HIDDEN, ICE_END, LAST_TILE, RATIO, STORIES, landOf, up, yOf } from './mapData';
 
 const at = ({ x, y }) => ({ left: `${x * 100}%`, bottom: up(y) });
@@ -11,7 +11,7 @@ const tall = (n) => `${n * RATIO * 100}cqw`;
 // آخر رسمة بالمنطقة بيطلع فوقها طرف زيادة بدوب باللي بعدها
 function Land({ t, base, look }) {
   const name = landOf(t);
-  const file = (part) => `url(/game/map-${name}-${part}${look}.webp)`;
+  const file = (part) => `url(/images/map/${name}-${part}${look}.webp)`;
   const last = t < LAST_TILE && landOf(t + 1) !== name;
   // رسمة المرج الثانية فيها الطرف الزيادة جاهز
   const drawn = name === 'meadow' && last;
@@ -84,7 +84,7 @@ export function MapLife({ progress, line, night, tiles, near, read, onStory, onS
       {FLIERS.filter(({ f }) => near(f) && f < line).map(({ x, y, f, color }) => (
         <span key={f} className={night ? 'firefly' : 'butterfly'} style={{ ...at({ x, y }), '--wing': color, animationDelay: `${-f}s` }} aria-hidden="true"><i /><i /></span>
       ))}
-      {tiles.map((t) => <img key={t} className="map-cloud" src="/game/cloud.png" alt="" style={{ bottom: up(t + 0.38), animationDelay: `${-13 - t * 23}s` }} />)}
+      {tiles.map((t) => <img key={t} className="map-cloud" src="/images/map/cloud.png" alt="" style={{ bottom: up(t + 0.38), animationDelay: `${-13 - t * 23}s` }} />)}
     </>
   );
 }

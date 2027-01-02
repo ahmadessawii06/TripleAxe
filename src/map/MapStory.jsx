@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Hero } from './Hero';
-import { Typed } from './Typed';
-import { sfx } from './sfx';
+import { Hero } from '../hero/Hero';
+import { Typed } from '../shared/Typed';
+import { sfx } from '../shared/sfx';
 
 // لافتة القصة: أحمد بحكي سطرين والتنين بمر من وراه
 export function MapStory({ story, onClose }) {
@@ -18,7 +18,7 @@ export function MapStory({ story, onClose }) {
   };
   return (
     <div className={`story story-${story.bg}`} role="dialog" aria-label="القصة">
-      <img className="story-dragon" src="/art/ice-dragon-still.webp" alt="" />
+      <img className="story-dragon" src="/images/bosses/dragon-still.webp" alt="" />
       <div className="story-say">
         <div className="bubble" key={at}><Typed text={story.lines[at]} all={said || calm} onDone={() => setSaid(true)} /></div>
         <Hero tappable={false} yaw={-0.35} play={at ? 'point' : 'look'} cue={at} />

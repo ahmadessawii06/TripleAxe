@@ -1,17 +1,18 @@
 import { memo, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
-import { ShowCard } from './AlbumCard';
-import { Hero } from './Hero';
-import { waitingChests } from './album';
-import { nameOfHero } from './heroes';
-import { Heart, Icon } from './Icon';
-import { Dock, TopBar } from './Bars';
-import { LEVELS, worldOf } from './levels';
-import { AREAS, ICE_END, LAST_TILE, NODES, RATIO, STORIES, TILES, areaOf, isNight, up } from './mapData';
+import { ShowCard } from '../album/AlbumCard';
+import { Hero } from '../hero/Hero';
+import { waitingChests } from '../album/album';
+import { nameOfHero } from '../hero/heroes';
+import { Heart, Icon } from '../shared/Icon';
+import { Dock, TopBar } from '../shared/Bars';
+import { LEVELS, worldOf } from '../data/levels';
+import { AREAS, ICE_END, LAST_TILE, NODES, RATIO, STORIES, TILES, areaOf, up } from './mapData';
+import { isNight } from '../shared/daylight';
 import { Lands, MapLife, Rain } from './MapLife';
 import { MapStory } from './MapStory';
-import { readStories, sawStory } from './progress';
-import { playSound, sfx } from './sfx';
-import { usePlayers } from './usePlayers';
+import { readStories, sawStory } from '../player/progress';
+import { playSound, sfx } from '../shared/sfx';
+import { usePlayers } from '../player/usePlayers';
 import './map.css';
 
 const SEEN = 9; // كم مرحلة حوالين نص الشاشة بنرسم اللي عايش فيها
@@ -101,7 +102,7 @@ export function MapPage({ player, progress, dev, hop, onArrive, go, onSecret, tr
     setAt(hop + 1);
     sfx('pickup', 3);
     if (!unlocking) return;
-    playSound('ice-break', { vol: 0.7 });
+    playSound('boxes/ice-break', { vol: 0.7 });
   });
   useEffect(() => {
     if (!hop) return undefined;
@@ -148,15 +149,15 @@ export function MapPage({ player, progress, dev, hop, onArrive, go, onSecret, tr
           {rain && !night && <Rain line={line} tiles={tiles} />}
 
           <span className="map-hero" style={place(at, 0)}>
-            <span className={hop && at !== hop ? 'hopping' : ''}><Hero id={player ?? 'ahmad'} tappable={false} yaw={right ? 0.5 : -0.5} play={hop ? (at === hop ? 'nod' : 'jump cheer') : 'wave'} cue={at} /></span>
+            <span className={hop && at !== hop ? 'hopping' : ''}><Hero id={player ?? 'ahmad'} crown={known.some((p) => p.id === player && p.crown)} tappable={false} yaw={right ? 0.5 : -0.5} play={hop ? (at === hop ? 'nod' : 'jump cheer') : 'wave'} cue={at} /></span>
           </span>
-          {others.filter(({ level }) => near(level)).map(({ id, level, show }) => {
+          {others.filter(({ level }) => near(level)).map(({ id, level, show, crown }) => {
             const stone = Math.min(level, LEVELS.length);
             const before = others.filter((o) => Math.min(o.level, LEVELS.length) === stone).findIndex((o) => o.id === id);
             const passing = hop && Math.abs(at - stone) <= 1;
             return (
               <span key={id} className="map-hero map-friend" style={place(stone, before + (stone === at ? 1 : 0))}>
-                <span><Hero id={id} tappable={false} yaw={NODES[stone - 1].x > 0.5 ? -0.4 : 0.4} play="wave" cue={passing ? at : 0} /></span>
+                <span><Hero id={id} crown={Boolean(crown)} tappable={false} yaw={NODES[stone - 1].x > 0.5 ? -0.4 : 0.4} play="wave" cue={passing ? at : 0} /></span>
                 <b>{nameOfHero(id)}{show && <ShowCard show={show} />}</b>
               </span>
             );
@@ -165,9 +166,9 @@ export function MapPage({ player, progress, dev, hop, onArrive, go, onSecret, tr
           {tiles.map((t) => <Road key={t} t={t} level={progress.level} stars={progress.stars} dev={dev} />)}
         </div>
         {/* عشب زيادة تحت المرحلة الأولى، عشان ما تتخبى ورا الأزرار */}
-        <div className="map-foot" style={{ backgroundImage: `url(/game/map-meadow-foot${night ? '-night' : ''}.webp)` }} />
+        <div className="map-foot" style={{ backgroundImage: `url(/images/map/meadow-foot${night ? '-night' : ''}.webp)` }} />
       </div>
-      {progress.level <= ICE_END && <img className="map-dragon" src="/art/ice-dragon-still.webp" alt="" />}
+      {progress.level <= ICE_END && <img className="map-dragon" src="/images/bosses/dragon-still.webp" alt="" />}
 
       {/* بعيد عن مرحلتك؟ كبسة بترجعك إلها */}
       {Math.abs(mid - target) > 8 && !hop && (
