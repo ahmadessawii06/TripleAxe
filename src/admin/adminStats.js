@@ -1,6 +1,6 @@
-import { FACES, RECIPES, SOUNDS } from './bank';
-import { MOBS } from './facts';
-import { LEVELS, WORLDS, WORLD_SIZE, badgeOf, nameOf } from './levels';
+import { FACES, RECIPES, SOUNDS } from '../data/minecraft';
+import { MOBS } from '../data/facts';
+import { LEVELS, WORLDS, WORLD_SIZE, badgeOf, nameOf } from '../data/levels';
 
 // أرقام لوحة المطوّر. كلها محسوبة من المراحل نفسها، فأي تغيير بالمراحل بيبين لحاله
 
@@ -13,7 +13,7 @@ const FAMILIES = {
   أصوات: ['sound', 'ears', 'simon'],
   صناعة: ['craft', 'recipe'],
   'سرعة ومهارة': ['mine', 'bridge', 'catch', 'sort', 'tower', 'bow'],
-  'تفكير وذاكرة': ['redstone', 'code', 'tubes', 'memory', 'words'],
+  'تفكير وذاكرة': ['redstone', 'slide', 'tubes', 'memory', 'words'],
   فيديوهات: ['clips', 'die', 'build'],
   زعماء: ['boss'],
 };
@@ -23,9 +23,9 @@ const familyOf = Object.fromEntries(Object.entries(FAMILIES).flatMap(([name, kin
 const BASE = {
   choice: 2, pics: 2, mine: 2, truth: 3, letters: 3, match: 3, recipe: 3, bridge: 3, catch: 3, peek: 3, sound: 3, zoom: 3, clips: 3, die: 3, build: 3,
   number: 4, multi: 4, craft: 4, memory: 4, words: 4, puzzle: 4, versus: 4, ears: 4, count: 4, sort: 4, tower: 4, boss_who: 4,
-  order: 5, simon: 5, odd: 5, tubes: 5, bow: 5, liar: 5, redstone: 5, code: 6, boss: 6,
+  order: 5, simon: 5, odd: 5, tubes: 5, bow: 5, liar: 5, redstone: 5, slide: 5, boss: 6,
 };
-const GROWS = ['mine', 'catch', 'count', 'sort', 'tower', 'bow', 'odd', 'tubes', 'redstone'];
+const GROWS = ['mine', 'catch', 'count', 'sort', 'tower', 'bow', 'odd', 'tubes', 'redstone', 'slide'];
 // 4 أسئلة ورا بعض أصعب من واحد، والوصفة بتصعب مع عدد أغراضها
 const extraOf = ({ kind, steps, grid }) => (steps ? 1 : kind === 'craft' ? Math.max(-1, Math.min(1, new Set(grid.filter(Boolean)).size - 3)) : 0);
 const scoreOf = (key, level, n) => Math.min(10, BASE[key] + extraOf(level) + (level.hard ? 3 : 0) + (GROWS.includes(key) && n > LEVELS.length / 2 ? 1 : 0));
@@ -56,13 +56,13 @@ export const kindsIn = (rows) => groupBy(rows, 'key').map((group) => ({ ...group
 export function coverage(rows) {
   const text = JSON.stringify(rows.map(({ level }) => level));
   const has = (id) => text.includes(`"${id}"`);
-  const file = (id) => id.replace(':', '-');
+  const file = (id) => `mobs/${id.slice(2)}`;
   const made = new Set(rows.flatMap(({ level }) => (level.kind === 'craft' ? [level.art[0]] : level.kind === 'recipe' ? level.rounds.map(({ options }) => options[0]) : [])));
   const lists = [
     ['البلوكات', FACES.map(([id]) => id), has],
-    ['الموبات', MOBS.map(({ id }) => id), (id) => has(id) || text.includes(`/art/${file(id)}.webp`)],
+    ['الموبات', MOBS.map(({ id }) => id), (id) => has(id) || text.includes(`/images/${file(id)}.webp`)],
     ['أصوات البلوكات والأيتمات', SOUNDS.map(([id]) => id), has],
-    ['أصوات الموبات', MOBS.map(({ id }) => `voice-${file(id)}`), has],
+    ['أصوات الموبات', MOBS.map(({ id }) => file(id)), has],
     ['وصفات الصناعة', RECIPES.map(({ id }) => id), (id) => made.has(id)],
   ];
   return lists.map(([name, all, seen]) => ({ name, all: all.length, seen: all.filter(seen).length }));
@@ -89,7 +89,7 @@ const ANSWERS = {
   bridge: () => [['لعبة حركة', 'ما إلها جواب']],
   memory: ({ cards }) => [['الأزواج', list(cards)]],
 };
-const LIMITS = { goal: 'الهدف', arrows: 'السهام', seconds: 'الثواني', size: 'حجم الشبكة', length: 'الطول' };
+const LIMITS = { goal: 'الهدف', arrows: 'السهام', seconds: 'الثواني', size: 'حجم الشبكة', length: 'الطول', moves: 'أقصر حل' };
 export function reviewOf(level) {
   const many = level.kind === 'boss' ? level.rounds : level.steps;
   const answers = many ? many.map((r) => [r.q, answerOf(r)]) : ANSWERS[level.kind]?.(level) ?? [['الجواب', answerOf(level)]];

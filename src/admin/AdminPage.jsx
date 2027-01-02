@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { TopBar } from './Bars';
-import { Icon } from './Icon';
-import { LevelPage } from './LevelPage';
+import { TopBar } from '../shared/Bars';
+import { Icon } from '../shared/Icon';
+import { LevelPage } from '../level/LevelPage';
 import { EMPTY } from './lab';
-import { WORLDS, WORLD_SIZE } from './levels';
+import { WORLDS, WORLD_SIZE } from '../data/levels';
 import { BANDS, ROWS, average, bandsOf, coverage, familiesIn, kindsIn, reviewOf, share } from './adminStats';
-import { sfx } from './sfx';
+import { sfx } from '../shared/sfx';
 import './lab.css';
 import './admin.css';
 
