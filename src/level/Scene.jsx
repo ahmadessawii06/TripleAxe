@@ -8,8 +8,7 @@ import { playClip, sfx } from '../shared/sfx';
 const FLIGHT = { throw: [45, 1, 360], lob: [110, -1, 440], kick: [80, 2, 460], summon: [150, 0, 480] };
 
 // المشهد: أحمد بيدخل وبإيده أغراض السؤال، بيرميها وبتثبت بمكانها، وبعدها بيسأل. جنبه الأغراض أو الوحوش اللي بحكي عنها السؤال
-export function Scene({ level, art, solved, won, misses, enter, arrived, onArrive, step = 0 }) {
-  const [muted, setMuted] = useState(false);
+export function Scene({ level, art, solved, won, misses, quiet, enter, arrived, onArrive, step = 0 }) {
   const [big, setBig] = useState(false);
   const shown = (solved && level.solvedArt) || art || level.art || [];
   const zooming = level.zoom && !solved;
@@ -92,8 +91,8 @@ export function Scene({ level, art, solved, won, misses, enter, arrived, onArriv
           <img src={artSrc(level.zoom)} alt="" key={level.zoom} style={{ transform: `scale(${scale})`, transformOrigin: focus }} />
         </span>
       )}
-      {level.clip && !solved && (
-        <button data-item className="scene-play" aria-label="شغّل الصوت" onClick={() => setMuted(!playClip(level.clip))}><Icon name="sound" size={48} /></button>
+      {level.clip && !solved && !quiet && (
+        <button data-item className="scene-play" aria-label="شغّل الصوت" onClick={() => playClip(level.clip)}><Icon name="sound" size={48} /></button>
       )}
       {!won && !zooming && !(level.clip && !solved) && shown.length > 0 && (
         <span className={`scene-props${solved || step ? ' scene-swap' : ''} count-${shown.length}${level.shadow && !solved ? ' scene-shadow' : ''}`} key={shown.join()}>
@@ -101,7 +100,6 @@ export function Scene({ level, art, solved, won, misses, enter, arrived, onArriv
         </span>
       )}
       {level.love && !won && <span className="hearts" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <img key={i} src={artSrc('i:heart')} alt="" style={{ '--i': i, '--x': `${(i * 37) % 100}%` }} />)}</span>}
-      {muted && <span className="scene-muted" role="status">الصوت مكتوم من الإعدادات</span>}
     </div>
   );
 }

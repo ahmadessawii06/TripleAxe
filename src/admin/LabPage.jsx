@@ -38,7 +38,7 @@ function Group({ title, note, children }) {
 }
 
 // كل إشي ممكن يطلع للاعب، بكبسة. ولا إشي من هون بنحفظ
-export default function LabPage({ progress, onBack }) {
+export default function LabPage({ progress, onSound, onBack }) {
   const [tab, setTab] = useState('moves');
   const [hero, setHero] = useState('ahmad');
   const [act, setAct] = useState({ play: 'wave', cue: 0 });
@@ -102,6 +102,8 @@ export default function LabPage({ progress, onBack }) {
         gems={progress.gems}
         spend={() => true}
         buzz={(pattern) => progress.vibrate && navigator.vibrate?.(pattern)}
+        sound={progress.sound}
+        onSound={onSound}
         go={close}
         onNext={close}
         onRetry={() => setCue(cue + 1)}

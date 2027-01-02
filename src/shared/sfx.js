@@ -156,11 +156,10 @@ export function stopClip() {
   clip = null;
 }
 
-// أصوات الأسئلة (public/sounds). بترجع false إذا الصوت مكتوم
+// أصوات الأسئلة (public/sounds)
 export function playClip(name) {
-  if (!enabled) return false;
+  if (!enabled) return;
   stopClip();
   clip = new Audio(`/sounds/${name}.mp3`);
   clip.play().catch(() => {});
-  return true;
 }

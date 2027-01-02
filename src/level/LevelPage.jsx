@@ -19,6 +19,7 @@ import { LEVELS, nameOf, worldOf } from '../data/levels';
 import { helpsToday } from '../player/progress';
 import { loadSound, sfx, stopClip } from '../shared/sfx';
 import { useGround } from './useGround';
+import { Icon } from '../shared/Icon';
 
 // اللي بيحكيه اللاعب بعد الفوز
 function winWords(level) {
@@ -72,7 +73,7 @@ function streakAt(saved, number, stars) {
 }
 
 // trial: غرفة التجارب بتبدأ المرحلة من حالة معينة (misses, step)، أو من شاشة الفوز (win)
-export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, gems, spend, buzz, go, onNext, onRetry, onComplete, trial = {} }) {
+export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, gems, spend, buzz, sound, onSound, go, onNext, onRetry, onComplete, trial = {} }) {
   const level = LEVELS[number - 1];
   const boss = level.kind === 'boss';
   const helps = dev ? 0 : helpsToday(progress)[number] ?? 0;
@@ -209,6 +210,9 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
     else win();
   };
 
+  // بدها سمع والصوت مطفي: ما في أجوبة ولا مساعدات لحد ما يشغّله
+  const quiet = !sound && !solved && !lost && (level.kind === 'ears' || Boolean(level.clip) || Boolean(level.steps?.some(({ clip }) => clip)));
+
   const Board = BOARDS[level.kind];
   const playing = !result && lost !== 'panel';
   const round = boss ? level.rounds[step] : null;
@@ -232,6 +236,8 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
     ? <><b>{PRAISE[result.stars - 1]}</b>{winWords(level) && <p>{winWords(level)}</p>}</>
     : lost === 'panel'
       ? <><b>خلصوا قلوبك!</b><p>ولا يهمك، ما ضاع إشي من تقدمك</p></>
+      : quiet
+      ? <h2>هاي المرحلة بدها صوت</h2>
       : watching
       ? <h2>ركّز منيح...</h2>
       : level.hints
@@ -248,8 +254,8 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
         <section className={`stage${film && !result ? ' stage-film' : ''}`} ref={stage} inert={Boolean(lost)}>
           {(result || lost === 'panel') && <WinStars stars={result?.stars ?? 0} />}
           {film && !result && <Clip key={step} film={film} answered={answered} stopped={Boolean(lost)} onAsk={() => setAsked(true)} onRevealed={nextStep} />}
-          <div className="bubble" key={result ? 'win' : lost === 'panel' ? 'lost' : `${step}${watching}`}>
-            {scene && level.steps.length > 1 && !result && lost !== 'panel' && <small className="step-count" dir="ltr">{step + 1} / {level.steps.length}</small>}
+          <div className="bubble" key={result ? 'win' : lost === 'panel' ? 'lost' : `${step}${watching}${quiet}`}>
+            {scene && level.steps.length > 1 && !quiet && !result && lost !== 'panel' && <small className="step-count" dir="ltr">{step + 1} / {level.steps.length}</small>}
             {boss && !result && lost !== 'panel' && (
               <div className="boss-bar">
                 <span>{step + 1} من {level.rounds.length}</span>
@@ -258,7 +264,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
             )}
             {bubble}
           </div>
-          {(!film || result) && <Scene level={view} art={round?.art ?? level.statements?.[step].art} solved={solved} won={Boolean(result)} misses={misses} step={step} enter={ENTER[level.bg] ?? 'enter'} arrived={arrived} onArrive={setArrived} />}
+          {(!film || result) && <Scene level={view} art={round?.art ?? level.statements?.[step].art} solved={solved} won={Boolean(result)} misses={misses} quiet={quiet} step={step} enter={ENTER[level.bg] ?? 'enter'} arrived={arrived} onArrive={setArrived} />}
           {result && !dev && <WinChest chests={trial.win ? trial.win.chests ?? [] : waitingChests(progress)} owner={ownerKey(player, epoch)} progress={progress} onOpenChest={onOpenChest} />}
         </section>
 
@@ -267,6 +273,10 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
             <WinPanel number={number} result={result} go={go} onNext={onNext} onRetry={onRetry} />
           ) : lost === 'panel' ? (
             <LosePanel go={go} onRetry={onRetry} />
+          ) : quiet ? (
+            <div className="answers" inert={!arrived}>
+              <button className="btn" onClick={() => { onSound(); sfx('button'); }}><Icon name="sound" size={26} /><span>شغّل الصوت</span></button>
+            </div>
           ) : scene ? (
             <div className="answers" inert={watching || answered || Boolean(lost) || !arrived} key={step}>
               <ChoiceBoard level={scene} seed={number * 10 + step} pay={pay} onSolved={stepSolved} onMiss={miss} />

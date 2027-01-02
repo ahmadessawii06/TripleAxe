@@ -57,7 +57,7 @@ function Review({ row, onClose, onPlay, onMove }) {
 }
 
 // لوحة أحمد: كيف المراحل موزعة. ولا إشي من هون بنحفظ
-export default function AdminPage({ progress, onBack }) {
+export default function AdminPage({ progress, onSound, onBack }) {
   const [tab, setTab] = useState('all');
   const [world, setWorld] = useState(-1); // -1 = الموسم كله
   const [open, setOpen] = useState(''); // النوع المفتوح
@@ -77,6 +77,8 @@ export default function AdminPage({ progress, onBack }) {
         gems={progress.gems}
         spend={() => true}
         buzz={(pattern) => progress.vibrate && navigator.vibrate?.(pattern)}
+        sound={progress.sound}
+        onSound={onSound}
         go={stop}
         onNext={stop}
         onRetry={() => setPlaying(playing + 1)}

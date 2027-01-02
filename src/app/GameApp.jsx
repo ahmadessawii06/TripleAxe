@@ -128,8 +128,9 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
     setSettingsOpen(true);
   };
 
-  const look = ({ id, sea, night, replay: from, route: to }) => {
+  const look = ({ id, sea, night, mute, replay: from, route: to }) => {
     if (from) return replay(from);
+    if (mute) update({ sound: false });
     setSettingsOpen(false);
     go(to);
     setMakerOpen(id === 'maker');
@@ -167,6 +168,8 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
         gems={progress.gems}
         spend={spend}
         buzz={buzz}
+        sound={progress.sound}
+        onSound={() => update({ sound: true })}
         go={go}
         onNext={() => {
           setHop(level);
@@ -185,9 +188,9 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
   } else if (/^boxes-[nge]$/.test(route)) {
     page = <BoxMobsPage kind={route.at(-1)} player={player} epoch={epoch} progress={progress} onBack={() => go('boxes')} />;
   } else if (route === 'lab' && dev) {
-    page = <Suspense fallback={null}><LabPage progress={progress} onBack={() => go('home')} /></Suspense>;
+    page = <Suspense fallback={null}><LabPage progress={progress} onSound={() => update({ sound: true })} onBack={() => go('home')} /></Suspense>;
   } else if (route === 'admin' && canUseDev(player)) {
-    page = <Suspense fallback={null}><AdminPage progress={progress} onBack={() => go('home')} /></Suspense>;
+    page = <Suspense fallback={null}><AdminPage progress={progress} onSound={() => update({ sound: true })} onBack={() => go('home')} /></Suspense>;
   } else if (route === 'daily') {
     page = <DailyPage won={preview?.id === 'crown'} player={player} progress={progress} dev={dev} onState={take} go={go} onBack={() => go('home')} />;
   } else if (route === 'rank') {

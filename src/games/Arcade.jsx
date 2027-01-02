@@ -71,7 +71,7 @@ export function EarsBoard({ level, seed, onSolved, onMiss }) {
   const listen = (i) => {
     setOn(i);
     if (!heard.includes(i)) setHeard([...heard, i]);
-    if (!playClip(speakers[i][0])) sfx('locked');
+    playClip(speakers[i][0]);
   };
   const choose = (art) => {
     if (on === null || art in done || Object.values(done).includes(on)) return undefined;
