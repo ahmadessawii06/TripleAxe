@@ -40,12 +40,48 @@ function mix(a, b, k) {
 // حركة بنص وضعيتها الطبيعية: بتدخل وبتطلع بنعومة
 const during = (d, pose, inn = 0.4, out = 0.45, more) => [d, (t) => { const to = pose(t); return { ...mix(breathe(t), to, hold(t, d, inn, out)), turn: to.turn ?? 0 }; }, 1, more];
 
+// الافتتاحية (boot/Friend.jsx): متخبّي ورا حرفه، بيطلّ وإيديه على حافته، بيعمل شغلته وبيرجع ينزل
+const peek = (t) => {
+  const b = breathe(t);
+  return { ...b, ra: [-1.36, 0.12, 0.06], la: [-1.36, -0.12, -0.06], re: -0.3, le: -0.3, pitch: 0.1, head: [0.22 + sin(t * 1.3) * 0.03, sin(t * 0.9) * 0.1, 0] };
+};
+// قاعد على كرسي الملك، وإيديه عالجوانب (hero/throne.js)
+const king = (t) => ({ rl: [-1.5, -0.14, 0], ll: [-1.5, 0.14, 0], rk: 1.42, lk: 1.42, y: -4.4 + sin(t * 2.1) * 0.08, ra: [0.05, 0, 0.34], la: [0.05, 0, -0.34], re: -1.5, le: -1.5, head: [0.2 + sin(t * 1.3) * 0.03, sin(t * 0.7) * 0.14, 0] });
+const HIDDEN = -36;
+// d: طول الطلّة كلها.
+const popUp = (d, pose, more) => [d, (t) => {
+  const k = Math.min(1, t / 0.34) - 1;
+  const up = (1 + 2.2 * k ** 3 + 1.2 * k ** 2) * (1 - ease((t - d + 0.3) / 0.3));
+  const to = pose(t);
+  return { ...to, h: HIDDEN * (1 - up) + (to.h ?? 0) * Math.min(1, Math.max(0, up)) };
+}, 1, more];
+export const LET_GO = 0.74; // متى الحبوب بتطلع من إيده
+const feed = (arm) => {
+  const [near, elbow, far, side] = arm === 'ra' ? ['ra', 're', 'la', 1] : ['la', 'le', 'ra', -1];
+  return popUp(1.6, (t) => {
+    const rest = peek(t);
+    const wind = { ...rest, [near]: [-3.5, 0, 0.35 * side], [elbow]: -0.75, [far]: [-1.1, 0, -0.3 * side], pitch: -0.2, yaw: 0.5 * side, h: 1.5, head: [0.1, -0.3 * side, 0] };
+    const go = { ...rest, [near]: [-1.25, -0.35 * side, 0.05 * side], [elbow]: -0.05, pitch: 0.34, yaw: -0.35 * side, h: 3, head: [0.05, 0.2 * side, 0] };
+    if (t < 1.1) return mix(wind, go, ease((t - 0.6) / 0.2));
+    return mix(go, rest, ease((t - 1.1) / 0.3));
+  }, { grain: [0.05, LET_GO, near] });
+};
+
+const ears = (side) => during(2, (t) => ({ ra: [0, -1.5, 1.5], la: [0, 1.5, -1.5], re: -2.2, le: -2.2, yaw: side * 0.4, head: [-0.42, side + sin(t * 16) * 0.07, 0.06], pitch: -0.05, rl: [-0.12, 0, 0.03], ll: [-0.12, 0, -0.03], rk: 0.24, lk: 0.24, y: -0.3 }), 0.14, 0.4);
+
 const WAWA = 4.6; // على طول صوت ميسي
 const MIDDLE = -11; // نص الشاشة بالنسبة لمكانه
 export const MOVES = {
   idle: [0, breathe],
   water: [0, breathe],
   walk: [0, walk],
+  'feed-right': feed('ra'),
+  'feed-left': feed('la'),
+  hide: [0, (t) => ({ ...breathe(t), h: HIDDEN })],
+  king: [0, king],
+  // الكرسي بينزل من السما وهو قاعد عليه
+  'king-in': [1, (t) => ({ ...king(t), h: t < 0.5 ? 64 * (1 - (t / 0.5) ** 2) : 3 * bump(t, 0.5, 0.22), head: [0.1 + 0.5 * bump(t, 0.5, 0.4), 0, 0] }), 1, { land: 0.9, fx: [[0.5, 'dust', 22]] }],
+  'king-palm': [2.2, (t) => mix(king(t), { ...king(t), ra: [-1.75, 0.5, 0], re: -0.72, head: [0.42, sin(t * 6) * 0.14, 0], pitch: 0.14 }, hold(t, 2.2, 0.25, 0.4))],
 
   // الدخلات: أول ما يوصل مكانه بطلع السؤال. الرقم الأخير: سرعة الدخلة
   'walk-in': [1.25, (t) => { const k = ease((t - 0.95) / 0.3); return { ...mix(walk(t), breathe(t), k), x: 42 * (1 - Math.min(1, t / 1.1)), yaw: -0.8 * (1 - k) }; }, 1.55],
@@ -171,6 +207,9 @@ export const MOVES = {
 
   // الزعل
   shake: during(1.5, (t) => ({ head: [0.25, sin(t * 13) * 0.5, 0], yaw: sin(t * 13 - 0.6) * 0.06, ra: [0.1, 0, 0.5], la: [0.1, 0, -0.5], re: -1.35, le: -1.35, pitch: 0.06 }), 0.18, 0.3),
+  // الحمامة بتهدل بصوت عالي: بسكّر ذانه وبطلّع عليها
+  'ears-left': ears(-0.55),
+  'ears-right': ears(0.3),
   facepalm: during(2.1, (t) => ({ ra: [-1.75, 0.5, 0], re: -0.72, la: [0.1, 0, -0.1], le: -0.15, head: [0.42, sin(t * 6) * 0.14, 0], pitch: 0.14, roll: 0.03 }), 0.25, 0.4),
   slump: during(2, (t) => ({ ...crouch(0.28), head: [0.66, sin(t * 3) * 0.1, 0], ra: [-0.42, 0, sin(t * 4) * 0.07], la: [-0.42, 0, sin(t * 4) * 0.07], re: -0.1, le: -0.1, pitch: 0.34 }), 0.3, 0.45),
 
@@ -213,14 +252,14 @@ export const MOVES = {
     const pose = ease((t - 1.05) / 0.15) * ease((2.5 - t) / 0.35);
     const dip = bump(t, 0, 0.45);
     return { ...mix(breathe(t), { ra: [0.35, 0, 0.75], la: [0.35, 0, -0.75], re: 0, le: 0, rl: [0, 0, 0.32], ll: [0, 0, -0.32], y: -0.6, pitch: -0.12, head: [-0.25, 0, 0], wings: 1 }, pose), ...(t < 1.05 ? { ...crouch(0.6 * dip), ra: [-2.6 * sin(a * PI), 0, 0.2], la: [-2.6 * sin(a * PI), 0, -0.2] } : {}), h: sin(a * PI) * 13, turn: ease(a) * PI * 2 };
-  }, 1, { fx: [[1.1, 'dust', 10]], sound: [[0.95, 'meme-siu']] }],
+  }, 1, { fx: [[1.1, 'dust', 10]], sound: [[0.95, 'jokes/siu']] }],
   // ميسي: إيديه ورا دانه، وبعدين بأشّر للسما
   messi: during(WAWA, (t) => {
     const up = ease((t - 2.75) / 0.35);
     const ears = { ra: [0, -1.35, 1.65], la: [0, 1.35, -1.65], re: -2.25, le: -2.25, yaw: sin(t * 2.4) * 0.35, head: [0.02, sin(t * 2.4) * 0.15, 0], rl: [0, 0, 0.12], ll: [0, 0, -0.12], wings: 0.8 };
     const sky = { ra: [0, 0, 2.6], la: [0, 0, -2.6], re: -0.08, le: -0.08, head: [-0.5, 0, 0], pitch: -0.08, rl: [0, 0, 0.12], ll: [0, 0, -0.12], wings: 1 };
     return mix(ears, sky, up);
-  }, 0.3, 0.4, { fx: [[2.95, 'spark', 16]], sound: [[0.1, 'meme-wawa']] }),
+  }, 0.3, 0.4, { fx: [[2.95, 'spark', 16]], sound: [[0.1, 'jokes/wawa']] }),
 
   // ===== تعابير =====
   clap: during(2.6, (t) => { const s = Math.abs(sin(t * 10)); return { ra: [-1.15, 0.1 + s * 0.5, 0], la: [-1.15, -0.1 - s * 0.5, 0], re: -0.6, le: -0.6, head: [-0.05, 0, sin(t * 5) * 0.08], h: s * 0.6 }; }, 0.2, 0.3),
