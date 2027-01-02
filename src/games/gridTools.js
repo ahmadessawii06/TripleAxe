@@ -82,3 +82,10 @@ export function dealTubes(colors, seed) {
     if (tubes.every((tube) => new Set(tube).size !== 1) && canSort(tubes)) return tubes;
   }
 }
+
+// خيارات «كم واحد شفت؟»: 4 أرقام ورا بعض، ومكان الصح بينهم بتغيّر (0 الأصغر، 3 الأكبر) وثابت لنفس salt
+// العدد 3 ما بزبط يكون الأكبر لأنه بطلع معه صفر، فالأكبر مكرر عند الباقي عشان الأماكن تتعادل
+export function countOptions(many, salt) {
+  const [place] = shuffle([0, 1, 2, 3, 3].filter((p) => p < many), salt + 668); // 668 مجرّب: أعدل توزيع على مراحل العد كلها
+  return [0, 1, 2, 3].map((i) => many - place + i);
+}

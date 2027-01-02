@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Start, TimeBar } from './Games';
-import { DEEP, dealTubes, pour, sorted } from './gridTools';
+import { DEEP, countOptions, dealTubes, pour, sorted } from './gridTools';
 import { Icon } from '../shared/Icon';
 import { artSrc, nameOf, shuffle } from '../data/levels';
 import { playClip, sfx } from '../shared/sfx';
@@ -117,7 +117,7 @@ export function CountBoard({ level, seed, onSolved, onMiss }) {
   const [who, many, others, seconds] = level.rounds[round];
   const salt = seed + round * 17 + attempt * 29;
   const crowd = shuffle([...Array(many).fill(who), ...others, ...Array(SPOTS - many - others.length).fill(null)], salt);
-  const options = shuffle([many, many + 1, many - 1, many + 2], salt + 5);
+  const options = shuffle(countOptions(many, salt), salt + 5);
 
   const look = () => {
     setPicked(null);
