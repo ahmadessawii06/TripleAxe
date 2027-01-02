@@ -1,0 +1,15 @@
+.topbar-title { display: grid; justify-self: center; justify-items: center; }
+.topbar-title h1 { line-height: 1.12; }
+.topbar-title .hard-tag { position: relative; top: -4px; }
+.level-hearts { display: flex; gap: 4px; margin-top: 1px; padding: 2px 9px; border-radius: 99px; background: var(--ink); }
+.level-hearts i { position: relative; display: block; }
+.level-hearts img { display: block; image-rendering: pixelated; }
+.level-hearts img + img { position: absolute; inset: 0; }
+.heart-lost img + img { opacity: 0; animation: heart-lost .5s var(--out); }
+@keyframes heart-lost { from { opacity: 1; scale: 1; } 45% { opacity: 1; scale: 1.5; rotate: -14deg; } to { opacity: 0; scale: .3; } }
+/* خسر: كل إشي بوقف مكانه لحد ما تطلع اللوحة */
+.lost .boss-bar i, .lost .time-bar i { animation-play-state: paused !important; }
+/* نفس قياس زر الفوز، بس الكلام أطول */
+.lose .win-go .btn { padding-inline: 12px; font-size: min(5.6cqw, 23px); white-space: nowrap; }
+.lose .win-go .win-retry { font-size: 18px; }
+.lost .game-start { visibility: hidden; }

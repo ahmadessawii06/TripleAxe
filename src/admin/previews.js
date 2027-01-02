@@ -16,6 +16,7 @@ export const PREVIEWS = [
     { id: 'maker', name: 'عن المطوّر', note: 'راسك جنب الإعدادات', route: 'home' },
   ] },
   { place: 'اللعب', list: [
+    { id: 'hearts', name: 'خلصوا قلوبك!', note: 'اغلط 3 مرات، ومود المطوّر مطفي', route: 'level-1' },
     { id: 'slide', name: 'زحلقة الثلج', note: 'مكان فك الشيفرة', route: 'level-8' },
     { id: 'tour', name: 'شرح اللعبة', note: 'للاعب الجديد أول مرة', route: 'tour' },
     { id: 'crown', name: 'كسر التحدي المستحيل', note: 'شاشة الفوز والتاج والجائزة', route: 'daily' },

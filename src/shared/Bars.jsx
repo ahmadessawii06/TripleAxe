@@ -2,14 +2,14 @@ import { Gem, Icon } from './Icon';
 
 export const Gems = ({ count }) => <div className="gems" aria-label={`${count} زمردة`}><Gem /><b key={count}>{count}</b></div>;
 
-export function TopBar({ title, gems, button, onButton, buttonLabel, children }) {
+export function TopBar({ title, gems, button, onButton, buttonLabel, under, children }) {
   return (
     <header className="topbar">
       <div className="topbar-side">
         <button className="icon-btn" onClick={onButton} aria-label={buttonLabel}><Icon name={button} size={22} /></button>
         {children}
       </div>
-      <h1>{title}</h1>
+      {under ? <div className="topbar-title"><h1>{title}</h1>{under}</div> : <h1>{title}</h1>}
       <Gems count={gems} />
     </header>
   );

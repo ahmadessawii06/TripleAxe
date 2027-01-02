@@ -5,6 +5,7 @@ import { ChoiceBoard, CraftBoard, MatchBoard, MemoryBoard, MultiBoard, NumberBoa
 import { BridgeBoard, CatchBoard, MineBoard, OddBoard, PeekBoard, PuzzleBoard, SimonBoard, WordsBoard } from '../games/Games';
 import { Clip } from './Clip';
 import { DevBar } from './DevBar';
+import { HEARTS, LevelHearts, LosePanel } from './Hearts';
 import { HelpSlot } from './helpSlot';
 import { jeer, loadJeers } from './jokeSounds';
 import { LetterBoard } from '../games/LetterBoard';
@@ -75,7 +76,11 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
   const level = LEVELS[number - 1];
   const boss = level.kind === 'boss';
   const helps = dev ? 0 : helpsToday(progress)[number] ?? 0;
-  const [faults, setFaults] = useState(helps); // مساعدات اليوم محسوبة حتى لو طلع من المرحلة ورجع
+  // مساعدات اليوم محسوبة حتى لو طلع من المرحلة ورجع، بس بضل معه قلب يلعب فيه
+  const [faults, setFaults] = useState(() => Math.min(HEARTS - 1, helps + (trial.misses ?? 0)));
+  const faultsNow = useRef(faults); // اللوحات بتنده من setTimeout، فبدنا الرقم الحالي مش القديم
+  const over = useRef(Boolean(trial.win)); // فاز أو خسر: بعدها ولا إشي بنحسب
+  const [lost, setLost] = useState(null); // null | stop (كل إشي واقف) | panel
   const [misses, setMisses] = useState(trial.misses ?? 0);
   const [step, setStep] = useState(trial.step ?? 0); // رقم السؤال جوا الزعيم أو سلسلة صح/غلط
   const [attempt, setAttempt] = useState(0);
@@ -111,37 +116,59 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
   const stage = useRef(null);
   useGround(page, stage);
 
+  const charge = (total) => {
+    faultsNow.current = total;
+    setFaults(total);
+  };
+  // المساعدة والوقت والحركات: بينقصوا قلب، بس ما بياخدوا آخر واحد
+  const fault = () => {
+    if (!over.current) charge(Math.max(faultsNow.current, Math.min(HEARTS - 1, faultsNow.current + 1)));
+  };
+
+  // الغلط بس هو اللي بخسّر
   const miss = (cost = 1, painful = misses === 2) => {
+    if (over.current) return;
+    const total = faultsNow.current + cost;
+    const last = !dev && cost > 0 && total >= HEARTS;
     sfx('wrong');
     buzz([60, 40, 60]);
-    hush.current = jeer(painful) ?? hush.current;
+    hush.current = jeer(painful || last) ?? hush.current;
     setMisses((m) => m + 1);
-    setFaults((f) => f + cost);
+    charge(total);
+    if (!last) return;
+    over.current = true;
+    stopClip();
+    setLost('stop');
+    timer.current = setTimeout(() => setLost('panel'), 800);
   };
 
   const pay = (cost) => {
+    if (over.current) return false;
     if (!spend(cost)) {
       sfx('locked');
       setPoor((n) => n + 1);
       return false;
     }
     sfx('hint');
-    setFaults((f) => f + 1);
+    fault();
     return true;
   };
 
   const win = () => {
+    if (over.current) return;
+    over.current = true;
     stopClip();
     hush.current?.();
     sfx('correct');
     buzz(40);
     setBusy(true);
     setSolved(true);
-    const stars = Math.max(1, 3 - faults);
+    const stars = Math.max(1, HEARTS - faultsNow.current);
     timer.current = setTimeout(() => setResult({ stars, fresh: !dev && number === progress.level, streak: streakAt(progress.stars, number, stars), gems: onComplete(stars), helped: helps > 0 && stars < 3 && (progress.stars[number] ?? 0) < 3 }), level.shadow || level.zoom || level.solvedArt ? 1300 : 750);
   };
 
   const bossHit = () => {
+    if (over.current) return;
     if (step === level.rounds.length - 1) return win();
     sfx('good');
     setBusy(true);
@@ -152,6 +179,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
   };
 
   const nextStep = () => {
+    if (over.current) return;
     stopClip();
     if (step === level.steps.length - 1) return win();
     setStep(step + 1);
@@ -164,6 +192,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
     if (busy) return;
     miss(1, step > 0 && step === level.rounds.length - 1);
     setBusy(true);
+    if (over.current) return; // خلصوا القلوب
     timer.current = setTimeout(() => {
       setStep(0);
       setAttempt((a) => a + 1);
@@ -189,6 +218,9 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
   const watching = Boolean(film) && !asked; // السؤال والأجوبة بطلعوا بس لما يوقف المقطع
   const question = round?.q ?? scene?.q ?? level.statements?.[step].text ?? level.q;
 
+  // لوحة صح/غلط بتغيّر السؤال بعد لحظة
+  const moveTo = (next) => over.current || setStep(next);
+
   const stepSolved = () => {
     sfx('good');
     if (film) setAnswered(true);
@@ -197,7 +229,9 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
 
   const bubble = result
     ? <><b>{PRAISE[result.stars - 1]}</b>{winWords(level) && <p>{winWords(level)}</p>}</>
-    : watching
+    : lost === 'panel'
+      ? <><b>خلصوا قلوبك!</b><p>ولا يهمك، ما ضاع إشي من تقدمك</p></>
+      : watching
       ? <h2>ركّز منيح...</h2>
       : level.hints
         ? <ul>{level.hints.map((hint) => <li key={hint}>{hint}</li>)}</ul>
@@ -207,15 +241,15 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
     <main ref={page} className={`level world-${worldOf(number)}`}>
       <img className="level-bg" src={`/images/backgrounds/${level.bg ?? 'forest'}.webp`} alt="" draggable="false" />
       {result && <Confetti />}
-      <TopBar title={<>{boss ? 'الزعيم' : `المرحلة ${number}`}{level.hard && <span className="hard-tag">صعبة</span>}</>} gems={gems} button="back" buttonLabel="رجوع للخريطة" onButton={() => go('map')}><span ref={setHelpSlot} /></TopBar>
+      <TopBar title={<>{boss ? 'الزعيم' : `المرحلة ${number}`}{level.hard && <span className="hard-tag">صعبة</span>}</>} gems={gems} button="back" buttonLabel="رجوع للخريطة" onButton={() => go('map')} under={!result && lost !== 'panel' && <LevelHearts left={lost ? 0 : Math.max(1, HEARTS - faults)} />}><span ref={setHelpSlot} /></TopBar>
 
-      <div className={`level-body board-${level.kind}${watching ? ' watching' : ''}${arrived ? '' : ' arriving'}${result ? ' won' : ''}`}>
-        <section className={`stage${film && !result ? ' stage-film' : ''}`} ref={stage}>
-          {result && <WinStars stars={result.stars} />}
-          {film && !result && <Clip key={step} film={film} answered={answered} onAsk={() => setAsked(true)} onRevealed={nextStep} />}
-          <div className="bubble" key={result ? 'win' : `${step}${watching}`}>
-            {scene && level.steps.length > 1 && !result && <small className="step-count" dir="ltr">{step + 1} / {level.steps.length}</small>}
-            {boss && !result && (
+      <div className={`level-body board-${level.kind}${watching ? ' watching' : ''}${arrived ? '' : ' arriving'}${result ? ' won' : ''}${lost ? ' lost' : ''}`}>
+        <section className={`stage${film && !result ? ' stage-film' : ''}`} ref={stage} inert={Boolean(lost)}>
+          {(result || lost === 'panel') && <WinStars stars={result?.stars ?? 0} />}
+          {film && !result && <Clip key={step} film={film} answered={answered} stopped={Boolean(lost)} onAsk={() => setAsked(true)} onRevealed={nextStep} />}
+          <div className="bubble" key={result ? 'win' : lost === 'panel' ? 'lost' : `${step}${watching}`}>
+            {scene && level.steps.length > 1 && !result && lost !== 'panel' && <small className="step-count" dir="ltr">{step + 1} / {level.steps.length}</small>}
+            {boss && !result && lost !== 'panel' && (
               <div className="boss-bar">
                 <span>{step + 1} من {level.rounds.length}</span>
                 <div><i key={`${attempt}-${step}`} style={{ animationPlayState: busy || !arrived ? 'paused' : 'running' }} onAnimationEnd={bossMiss} /></div>
@@ -227,20 +261,22 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
           {result && !dev && <WinChest chests={trial.win ? trial.win.chests ?? [] : waitingChests(progress)} owner={ownerKey(player, epoch)} progress={progress} onOpenChest={onOpenChest} />}
         </section>
 
-        <HelpSlot value={watching || answered || solved || !arrived ? null : helpSlot}>
+        <HelpSlot value={watching || answered || solved || lost || !arrived ? null : helpSlot}>
           {result ? (
             <WinPanel number={number} result={result} go={go} onNext={onNext} onRetry={onRetry} />
+          ) : lost === 'panel' ? (
+            <LosePanel go={go} onRetry={onRetry} />
           ) : scene ? (
-            <div className="answers" inert={watching || answered || !arrived} key={step}>
+            <div className="answers" inert={watching || answered || Boolean(lost) || !arrived} key={step}>
               <ChoiceBoard level={scene} seed={number * 10 + step} pay={pay} onSolved={stepSolved} onMiss={miss} />
             </div>
           ) : boss ? (
-            <div className="answers" inert={!arrived}>
+            <div className="answers" inert={Boolean(lost) || !arrived}>
               <ChoiceBoard key={`${attempt}-${step}`} level={round} seed={number * 10 + step + attempt} onSolved={bossHit} onMiss={bossMiss} />
             </div>
           ) : (
-            <div className="answers" inert={watching || !arrived}>
-              <Board key={String(arrived)} level={level} seed={number} player={player} step={step} setStep={setStep} pay={pay} onSolved={win} onMiss={miss} onFault={() => setFaults((f) => f + 1)} />
+            <div className="answers" inert={watching || Boolean(lost) || !arrived}>
+              <Board key={String(arrived)} level={level} seed={number} player={player} step={step} setStep={moveTo} pay={pay} onSolved={win} onMiss={miss} onFault={fault} />
             </div>
           )}
         </HelpSlot>

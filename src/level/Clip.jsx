@@ -3,8 +3,9 @@ import { Icon } from '../shared/Icon';
 import { isSoundEnabled, sfx } from '../shared/sfx';
 
 // مقطع فيديو: بشتغل لحاله، بوقف عند to (أو بالآخر) وقت السؤال، وبعد الجواب بكمّل ويورجي شو صار
+// stopped: خلصوا القلوب، فبوقف مكانه
 // onAsk: صار وقت السؤال     onRevealed: خلص عرض اللي صار
-export function Clip({ film, answered, onAsk, onRevealed }) {
+export function Clip({ film, answered, stopped, onAsk, onRevealed }) {
   const [stage, setStage] = useState('play'); // play | tap (المتصفح بدو كبسة) | ask | reveal | done | broken
   const video = useRef(null);
   const asked = useRef(false);
@@ -31,6 +32,10 @@ export function Clip({ film, answered, onAsk, onRevealed }) {
     return () => v.pause();
   }, []);
 
+  useEffect(() => {
+    if (stopped) video.current.pause();
+  }, [stopped]);
+
   const watch = useEffectEvent((now) => {
     const v = video.current;
     // علّق أكثر من 9 ثواني (نت بطيء): بنسأل بدون ما نستنى
@@ -42,13 +47,13 @@ export function Clip({ film, answered, onAsk, onRevealed }) {
     }
   });
   useEffect(() => {
-    if (stage !== 'play') return undefined;
+    if (stage !== 'play' || stopped) return undefined;
     let id = requestAnimationFrame(function frame(now) {
       watch(now);
       id = requestAnimationFrame(frame);
     });
     return () => cancelAnimationFrame(id);
-  }, [stage]);
+  }, [stage, stopped]);
 
   const reveal = useEffectEvent(() => {
     if (!film.to || stage === 'broken') return setStage('done');
@@ -87,10 +92,10 @@ export function Clip({ film, answered, onAsk, onRevealed }) {
         onEnded={() => (stage === 'reveal' ? setStage('done') : stage === 'play' && ask('ask'))}
         onError={() => (answered ? setStage('done') : ask('broken'))}
       />
-      {stage === 'tap' && (
+      {stage === 'tap' && !stopped && (
         <button className="scene-play" aria-label="شغّل المقطع" onClick={() => { setStage(answered ? 'reveal' : 'play'); run(); }}><Icon name="play" size={54} /></button>
       )}
-      {stage === 'ask' && !answered && <button className="clip-again" onClick={again}><Icon name="play" size={18} />كمان مرة</button>}
+      {stage === 'ask' && !answered && !stopped && <button className="clip-again" onClick={again}><Icon name="play" size={18} />كمان مرة</button>}
       {stage === 'broken' && <p className="clip-broken">المقطع مش راضي يشتغل، جاوب من راسك!</p>}
     </div>
   );

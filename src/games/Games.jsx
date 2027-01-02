@@ -410,7 +410,7 @@ export function CatchBoard({ level, onSolved, onMiss }) {
   }
   return (
     <>
-      <div className="score-line"><b>{world.score} / {level.goal}</b><span className="lives" aria-label={`باقي ${world.lives} محاولات`}>{Array.from({ length: Math.max(0, world.lives) }, (_, i) => <Icon key={i} name="heart" size={26} />)}</span></div>
+      <div className="score-line"><b>{world.score} / {level.goal}</b><span className="lives" aria-label={`باقي ${world.lives} محاولات`}>{Array.from({ length: Math.max(0, world.lives) }, (_, i) => <img key={i} src={artSrc('b:tnt')} alt="" width="26" height="26" />)}</span></div>
       <div className="catch" onPointerDown={steer} onPointerMove={steer}>
         {world.items.map((item) => (
           <img key={item.id} className="falling" data-tnt={item.tnt || undefined} src={item.tnt ? artSrc('b:tnt') : '/images/ui/gem.webp'} alt="" draggable="false" style={{ left: `${item.x}%`, top: `${item.y}%` }} />
