@@ -23,3 +23,8 @@
 .boot-chips i { position: absolute; width: var(--s); height: var(--s); background: var(--color); opacity: 0; animation: boot-chip .6s calc(.6s + var(--i) * .32s) linear; }
 .boot-plain { background: var(--skin) calc(100% * 8 / 56) calc(100% * 8 / 56) / 800% 800%; }
 .boot-team b { margin-top: 16px; font-size: 19px; font-weight: 800; animation: fade .3s 1.72s backwards; }
+/* كل كلمة بوقتها: Triple عند 1.98، والـ A مع ضربتها 2.5، وStudio عند 2.85 */
+.boot-studio { display: flex; align-items: center; gap: .24em; height: 2em; margin-top: 18px; font-size: min(9.8cqw, 48px); font-weight: 800; line-height: 1; text-shadow: 0 4px 0 #0007; }
+.boot-studio span { animation: boot-name .35s 1.98s backwards var(--out); }
+.boot-studio span:last-child { animation-delay: 2.85s; }
+.boot-studio .boot-big { color: var(--sun); font-size: 2em; text-shadow: 0 5px 0 #7a4a00, 0 0 34px #ffb020; animation: boot-huge .3s 2.3s backwards cubic-bezier(.7, 0, 1, .6), boot-hold 1.1s 2.6s ease-out; }
