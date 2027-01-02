@@ -39,6 +39,18 @@
     <td align="center">وين وصلوا صحابك</td>
     <td align="center">وبالليل بتعتم</td>
   </tr>
+  <tr>
+    <td align="center"><img src="docs/screens/opening.webp" alt="الافتتاحية: عامر بطعمي الحمامة، وأحمد قاعد على كرسي فوق الفأس" width="200"></td>
+    <td align="center"><img src="docs/screens/home-night.webp" alt="الشاشة الرئيسية بالليل والقمر طالع" width="200"></td>
+    <td align="center"><img src="docs/screens/dare.webp" alt="صفحة التحدي المستحيل: خمس جولات ومحاولة وحدة باليوم" width="200"></td>
+    <td align="center"><img src="docs/screens/crown.webp" alt="أحمد لابس التاج بعد ما كسر التحدي المستحيل" width="200"></td>
+  </tr>
+  <tr>
+    <td align="center">الحمامة جوعانة</td>
+    <td align="center">بيتك بالليل</td>
+    <td align="center">التحدي المستحيل</td>
+    <td align="center">والتاج للي بكسره</td>
+  </tr>
 </table>
 
 <div dir="rtl">
@@ -46,6 +58,7 @@
 - **1000 مرحلة** بتصعب شوي شوي، وكل 10 مراحل زعيم.
 - **3 قلوب** لكل مرحلة. كل غلطة بتكلفك، والثلاثة كاملين إنجاز.
 - **مراحل صعبة** لونها بنفسجي، وزمردها ضعف.
+- **التحدي المستحيل** كل يوم: 5 جولات ومحاولة وحدة. اللي بكسره بلبس التاج يوم كامل.
 - **صوت وحركة** بكل كبسة، وفيك تطفيهم من الإعدادات.
 
 <h2 id="boards">أنواع المراحل</h2>
