@@ -1,0 +1,3 @@
+.daily-crown { position: relative; width: 76px; height: 58px; margin-bottom: -2px; filter: drop-shadow(0 5px 3px #16324a55); animation: daily-float 1.8s ease-in-out infinite alternate; }
+.daily-crown canvas { display: block; width: 100%; height: 100%; }
+@keyframes daily-float { from { translate: 0 2px; } to { translate: 0 -3px; } }
