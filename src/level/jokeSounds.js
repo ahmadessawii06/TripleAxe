@@ -1,8 +1,8 @@
-import { loadSound, playSound } from './sfx';
+import { loadSound, playSound } from '../shared/sfx';
 
 // أصوات المزح عند الغلط. نادرة عن قصد: الإعادة الكثيرة بتصير مزعجة
-const DAHOOMI = ['meme-lqm-1', 'meme-lqm-2', 'meme-lqm-3'];
-const TRACER = 'meme-hqood';
+const DAHOOMI = ['jokes/lqm-1', 'jokes/lqm-2', 'jokes/lqm-3'];
+const TRACER = 'jokes/hqood';
 const GAP = 40000; // أقل وقت بين مزحة والثانية
 const nextIn = (from) => from + Math.floor(Math.random() * 3);
 

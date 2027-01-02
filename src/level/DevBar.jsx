@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { LEVELS, badgeOf } from './levels';
+import { LEVELS, badgeOf } from '../data/levels';
 
 // شريط المطوّر تحت كل مرحلة: تنقّل وتخطّي بدون حل. الأسهم بالكيبورد زي مكان الأزرار: يسار = التالية، يمين = السابقة
 export function DevBar({ number, go, onSkip }) {

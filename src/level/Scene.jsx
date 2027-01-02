@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
-import { Hero } from './Hero';
-import { Icon } from './Icon';
-import { artSrc } from './levels';
-import { playClip, sfx } from './sfx';
+import { Hero } from '../hero/Hero';
+import { Icon } from '../shared/Icon';
+import { artSrc } from '../data/levels';
+import { playClip, sfx } from '../shared/sfx';
 
 // كيف بتطير الأغراض: [ارتفاع القوس, لفّات, مدتها]
 const FLIGHT = { throw: [45, 1, 360], lob: [110, -1, 440], kick: [80, 2, 460], summon: [150, 0, 480] };

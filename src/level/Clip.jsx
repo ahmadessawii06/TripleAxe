@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { Icon } from './Icon';
-import { isSoundEnabled, sfx } from './sfx';
+import { Icon } from '../shared/Icon';
+import { isSoundEnabled, sfx } from '../shared/sfx';
 
 // مقطع فيديو: بشتغل لحاله، بوقف عند to (أو بالآخر) وقت السؤال، وبعد الجواب بكمّل ويورجي شو صار
 // onAsk: صار وقت السؤال     onRevealed: خلص عرض اللي صار

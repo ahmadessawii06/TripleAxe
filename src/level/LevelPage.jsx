@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
-import { BowBoard, CountBoard, EarsBoard, RecipeBoard, SortBoard, TowerBoard, TubesBoard } from './Arcade';
-import { TopBar } from './Bars';
-import { ChoiceBoard, CraftBoard, MatchBoard, MemoryBoard, MultiBoard, NumberBoard, OrderBoard, TruthBoard } from './Boards';
-import { BridgeBoard, CatchBoard, MineBoard, OddBoard, PeekBoard, PuzzleBoard, SimonBoard, WordsBoard } from './Games';
+import { BowBoard, CountBoard, EarsBoard, RecipeBoard, SortBoard, TowerBoard, TubesBoard } from '../games/Arcade';
+import { TopBar } from '../shared/Bars';
+import { ChoiceBoard, CraftBoard, MatchBoard, MemoryBoard, MultiBoard, NumberBoard, OrderBoard, TruthBoard } from '../games/Boards';
+import { BridgeBoard, CatchBoard, MineBoard, OddBoard, PeekBoard, PuzzleBoard, SimonBoard, WordsBoard } from '../games/Games';
 import { Clip } from './Clip';
 import { DevBar } from './DevBar';
 import { HelpSlot } from './helpSlot';
-import { jeer, loadJeers } from './jeers';
-import { LetterBoard } from './LetterBoard';
-import { CodeBoard, LiarBoard, RedstoneBoard, VersusBoard } from './Puzzles';
+import { jeer, loadJeers } from './jokeSounds';
+import { LetterBoard } from '../games/LetterBoard';
+import { LiarBoard, RedstoneBoard, VersusBoard } from '../games/Puzzles';
 import { Scene } from './Scene';
 import { Confetti, WinChest, WinPanel, WinStars } from './WinPanel';
 import { filmOf } from './films';
-import { ownerKey, waitingChests } from './album';
-import { LEVELS, nameOf, worldOf } from './levels';
-import { helpsToday } from './progress';
-import { loadSound, sfx, stopClip } from './sfx';
+import { SlideBoard } from '../games/Slide';
+import { ownerKey, waitingChests } from '../album/album';
+import { LEVELS, nameOf, worldOf } from '../data/levels';
+import { helpsToday } from '../player/progress';
+import { loadSound, sfx, stopClip } from '../shared/sfx';
 import { useGround } from './useGround';
 
 // اللي بيحكيه اللاعب بعد الفوز
@@ -51,7 +52,7 @@ const BOARDS = {
   versus: VersusBoard,
   liar: LiarBoard,
   redstone: RedstoneBoard,
-  code: CodeBoard,
+  slide: SlideBoard,
   recipe: RecipeBoard,
   ears: EarsBoard,
   count: CountBoard,
@@ -97,7 +98,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
 
   useEffect(() => {
     loadJeers();
-    ['meme-siu', 'meme-wawa'].forEach(loadSound);
+    ['jokes/siu', 'jokes/wawa'].forEach(loadSound);
   }, []);
 
   useEffect(() => () => {
@@ -204,7 +205,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
 
   return (
     <main ref={page} className={`level world-${worldOf(number)}`}>
-      <img className="level-bg" src={`/art/bg-${level.bg ?? 'forest'}.webp`} alt="" draggable="false" />
+      <img className="level-bg" src={`/images/backgrounds/${level.bg ?? 'forest'}.webp`} alt="" draggable="false" />
       {result && <Confetti />}
       <TopBar title={<>{boss ? 'الزعيم' : `المرحلة ${number}`}{level.hard && <span className="hard-tag">صعبة</span>}</>} gems={gems} button="back" buttonLabel="رجوع للخريطة" onButton={() => go('map')}><span ref={setHelpSlot} /></TopBar>
 
@@ -239,7 +240,7 @@ export function LevelPage({ player, epoch, onOpenChest, number, progress, dev, g
             </div>
           ) : (
             <div className="answers" inert={watching || !arrived}>
-              <Board key={String(arrived)} level={level} seed={number} step={step} setStep={setStep} pay={pay} onSolved={win} onMiss={miss} onFault={() => setFaults((f) => f + 1)} />
+              <Board key={String(arrived)} level={level} seed={number} player={player} step={step} setStep={setStep} pay={pay} onSolved={win} onMiss={miss} onFault={() => setFaults((f) => f + 1)} />
             </div>
           )}
         </HelpSlot>
