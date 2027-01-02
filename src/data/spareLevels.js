@@ -64,7 +64,7 @@ export const STASH = [
       { q: 'مين فيهم ما بتركبه؟', options: ['البقرة', 'الخنزير', 'الحصان', 'الحمار'], art: ['i:saddle'] },
     ],
   },
-  { kind: 'craft', bg: 'forest', art: ['i:bow'], q: 'اصنع القوس', grid: [_, STICK, 'i:string', STICK, _, 'i:string', _, STICK, 'i:string'], extra: ['i:iron_ingot', 'i:slime_ball'] },
+  { kind: 'craft', bg: 'forest', art: ['i:iron_hoe'], q: 'اصنع مجرفة الزرع', grid: ['i:iron_ingot', 'i:iron_ingot', _, _, STICK, _, _, STICK, _], extra: ['i:string', 'i:slime_ball'] },
   {
     kind: 'truth', bg: 'forest', q: '3 ورا بعض بدون غلط',
     statements: [
