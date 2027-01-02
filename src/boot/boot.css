@@ -41,3 +41,18 @@
   .boot-splash small br { display: none; }
 }
 
+/* التحميل */
+.boot-top { height: calc(62px + env(safe-area-inset-top)); flex: none; }
+.boot .home h1 { animation: boot-title .7s var(--out); }
+.boot-load { position: absolute; inset: auto 20px calc(34px + env(safe-area-inset-bottom)); display: grid; gap: 12px; color: #fff; text-align: center; animation: lift .5s var(--out); }
+.boot-load { align-content: end; justify-items: stretch; }
+.boot-load p { justify-self: center; padding: 6px 16px 8px; border-radius: 12px; background: #0c2033d9; font-size: 18px; font-weight: 700; line-height: 1.4; text-shadow: 0 2px 0 var(--ink), 0 0 10px #16324acc; text-wrap: balance; }
+.boot-tip { animation: fade .35s; }
+.boot-load .btn { color: var(--ink); }
+.boot-bar { position: relative; height: 44px; overflow: hidden; border: 5px solid var(--ink); border-radius: 14px; background: #0c2033; box-shadow: 0 5px 0 #0a1a29, inset 0 4px 0 #0006; }
+.boot-bar i { position: absolute; inset: 0 0 0 auto; background: linear-gradient(#c6ff8a 0 22%, #6fd93a 22% 74%, #3f9a1c 74%); transition: width .09s linear; }
+/* خطوط فوق التعبئة: شريط خبرة من 12 خانة */
+.boot-bar::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #0000 0 calc(100% / 12 - 3px), #0c203399 calc(100% / 12 - 3px) calc(100% / 12)); }
+.boot-bar b { position: absolute; z-index: 1; inset: 0; font-size: 19px; font-weight: 800; line-height: 33px; text-shadow: 0 2px 0 var(--ink), 0 0 5px var(--ink); }
+.boot-full i { background: linear-gradient(#fff0b0 0 22%, #ffc531 22% 74%, #d08f1c 74%); }
+
