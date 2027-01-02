@@ -1,0 +1,7 @@
+/* شاشة البداية: اسم الفريق، وبعده التحميل فوق صورة الصفحة الرئيسية */
+.boot { position: fixed; inset: 0; z-index: 100; background: #bcd3e2; }
+.boot-at-gate { background: #0a1826; }
+.boot-at-splash { background: #120c10; }
+.boot-at-leave { opacity: 0; transition: opacity .45s; pointer-events: none; }
+.boot-at-leave .boot-load { translate: 0 150%; transition: translate .4s cubic-bezier(.5, 0, 1, .6); }
+
