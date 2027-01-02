@@ -238,8 +238,8 @@ export function MineBoard({ level, onSolved, onMiss }) {
 // ===== جسر اللافا: احفظ الطريق =====
 const BRIDGE_COLS = 5;
 const BRIDGE_ROWS = 6;
-export function BridgeBoard({ seed, onSolved, onMiss }) {
-  const [path] = useState(() => makePath(BRIDGE_COLS, BRIDGE_ROWS, seed));
+export function BridgeBoard({ level, seed, onSolved, onMiss }) {
+  const [path] = useState(() => makePath(BRIDGE_COLS, BRIDGE_ROWS, seed, level.length));
   const [phase, setPhase] = useState('ready'); // ready | show | play | burn | done
   const [step, setStep] = useState(0);
   const [burnt, setBurnt] = useState(null);
@@ -251,7 +251,7 @@ export function BridgeBoard({ seed, onSolved, onMiss }) {
     setPhase('show');
     setStep(0);
     setBurnt(null);
-    later(() => setPhase('play'), 2600);
+    later(() => setPhase('play'), (level.seconds ?? 2.6) * 1000);
   };
 
   const tap = (cell) => {
@@ -341,11 +341,11 @@ export function OddBoard({ level, seed, onSolved, onMiss }) {
 
 // ===== جمّع الزمرد =====
 const CART = 17; // عرض العربة %
-function stepWorld(world, dt, cart) {
+function stepWorld(world, dt, cart, pace = 1) {
   const items = [];
   let { score, lives, spawn, nextId } = world;
   const events = [];
-  const speed = 34 + score * 1.6;
+  const speed = (34 + score * 1.6) * pace;
   for (const item of world.items) {
     const y = item.y + speed * item.fast * dt;
     if (y > 82 && y < 95 && Math.abs(item.x - cart) < CART * 0.72) {
@@ -386,7 +386,7 @@ export function CatchBoard({ level, onSolved, onMiss }) {
     const frame = (now) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      const [next, events] = stepWorld(current, dt, cartNow.current);
+      const [next, events] = stepWorld(current, dt, cartNow.current, level.speed);
       current = next;
       events.forEach((e) => sfx(e, next.score));
       setWorld(next);
@@ -396,7 +396,7 @@ export function CatchBoard({ level, onSolved, onMiss }) {
     };
     id = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(id);
-  }, [phase, level.goal]);
+  }, [phase, level.goal, level.speed]);
 
   const steer = (e) => {
     const box = e.currentTarget.getBoundingClientRect();

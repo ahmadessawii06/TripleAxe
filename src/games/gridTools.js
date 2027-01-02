@@ -31,8 +31,14 @@ export function makeWordGrid(words, seed) {
   }
 }
 
-// طريق من آخر صف لأول صف: خطوة لفوق، ومرات خطوات على الجنب
-export function makePath(cols, rows, seed) {
+// الطريق ما بلمس حاله، عشان الخطوة الجاية تكون وحدة بس
+const isClear = (path, cols) => path.every((a, i) => path.slice(i + 2).every((b) => Math.abs((a % cols) - (b % cols)) + Math.abs(Math.floor(a / cols) - Math.floor(b / cols)) > 1));
+// طريق من آخر صف لأول صف: خطوة لفوق، ومرات خطوات على الجنب. length: كم خطوة بالزبط
+export function makePath(cols, rows, seed, length) {
+  for (let at = seed; length; at += 1009) {
+    const path = makePath(cols, rows, at);
+    if (path.length === length && isClear(path, cols)) return path;
+  }
   const turns = shuffle([-2, -1, 1, 2, 0, 1, -1, 2, -2], seed);
   let col = shuffle(Array.from({ length: cols }, (_, i) => i), seed + 1)[0];
   const path = [(rows - 1) * cols + col];

@@ -220,6 +220,22 @@ function bossRounds(faces) {
   return (at) => { const list = asked[at % asked.length]; return list[Math.floor(at / asked.length) % list.length]; };
 }
 
+// ===== ألعاب حركة مكان وصفات سهلة أو متشابهة =====
+// أرقام ثابتة، لأن قلوب اللاعبين محفوظة على رقم المرحلة. التوزيع تحت ما بتأثر فيهم
+const MOVES = {
+  mine: [38, 57, 129, 182, 249, 303, 369, 418, 491, 559, 599, 647, 699, 773, 826, 896, 956],
+  catch: [43, 87, 134, 193, 259, 319, 377, 447, 496, 542, 616, 664, 725, 795, 854, 914, 977],
+  bridge: [47, 102, 159, 214, 278, 344, 408, 472, 519, 579, 636, 688, 754, 799, 874, 928],
+};
+const MOVE = {
+  mine: (n, i) => ({ kind: 'mine', bg: 'cave', art: ['b:diamond_ore', 'i:diamond_pickaxe'], q: ['كسّر الدايموند بسرعة!', 'عرق دايموند جديد، يلا!'][i % 2], goal: range(n, 15, 32) }),
+  // speed: قديش أسرع من العادي
+  catch: (n) => ({ kind: 'catch', bg: 'forest', art: ['i:chest_minecart', 'i:emerald'], q: 'جمّع الزمرد وابعد عن الـTNT', goal: range(n, 16, 30), speed: 1 + (n / SEASON) * 0.15 }),
+  // length: كم خطوة بالطريق، seconds: قديش بضل مبيّن
+  bridge: (n, i) => ({ kind: 'bridge', bg: 'nether', art: ['i:lava_bucket'], q: ['اعبر بحر اللافا', 'جسر جديد، طريق جديد!'][i % 2], length: range(n, 7, 12), seconds: 3.2 - n / SEASON }),
+};
+const moveAt = new Map(Object.entries(MOVES).flatMap(([kind, all]) => all.map((n, i) => [n, () => MOVE[kind](n, i)])));
+
 // ===== التوزيع =====
 const [HARD_FROM, HARD_TO] = [0.12, 0.55]; // نسبة المراحل الصعبة كثير: أول الموسم وآخره
 const LEAN = {
@@ -332,6 +348,7 @@ export function buildSeason(old, from, names) {
     const banned = last.flatMap((kind) => [kind, ...Object.keys(TWINS).filter((k) => TWINS[k] === kind)]);
     const [kind, build] = (isHard(n) ? nextHard : nextEasy)(banned);
     last = [...last, twin(kind)].slice(-3);
-    return build(n);
+    const level = build(n);
+    return moveAt.has(n) ? moveAt.get(n)() : level;
   });
 }

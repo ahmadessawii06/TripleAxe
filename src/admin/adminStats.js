@@ -25,7 +25,7 @@ const BASE = {
   number: 4, multi: 4, craft: 4, memory: 4, words: 4, puzzle: 4, versus: 4, ears: 4, count: 4, sort: 4, tower: 4, boss_who: 4,
   order: 5, simon: 5, odd: 5, tubes: 5, bow: 5, liar: 5, redstone: 5, slide: 5, boss: 6,
 };
-const GROWS = ['mine', 'catch', 'count', 'sort', 'tower', 'bow', 'odd', 'tubes', 'redstone', 'slide'];
+const GROWS = ['mine', 'catch', 'bridge', 'count', 'sort', 'tower', 'bow', 'odd', 'tubes', 'redstone', 'slide'];
 // 4 أسئلة ورا بعض أصعب من واحد، والوصفة بتصعب مع عدد أغراضها
 const extraOf = ({ kind, steps, grid }) => (steps ? 1 : kind === 'craft' ? Math.max(-1, Math.min(1, new Set(grid.filter(Boolean)).size - 3)) : 0);
 const scoreOf = (key, level, n) => Math.min(10, BASE[key] + extraOf(level) + (level.hard ? 3 : 0) + (GROWS.includes(key) && n > LEVELS.length / 2 ? 1 : 0));
