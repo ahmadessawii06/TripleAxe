@@ -217,7 +217,32 @@ function bossRounds(faces) {
     fixed.map(({ id, hp }, i) => ({ q: `كم نقطة صحة عند ${mobName(id)}؟`, art: [id], options: guesses(hp, i) })),
   ].map((list, i) => mix(list, i + 21));
   // دور دور من كل نوع، ولما تخلص قائمة بترجع من أولها
-  return (at) => { const list = asked[at % asked.length]; return list[Math.floor(at / asked.length) % list.length]; };
+  const ask = (at) => { const list = asked[at % asked.length]; return list[Math.floor(at / asked.length) % list.length]; };
+  return { ask, bank: times(Math.max(...asked.map((list) => list.length)), (i) => asked.flatMap((list) => list[i] ?? [])).flat() };
+}
+// نفس السؤال 3 مرات بالكثير بكل اللعبة، وبين كل مرة ومرة 5 زعماء. المكرر بينحط مكانه سؤال ما انسأل من نفس القوائم
+// all: كل المراحل من 1، mine: الزعماء اللي بنيناهم هون (المكتوبين بالإيد ما بنلمسهم)
+const keyOf = ({ zoom, q }) => zoom ?? q; // «شو هاد البلوك؟» بتنحسب حسب البلوك
+function freshBosses(all, mine, bank) {
+  const places = new Map(); // السؤال: بأي مراحل انسأل
+  const note = (round, n) => places.set(keyOf(round), [...(places.get(keyOf(round)) ?? []), n]);
+  const roundsOf = ({ kind, rounds, steps = [], ...level }) => (kind === 'boss' ? rounds : [level, ...steps]);
+  const planned = new Set(all.flatMap(roundsOf).map(keyOf));
+  const spare = bank.filter((round) => !planned.has(keyOf(round)));
+  all.forEach((level, i) => { if (!mine.has(level)) roundsOf(level).forEach((round) => note(round, level.kind === 'boss' ? i + 1 : -SEASON)); });
+  const fits = (round, n) => {
+    const before = places.get(keyOf(round)) ?? [];
+    return before.length < 3 && before.every((at) => Math.abs(at - n) >= 50);
+  };
+  return all.map((level, i) => {
+    if (!mine.has(level)) return level;
+    const rounds = level.rounds.map((round) => {
+      const next = fits(round, i + 1) ? round : spare.shift() ?? bank.find((other) => fits(other, i + 1));
+      note(next, i + 1);
+      return next;
+    });
+    return { ...level, rounds };
+  });
 }
 
 // ===== ألعاب حركة مكان وصفات سهلة أو متشابهة =====
@@ -243,8 +268,9 @@ const LEAN = {
   craft: -0.2, number: -0.4, multi: -0.5, zooms: -0.6, sounds: -0.6, ears: -0.4, puzzle: -0.3, words: -0.4, memory: -0.4, versus: -0.4, count: -0.5, sort: -0.6, tower: -0.6,
   order: -0.7, odd: -0.7, tubes: -0.7, bow: -0.7, simon: -0.7, liar: -0.7,
 };
-// old: المراحل المكتوبة بالإيد. من from لآخر الموسم
-export function buildSeason(old, from, names) {
+// first: أول المراحل زي ما هم. old: باقي المراحل المكتوبة بالإيد، موزعة بالموسم
+export function buildSeason(first, old, names) {
+  const from = first.length + 1;
   nameOf = names;
   const ready = (...kinds) => old.filter((level) => kinds.includes(level.badge ?? level.kind) && level.kind !== 'boss').map((level) => () => level);
   const taken = new Set(old.map(({ zoom }) => zoom).filter(Boolean));
@@ -332,18 +358,21 @@ export function buildSeason(old, from, names) {
   const nextEasy = spread(easy);
   const nextHard = spread(hard);
   const oldBosses = old.filter(({ kind }) => kind === 'boss');
-  const ask = bossRounds(left);
+  const { ask, bank } = bossRounds(left);
+  const built = new Set(); // الزعماء اللي مش مكتوبين بالإيد
   let asked = 0;
   const TWINS = { zooms: 'zoom', sounds: 'sound', ears: 'sound', recipe: 'craft', peek: 'who' };
   const twin = (kind) => TWINS[kind] ?? kind;
   let last = [];
-  return slots.map((n) => {
+  const season = slots.map((n) => {
     if (isBoss(n)) {
       // الزعماء القدام موزعين على كل الموسم
       const turn = n / 10 - from / 10;
       if (turn > 0 && Math.floor(turn) % 20 === 5 && oldBosses.length) return oldBosses.shift();
       const big = n > SEASON * 0.7 || n % (n > SEASON * 0.3 ? 20 : 40) === 0; // الزعيم الصعب بكثر مع الوقت
-      return { kind: 'boss', hard: big, bg: bgOf(n), art: [BOSSES[(n / 10) % BOSSES.length]], rounds: times(big ? 8 : 6, () => ask(asked++)) };
+      const boss = { kind: 'boss', hard: big, bg: bgOf(n), art: [BOSSES[(n / 10) % BOSSES.length]], rounds: times(big ? 8 : 6, () => ask(asked++)) };
+      built.add(boss);
+      return boss;
     }
     const banned = last.flatMap((kind) => [kind, ...Object.keys(TWINS).filter((k) => TWINS[k] === kind)]);
     const [kind, build] = (isHard(n) ? nextHard : nextEasy)(banned);
@@ -351,4 +380,5 @@ export function buildSeason(old, from, names) {
     const level = build(n);
     return moveAt.has(n) ? moveAt.get(n)() : level;
   });
+  return freshBosses([...first, ...season], built, bank);
 }

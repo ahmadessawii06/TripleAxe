@@ -252,7 +252,7 @@ const WORLD1 = [
   },
 ];
 const HAND = 20; // أول 20 مرحلة مكتوبين بالإيد زي ما هم، وبعدهم الموسم بيتوزع (season.js)
-export const LEVELS = [...WORLD1.slice(0, HAND), ...buildSeason([...WORLD1.slice(HAND), ...WORLD2, ...STASH.filter(({ kind }) => !['boss', 'clips'].includes(kind))], HAND + 1, nameOf)];
+export const LEVELS = buildSeason(WORLD1.slice(0, HAND), [...WORLD1.slice(HAND), ...WORLD2, ...STASH.filter(({ kind }) => !['boss', 'clips'].includes(kind))], nameOf);
 export const WORLD_SIZE = 100;
 // كل 100 مرحلة عالم. العالم للخريطة بس، والأسئلة من كل اللعبة
 export const WORLDS = ['السهول', 'الغابة', 'الصحرا', 'السافانا', 'الجنغل', 'المستنقع', 'البحر', 'جبال الثلج', 'الكهوف', 'الإنشنت سيتي'].map((name) => ({ name }));
