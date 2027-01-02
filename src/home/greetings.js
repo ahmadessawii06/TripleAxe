@@ -1,8 +1,8 @@
-import { CHEST_EVERY, ENDER_EVERY, chestsText, countOf, nearestShulker, starsText, waitingChests } from './album';
-import { nameOfHero } from './heroes';
-import { LEVELS } from './levels';
-import { dayOf, helpsToday, readVisit, saveVisit } from './progress';
-import { starsOf } from './online';
+import { CHEST_EVERY, ENDER_EVERY, chestsText, countOf, nearestShulker, starsText, waitingChests } from '../album/album';
+import { nameOfHero } from '../hero/heroes';
+import { LEVELS } from '../data/levels';
+import { dayOf, helpsToday, readVisit, saveVisit } from '../player/progress';
+import { starsOf } from '../player/online';
 
 // كلام أحمد بالصفحة الرئيسية: سلام على حسب الوقت، وبعده جملة على حسب وضع اللاعب. كل جملة إلها رقم عشان ما تنعاد قريب
 const REMEMBER = 14;

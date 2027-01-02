@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { CardArt } from './AlbumCard';
-import { BossWin } from './BossWin';
-import { DRAGON, starsText } from './album';
-import { nameOfHero } from './heroes';
-import { seenDragon, sawDragon } from './progress';
-import { tracer } from './jeers';
-import { sfx } from './sfx';
+import { CardArt } from '../album/AlbumCard';
+import { BossWin } from '../boxes/BossWin';
+import { DRAGON, starsText } from '../album/album';
+import { nameOfHero } from '../hero/heroes';
+import { seenDragon, sawDragon } from '../player/progress';
+import { tracer } from '../level/jokeSounds';
+import { sfx } from '../shared/sfx';
 
 // التنين انتقل من آخر مرة فتح فيها اللاعب اللعبة
 export function DragonNews({ player, dragon, stars, players, onSeen, onClose }) {
