@@ -67,6 +67,7 @@ const effects = {
   pickup: (score = 0) => tone(784 * 2 ** ((score % 8) / 12), { dur: 0.13, type: 'triangle', vol: 0.3 }),
   boom: () => { knock(1, 160); tone(110, { dur: 0.4, type: 'sawtooth', vol: 0.22, to: 38 }); },
   flap: () => { knock(0.9, 190); tone(95, { dur: 0.2, type: 'sine', vol: 0.3, to: 48 }); },
+  peck: () => { knock(0.45, 2100); knock(0.2, 900); },
   step: () => { knock(0.55, 150); },
   pop: () => { knock(0.5, 420); tone(260, { dur: 0.12, type: 'triangle', vol: 0.2, to: 420 }); },
   warp: () => { tone(1250, { dur: 0.28, type: 'sine', vol: 0.18, to: 260 }); tone(620, { at: 0.05, dur: 0.3, type: 'triangle', vol: 0.12, to: 1500 }); },
@@ -94,7 +95,7 @@ export function sfx(name, arg) {
   }
 }
 
-// أصوات فتح الصناديق (public/sfx): بتتحمّل قبل، عشان تشتغل على الثانية
+// أصوات فتح الصناديق (public/sounds): بتتحمّل قبل، عشان تشتغل على الثانية
 const loaded = {};
 let mix;
 // بلم الأصوات اللي فوق بعض، عشان ما يخشّن السماعة
@@ -106,7 +107,7 @@ function mixer(c) {
   return mix;
 }
 export function loadSound(name) {
-  loaded[name] ??= fetch(`/sfx/${name}.mp3`)
+  loaded[name] ??= fetch(`/sounds/${name}.mp3`)
     .then((file) => file.arrayBuffer())
     .then((data) => audio().decodeAudioData(data))
     .catch(() => {
@@ -145,19 +146,21 @@ export function playSound(name, { from = 0, vol = 1, rate = 1 } = {}) {
   };
 }
 
-// صوت الموب نفسه: m:pig بصير voice-m-pig
-export const voiceOf = (id) => `voice-${id.replace(':', '-')}`;
+// اسم ملف الموب: m:pig بصير pig، وice:dragon بصير ice-dragon
+const fileOf = (id) => id.replace('m:', '').replace(':', '-');
+export const voiceOf = (id) => `mobs/${fileOf(id)}`;
+export const sceneOf = (id) => `bosses/${fileOf(id)}`; // موسيقى ظهور الزعيم
 
 export function stopClip() {
   clip?.pause();
   clip = null;
 }
 
-// أصوات الأسئلة (public/sfx). بترجع false إذا الصوت مكتوم
+// أصوات الأسئلة (public/sounds). بترجع false إذا الصوت مكتوم
 export function playClip(name) {
   if (!enabled) return false;
   stopClip();
-  clip = new Audio(`/sfx/${name}.mp3`);
+  clip = new Audio(`/sounds/${name}.mp3`);
   clip.play().catch(() => {});
   return true;
 }
