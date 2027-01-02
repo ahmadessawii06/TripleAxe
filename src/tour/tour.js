@@ -1,5 +1,5 @@
-import { DRAGON } from './album';
-import { HEROES } from './heroes';
+import { DRAGON } from '../album/album';
+import { HEROES } from '../hero/heroes';
 
 // شرح أول مرة. كل خطوة أحمد بحكي فيها text، وبعدها:
 //   reply  زر رد اللاعب      level  مرحلة تجربة (oops لما يغلط، done لما يحلها)

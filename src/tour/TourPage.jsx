@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
-import { CardArt } from './AlbumCard';
-import { ChoiceBoard, CraftBoard } from './Boards';
-import { ChestOpening } from './ChestOpening';
-import { Crate } from './Crate';
-import { Hero } from './Hero';
-import { HelpSlot } from './helpSlot';
-import { LetterBoard } from './LetterBoard';
-import { Typed } from './Typed';
-import { WinStars } from './WinPanel';
-import { artSrc } from './levels';
-import { FRESH } from './progress';
-import { sfx } from './sfx';
+import { CardArt } from '../album/AlbumCard';
+import { ChoiceBoard, CraftBoard } from '../games/Boards';
+import { ChestOpening } from '../boxes/ChestOpening';
+import { Crate } from '../boxes/Crate';
+import { Hero } from '../hero/Hero';
+import { HelpSlot } from '../level/helpSlot';
+import { LetterBoard } from '../games/LetterBoard';
+import { Typed } from '../shared/Typed';
+import { WinStars } from '../level/WinPanel';
+import { artSrc } from '../data/levels';
+import { FRESH } from '../player/progress';
+import { sfx } from '../shared/sfx';
 import { TOUR_OWNER, tourFor } from './tour';
-import { useGround } from './useGround';
+import { useGround } from '../level/useGround';
 import './tour.css';
 
 const BOARDS = { pics: ChoiceBoard, letters: LetterBoard, craft: CraftBoard };
@@ -81,7 +81,7 @@ export function TourPage({ player, onSkip, onDone }) {
 
   return (
     <main ref={page} className="level tour">
-      <img className="level-bg" src="/art/bg-forest.webp" alt="" draggable="false" />
+      <img className="level-bg" src="/images/backgrounds/forest.webp" alt="" draggable="false" />
       <header className="topbar">
         <div className="topbar-side"><span ref={setHelpSlot} /></div>
         <h1>{level ? `تجربة ${tries.indexOf(step) + 1} من ${tries.length}` : 'شرح اللعبة'}</h1>
