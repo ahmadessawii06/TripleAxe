@@ -173,9 +173,9 @@ export function WhoPage({ onEnter, onGuest }) {
           ))}
         </div>
 
-        {down && !who && (
-          <div className="who-down">
-            <p role="status">مش قادرين نوصل للسيرفر. بنجرب لحالنا كل شوي.</p>
+        {!who && (
+          <div className={`who-guest${down ? ' who-down' : ''}`}>
+            {down && <p role="status">مش قادرين نوصل للسيرفر. بنجرب لحالنا كل شوي.</p>}
             <button className="btn btn-quiet" onClick={() => { sfx('button'); onGuest(); }}>العب بدون حساب</button>
           </div>
         )}
