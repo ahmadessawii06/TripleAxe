@@ -5,3 +5,21 @@
 .boot-at-leave { opacity: 0; transition: opacity .45s; pointer-events: none; }
 .boot-at-leave .boot-load { translate: 0 150%; transition: translate .4s cubic-bezier(.5, 0, 1, .6); }
 
+/* الفريق */
+.boot-at-gate .app, .boot-at-splash .app { background: none; }
+.app > .boot-gate { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 26px; width: 100%; color: #fff; font-size: 27px; font-weight: 800; }
+.app > .boot-gate:active { scale: 1; }
+.boot-gate:focus-visible { outline: 0; }
+.boot-gate img { width: min(40cqw, 190px); filter: drop-shadow(0 0 26px #5fb4ff66); animation: boot-float 1.8s ease-in-out infinite alternate; }
+.boot-gate span { animation: boot-pulse .9s ease-in-out infinite alternate; }
+.app > .boot-splash { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; width: 100%; background: radial-gradient(circle at 50% 42%, #5a3a2a, #120c10 70%); color: #fff; animation: boot-shake 1.3s linear, boot-bang .7s 1.72s var(--out), boot-quake .8s 2.5s linear, boot-quake .6s 3.3s linear; }
+.boot-team { display: flex; direction: ltr; gap: min(4.5cqw, 22px); }
+.boot-team > span { position: relative; display: grid; justify-items: center; width: min(25cqw, 128px); animation: boot-slam .42s calc(.2s + var(--i) * .32s) backwards cubic-bezier(.6, 0, .9, .5); }
+.boot-letter { position: relative; width: 100%; height: auto; filter: drop-shadow(0 10px 0 #0005); }
+.boot-face { width: 46%; aspect-ratio: 1; margin-bottom: 11px; background: var(--skin) calc(100% * 40 / 56) calc(100% * 8 / 56) / 800% 800%, var(--skin) calc(100% * 8 / 56) calc(100% * 8 / 56) / 800% 800%; image-rendering: pixelated; animation: boot-peek .45s calc(1.45s + var(--i) * .1s) backwards cubic-bezier(.3, 1.7, .6, 1); }
+.boot-face { box-shadow: 0 5px 0 #0006; }
+/* شظايا من لون الحرف لما ينزل */
+.boot-chips { position: absolute; bottom: 42px; left: 50%; }
+.boot-chips i { position: absolute; width: var(--s); height: var(--s); background: var(--color); opacity: 0; animation: boot-chip .6s calc(.6s + var(--i) * .32s) linear; }
+.boot-plain { background: var(--skin) calc(100% * 8 / 56) calc(100% * 8 / 56) / 800% 800%; }
+.boot-team b { margin-top: 16px; font-size: 19px; font-weight: 800; animation: fade .3s 1.72s backwards; }
