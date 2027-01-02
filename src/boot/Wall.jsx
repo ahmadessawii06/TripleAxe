@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { sfx } from '../game/sfx';
+import { sfx } from '../shared/sfx';
 import './wall.css';
 
 const WIDE = 6;
@@ -36,7 +36,7 @@ export function Wall({ shown }) {
   return (
     <div className="wall" aria-hidden="true">
       {blocks.map(({ skin, grass, turn }, i) => (
-        <span key={i} className={`wall-block${grass ? ' wall-grass' : ''}${shown >= turn * 100 ? ' wall-gone' : shown >= turn * 100 - 7 ? ' wall-crack' : ''}`} style={{ '--skin': `url(/art/t-${skin}.png)` }}>
+        <span key={i} className={`wall-block${grass ? ' wall-grass' : ''}${shown >= turn * 100 ? ' wall-gone' : shown >= turn * 100 - 7 ? ' wall-crack' : ''}`} style={{ '--skin': `url(/images/textures/${skin}.png)` }}>
           <i />
           {CHIPS.map(([x, y], n) => <b key={n} style={{ '--x': `${x}px`, '--y': `${y}px` }} />)}
         </span>
