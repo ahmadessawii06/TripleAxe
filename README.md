@@ -168,6 +168,8 @@ npm run players
 | `npm run dev` | بشغّل اللعبة والسيرفر سوا |
 | `npm run build` | بجهّز نسخة النشر |
 | `npm run lint` | بفحص الكود |
+| `npm test` | بفحص المراحل والألعاب والألبوم والحفظ |
+| `npm run levels:accept` | بعد ما تغيّر مراحل عن قصد، بحفظ شكلها الجديد |
 | `npm run players` | بجهّز اللاعبين وأكواد التفعيل |
 
 </details>
