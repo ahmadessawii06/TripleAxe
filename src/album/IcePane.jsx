@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { artSrc } from './levels';
+import { artSrc } from '../data/levels';
 import { PANE, PIECES } from './shards';
 import './shards.css';
 

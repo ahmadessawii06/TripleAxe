@@ -1,16 +1,16 @@
 import { useRef, useState } from 'react';
 import { AlbumCard, CardArt, XpBar } from './AlbumCard';
-import { TopBar } from './Bars';
-import { ChestOpening } from './ChestOpening';
-import { Crate } from './Crate';
+import { TopBar } from '../shared/Bars';
+import { ChestOpening } from '../boxes/ChestOpening';
+import { Crate } from '../boxes/Crate';
 import { IcePane } from './IcePane';
-import { Icon } from './Icon';
+import { Icon } from '../shared/Icon';
 import { CARDS, CHESTS, CHEST_EVERY, DRAGON, DRAGON_CARD, ICE, ICE_COST, RARITIES, TOP, albumOf, cardOf, chestsText, countOf, levelGems, nearestShulker, nextCopies, ownerKey, starsText, waitingChests, xpOf } from './album';
-import { nameOfHero } from './heroes';
-import { nameOf } from './levels';
-import { playSound, sfx, voiceOf } from './sfx';
-import { helpsToday } from './progress';
-import { usePlayers } from './usePlayers';
+import { nameOfHero } from '../hero/heroes';
+import { nameOf } from '../data/levels';
+import { playSound, sfx, voiceOf } from '../shared/sfx';
+import { helpsToday } from '../player/progress';
+import { usePlayers } from '../player/usePlayers';
 
 // أرقام بعيدة، عشان التجربة ما تحرق محتوى الصناديق الحقيقية
 const DEMO = ['n901', 'g901', 'e901', 'g902', 'e902'];

@@ -108,9 +108,9 @@ const rankOf = (id) => RANKS.indexOf(cardOf(id)[1]);
 
 // كل صندوق شو ممكن يطلّع
 export const CHESTS = {
-  n: { name: 'صندوق خشب', cards: 1, odds: { common: 74, rare: 22, legend: 4 }, shard: 8, ice: 0.2 },
-  g: { name: 'شولكر', cards: 2, odds: { common: 52, rare: 37, legend: 11 }, shard: 40, ice: 0.5 },
-  e: { name: 'إندر تشست', cards: 3, odds: { common: 0, rare: 68, legend: 32 }, shard: 100, ice: 2 },
+  n: { name: 'صندوق خشب', file: 'wood', cards: 1, odds: { common: 74, rare: 22, legend: 4 }, shard: 8, ice: 0.2 },
+  g: { name: 'شولكر', file: 'shulker', cards: 2, odds: { common: 52, rare: 37, legend: 11 }, shard: 40, ice: 0.5 },
+  e: { name: 'إندر تشست', file: 'ender', cards: 3, odds: { common: 0, rare: 68, legend: 32 }, shard: 100, ice: 2 },
 };
 export const ENDER_EVERY = 10;
 
@@ -139,6 +139,11 @@ function drawCard({ odds }, dice, taken) {
 // كرت للشريط، بنفس نسب الصندوق وبدون ما ينحسب لحدا
 export const randomCard = (kind) => (Math.random() * 100 < kind.ice ? pick(ICE, Math.random()) : drawCard(kind, Math.random, []));
 
+// جائزة التحدي المستحيل: إندر تشست برقم بعيد عن صناديق المراحل، وبدون ولا إشي جليدي
+const PRIZE_FROM = 5000;
+export const PRIZE_CHESTS = 3;
+export const isPrize = (id) => id[0] === 'e' && Number(id.slice(1)) > PRIZE_FROM;
+
 export function lootOf(owner, id) {
   const kind = CHESTS[id[0]];
   const dice = diceOf(`${owner}/${id}`);
@@ -146,6 +151,7 @@ export function lootOf(owner, id) {
   const cards = [];
   while (cards.length < kind.cards) cards.push(drawCard(kind, dice, cards));
   cards.sort((a, b) => rankOf(a) - rankOf(b));
+  if (isPrize(id)) return { cards, shards: 0 };
   const shards = dice() * 100 < kind.shard ? 1 : 0;
   // الجليدي بياخد مكان آخر كرت
   if (dice() * 100 < kind.ice) cards[cards.length - 1] = pick(ICE, dice());
@@ -161,10 +167,11 @@ export const SECRETS = { s1: 5, s2: 14 };
 export const SECRET_GEMS = 15;
 
 // n كل 3 مراحل، g زيادة إذا الثلاثة كلهم بـ3 قلوب، e كل 10 مراحل
-export const isEarned = ({ level, stars }, id) => {
+export const isEarned = ({ level, stars, wins = 0 }, id) => {
   if (id in SECRETS) return level > SECRETS[id];
   const k = Number(id.slice(1));
   if (!/^[nge][1-9]\d{0,3}$/.test(id)) return false;
+  if (isPrize(id)) return k <= PRIZE_FROM + wins * PRIZE_CHESTS;
   if (id[0] === 'e') return level > k * ENDER_EVERY;
   return k <= chestsAt(level) && (id[0] === 'n' || !missingStars(stars, k));
 };
@@ -177,7 +184,13 @@ export function waitingChests(progress) {
   // الأقوى بالآخر
   list.sort((a, b) => 'nge'.indexOf(a[0]) - 'nge'.indexOf(b[0]));
   for (let k = 1; k * ENDER_EVERY < progress.level; k++) list.push(`e${k}`);
+  for (let k = 1; k <= (progress.wins ?? 0) * PRIZE_CHESTS; k++) list.push(`e${PRIZE_FROM + k}`);
   return list.filter((id) => isEarned(progress, id) && !progress.opened.includes(id));
+}
+// الصندوق الجاي وكم مرحلة ضايل عليه. إذا الثنين مع بعض، الإندر أهم
+export function nextChest({ level }) {
+  const [wood, ender] = [CHEST_EVERY, ENDER_EVERY].map((every) => every - ((level - 1) % every));
+  return ender <= wood ? { kind: 'e', left: ender } : { kind: 'n', left: wood };
 }
 // أقرب شولكر ناقصه قلوب: وين يرجع يلعب
 export function nearestShulker({ level, stars }, helped = {}) {
