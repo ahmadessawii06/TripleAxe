@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { artSrc } from './levels';
+import { artSrc } from '../data/levels';
 import './shade.css';
 
 const other = (ids, now) => {

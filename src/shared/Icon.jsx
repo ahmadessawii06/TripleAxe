@@ -40,6 +40,6 @@ export function Icon({ name, size = 24, className = '' }) {
   );
 }
 
-export const Gem = ({ size = 22 }) => <img src="/game/gem.webp" alt="زمرد" width={size} height={size} />;
+export const Gem = ({ size = 22 }) => <img src="/images/ui/gem.webp" alt="زمرد" width={size} height={size} />;
 
-export const Heart = ({ size = 22, off }) => <img src={`/game/heart-${off ? 'off' : 'front'}.png`} alt="" width={size} height={(size * 12) / 13} />;
+export const Heart = ({ size = 22, off }) => <img src={`/images/ui/heart-${off ? 'off' : 'front'}.png`} alt="" width={size} height={(size * 12) / 13} />;
