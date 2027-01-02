@@ -201,7 +201,7 @@ export function WhoPage({ onEnter, onGuest }) {
         {claim && (
           <section className="who-pad who-claim" role="dialog" aria-label="تقدم قديم">
             <h2>هاد التقدم إلك؟</h2>
-            <p>لقينا لعب قديم على هالتلفون، قبل ما يصير في حسابات.</p>
+            <p>لقينا لعب على هالتلفون بدون حساب.</p>
             <div>
               <span><Icon name="map" size={22} />المرحلة {claim.old.level}</span>
               <span><Heart size={22} />{starsOf(claim.old.stars)} قلب</span>
