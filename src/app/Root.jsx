@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { GameApp } from './GameApp';
-import { WhoPage } from './WhoPage';
-import { ask } from './online';
-import { loadAccount, savePlayer, savedPlayer } from './progress';
+import { WhoPage } from '../player/WhoPage';
+import { ask } from '../player/online';
+import { loadAccount, savePlayer, savedPlayer } from '../player/progress';
 
 const GUEST = 'guest';
 const remembered = () => {

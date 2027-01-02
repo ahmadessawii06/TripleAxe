@@ -1,27 +1,31 @@
-import { Suspense, lazy, useEffect, useLayoutEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useEffectEvent, useLayoutEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { HomePage } from './HomePage';
-import { MapPage } from './MapPage';
-import { AlbumPage } from './AlbumPage';
-import { BoxMobsPage, BoxesPage } from './BoxesPage';
-import { SECRET_GEMS, gemsOf, ownerKey } from './album';
-import { LevelPage } from './LevelPage';
-import { RankPage } from './RankPage';
-import { SettingsSheet } from './SettingsSheet';
-import { TourPage } from './TourPage';
-import { LEVELS } from './levels';
-import { canUseDev, dayOf, freshProgress, loadDevMode, needsTour, saveDevMode, sawTour, wantsMotion, withHelp } from './progress';
-import { useAccount } from './useAccount';
-import { setSoundEnabled, sfx, stopClip } from './sfx';
+import { HomePage } from '../home/HomePage';
+import { DailyPage } from '../daily/DailyPage';
+import { reportLate } from '../daily/report';
+import { MapPage } from '../map/MapPage';
+import { AlbumPage } from '../album/AlbumPage';
+import { BoxMobsPage, BoxesPage } from '../boxes/BoxesPage';
+import { SECRET_GEMS, gemsOf, ownerKey } from '../album/album';
+import { LevelPage } from '../level/LevelPage';
+import { RankPage } from '../player/RankPage';
+import { MakerSheet } from '../home/MakerSheet';
+import { SettingsSheet } from '../player/SettingsSheet';
+import { TourPage } from '../tour/TourPage';
+import { LEVELS } from '../data/levels';
+import { canUseDev, dayOf, freshProgress, loadDevMode, needsTour, saveDevMode, sawTour, wantsMotion, withHelp } from '../player/progress';
+import { useAccount } from '../player/useAccount';
+import { replay } from '../boot/replay';
+import { playSound, setSoundEnabled, sfx, stopClip } from '../shared/sfx';
 
-const LabPage = lazy(() => import('./LabPage')); // لأحمد بس، فما بتتحمّل عند الباقي
+const LabPage = lazy(() => import('../admin/LabPage')); // لأحمد بس، فما بتتحمّل عند الباقي
 
-const AdminPage = lazy(() => import('./AdminPage'));
+const AdminPage = lazy(() => import('../admin/AdminPage'));
 
 const readRoute = () => window.location.hash.slice(1) || 'home';
 
 export function GameApp({ player, onSignedOut, onSwitch }) {
-  const { progress, epoch, setProgress, reset, send, offline } = useAccount(player, onSignedOut);
+  const { progress, epoch, setProgress, reset, send, take, offline } = useAccount(player, onSignedOut);
   const [dev, setDev] = useState(() => canUseDev(player) && loadDevMode()); // كل المراحل مفتوحة، وولا إشي بنحفظ بالتقدم
   const [route, setRoute] = useState(readRoute);
   const [hub, setHub] = useState('home'); // لوين بنرجع من الألبوم والترتيب
@@ -29,6 +33,8 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
   const [round, setRound] = useState(0); // كل إعادة للمرحلة بتبدأ من الأول
   const [fresh, setFresh] = useState(() => needsTour(player, progress)); // أول مرة باللعبة: أحمد بشرح أول
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [makerOpen, setMakerOpen] = useState(false); // عن المطوّر
+  const [preview, setPreview] = useState(null); // ميزة أحمد بده يشوفها هسا { id, n }
 
   // الشاشة محفوظة بالرابط، فزر الرجوع بالتلفون بشتغل زي التطبيق
   useEffect(() => {
@@ -39,6 +45,10 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
     window.addEventListener('hashchange', onChange);
     return () => window.removeEventListener('hashchange', onChange);
   }, []);
+
+  // جولة من التحدي ما وصلت السيرفر المرة الماضية
+  const late = useEffectEvent((state) => state && take(state));
+  useEffect(() => { reportLate(player).then((state) => late(state)); }, [player]);
 
   useEffect(() => setSoundEnabled(progress.sound), [progress.sound]);
 
@@ -63,6 +73,7 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
   const go = (to) => {
     sfx('button');
     setHop(null);
+    setPreview(null);
     if (route === 'home' || route === 'map') setHub(route);
     show(to);
   };
@@ -117,6 +128,18 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
     setSettingsOpen(true);
   };
 
+  const look = ({ id, sea, night, replay: from, route: to }) => {
+    if (from) return replay(from);
+    setSettingsOpen(false);
+    go(to);
+    setMakerOpen(id === 'maker');
+    if (id === 'crown') {
+      sfx('win');
+      playSound('world/totem-use', { vol: 0.7 });
+    }
+    return setPreview({ id, sea, night, n: Date.now() });
+  };
+
   const wanted = Number(route.match(/^level-(\d+)$/)?.[1]);
   const level = wanted >= 1 && wanted <= (dev ? LEVELS.length : Math.min(progress.level, LEVELS.length)) ? wanted : null;
 
@@ -165,16 +188,19 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
     page = <Suspense fallback={null}><LabPage progress={progress} onBack={() => go('home')} /></Suspense>;
   } else if (route === 'admin' && canUseDev(player)) {
     page = <Suspense fallback={null}><AdminPage progress={progress} onBack={() => go('home')} /></Suspense>;
+  } else if (route === 'daily') {
+    page = <DailyPage won={preview?.id === 'crown'} player={player} progress={progress} dev={dev} onState={take} go={go} onBack={() => go('home')} />;
   } else if (route === 'rank') {
     page = <RankPage player={player} epoch={epoch} progress={progress} offline={offline} onBack={() => go(hub)} />;
   } else {
-    page = <HomePage player={player} progress={progress} gift={progress.gift !== today} onGift={openGift} go={go} onSettings={openSettings} />;
+    page = <HomePage dev={dev} preview={preview} player={player} epoch={epoch} onOpenChest={openChest} progress={progress} gift={progress.gift !== today} onGift={openGift} go={go} onSettings={openSettings} onMaker={() => { sfx('button'); setMakerOpen(true); }} />;
   }
 
   return (
     <div className="app">
       {page}
       {gotGift > 0 && route === 'home' && <div key={gotGift} className="toast toast-gift" role="status">+30 زمردة هدية اليوم</div>}
+      {makerOpen && route === 'home' && <MakerSheet onClose={() => { sfx('button'); setMakerOpen(false); }} />}
       {settingsOpen && (
         <SettingsSheet
           player={player}
@@ -203,6 +229,7 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
             setSettingsOpen(false);
             go('admin');
           }}
+          onPreview={look}
           onReset={() => (player ? reset() : setProgress((p) => freshProgress(p)))}
           onClose={() => {
             sfx('button');
