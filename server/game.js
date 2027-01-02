@@ -1,6 +1,7 @@
 import { CARDS, DRAGON, albumOf, chestsAt, isEarned, ownerKey, showOf, withAlbum } from '../src/album/album.js';
 import { CROWN_TIME, PRIZE_GEMS, ROUNDS, dayIn } from '../src/daily/rules.js';
 import { PLAYERS, START, database } from './db.js';
+import { cookie, cookieOf, forgetDevices, knownDevice, rememberDevice } from './devices.js';
 import { fingerprint, lock, newRun, newToken, opens } from './secrets.js';
 
 // سيرفر اللعبة: دخول بالرقم السري، حفظ التقدم، والترتيب
@@ -14,7 +15,7 @@ const QUICKEST = 4000; // أقل وقت ممكن لجولة بالتحدي
 const LONGEST = 20 * 60 * 1000; // بعدها اللي سكّر بنص التحدي بنحسبه وقع
 const EASY = /^(\d)\1{3}$|^1234$|^4321$|^0123$/;
 
-const reply = (body, status = 200, headers = {}) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
+const reply = (body, status = 200, cookies = []) => Response.json(body, { status, headers: [['Cache-Control', 'no-store'], ...cookies] });
 const fail = (error, status, more) => reply({ error, ...more }, status);
 
 const total = (stars) => Object.values(stars).reduce((sum, n) => sum + n, 0);
@@ -25,43 +26,45 @@ const stateOf = (player) => {
 // وين وصل اليوم بالتحدي
 const dailyOf = ({ daily }) => (daily?.day === dayIn() ? { round: daily.round, over: daily.over || Date.now() - daily.at > LONGEST } : null);
 
-function cookie(request, value, age) {
-  const secure = process.env.VERCEL || request.url.startsWith('https:') ? '; Secure' : '';
-  return { 'Set-Cookie': `${COOKIE}=${value}; Path=/api; HttpOnly; SameSite=Lax; Max-Age=${age}${secure}` };
-}
-const tokenOf = (request) => request.headers.get('cookie')?.match(new RegExp(`(?:^|; )${COOKIE}=([\\w-]+)`))?.[1];
-
 async function whoIs(db, request) {
-  const token = tokenOf(request);
+  const token = cookieOf(request, COOKIE);
   const session = token && await db.collection('sessions').findOne({ _id: fingerprint(token), expires: { $gt: new Date() } });
   return session ? session.player : null;
 }
 
-async function open(db, request, player) {
+// دخل صح: كوكي للدخول، وكوكي ثانية بتعرّفنا على جهازه حتى بعد تسجيل الخروج
+async function open(db, request, id) {
   const token = newToken();
-  await db.collection('sessions').insertOne({ _id: fingerprint(token), player: player._id, expires: new Date(Date.now() + YEAR * 1000) });
-  return reply({ me: player._id, state: stateOf(player) }, 200, cookie(request, token, YEAR));
+  await db.collection('sessions').insertOne({ _id: fingerprint(token), player: id, expires: new Date(Date.now() + YEAR * 1000) });
+  const device = await rememberDevice(db, request, id);
+  const player = await db.collection('players').findOne({ _id: id });
+  return reply({ me: id, state: stateOf(player) }, 200, [cookie(request, COOKIE, token, YEAR), device]);
 }
 
+// عدّاد الرقم السري، وعدّاد كود التفعيل لحاله. لاعب قديم ما عنده الحقول: كأنه ما غلط ولا مرة
+const PIN = { fails: 'fails', until: 'lockedUntil' };
+const CODE = { fails: 'codeFails', until: 'codeLockedUntil' };
+
 // المحاولة بتنحسب قبل ما نفحص الرقم، فحتى ألف محاولة مع بعض ما بتعدي عن القفل
-async function attempt(players, id, check) {
+// بترجع null إذا صح، أو الرد إذا غلط أو مقفول
+async function attempt(list, id, { fails, until }, check) {
   const now = new Date();
-  const wait = { $multiply: [60000, { $min: [60, { $pow: [2, { $min: [10, { $subtract: ['$fails', FREE_TRIES] }] }] }] }] };
-  const player = await players.findOneAndUpdate(
-    { _id: id, lockedUntil: { $lte: now } },
-    [{ $set: { fails: { $add: ['$fails', 1] } } }, { $set: { lockedUntil: { $cond: [{ $gte: ['$fails', FREE_TRIES] }, { $add: [now, wait] }, now] } } }],
+  const wait = { $multiply: [60000, { $min: [60, { $pow: [2, { $min: [10, { $subtract: [`$${fails}`, FREE_TRIES] }] }] }] }] };
+  const counted = await list.findOneAndUpdate(
+    { _id: id, [until]: { $not: { $gt: now } } },
+    [{ $set: { [fails]: { $add: [{ $ifNull: [`$${fails}`, 0] }, 1] } } }, { $set: { [until]: { $cond: [{ $gte: [`$${fails}`, FREE_TRIES] }, { $add: [now, wait] }, now] } } }],
     { returnDocument: 'after' },
   );
-  if (!player) {
-    const locked = await players.findOne({ _id: id });
-    return { answer: locked ? fail('locked', 429, { wait: Math.ceil((locked.lockedUntil - now) / 1000) }) : fail('setup', 503) };
+  if (!counted) {
+    const locked = await list.findOne({ _id: id });
+    return locked ? fail('locked', 429, { wait: Math.ceil((locked[until] - now) / 1000) }) : fail('setup', 503);
   }
-  if (await check(player)) {
-    await players.updateOne({ _id: id }, { $set: { fails: 0, lockedUntil: new Date(0) } });
-    return { player };
+  if (await check()) {
+    await list.updateOne({ _id: id }, { $set: { [fails]: 0, [until]: new Date(0) } });
+    return null;
   }
-  const locked = Math.ceil((player.lockedUntil - now) / 1000);
-  return { answer: locked > 0 ? fail('locked', 429, { wait: locked }) : fail('wrong', 401, { left: FREE_TRIES - player.fails }) };
+  const locked = Math.ceil((counted[until] - now) / 1000);
+  return locked > 0 ? fail('locked', 429, { wait: locked }) : fail('wrong', 401, { left: FREE_TRIES - counted[fails] });
 }
 
 const whole = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
@@ -115,27 +118,34 @@ async function dragonOf(db, all) {
 }
 
 const DO = {
-  async login({ db, request, players, body }) {
-    const pin = String(body.pin);
-    const { player, answer } = await attempt(players, body.player, (p) => opens(pin, p.pin));
-    return answer ?? open(db, request, player);
+  // الجهاز المعروف بتنحسب غلطاته عليه بس. باقي الأجهزة كلها على عدّاد واحد مشترك
+  async login({ db, request, players, body: { player: id, pin } }) {
+    const device = await knownDevice(db, request, id);
+    const check = async () => opens(String(pin), (await players.findOne({ _id: id })).pin);
+    const answer = device ? await attempt(db.collection('devices'), device._id, PIN, check) : await attempt(players, id, PIN, check);
+    return answer ?? open(db, request, id);
   },
 
   // أول مرة، أو نسي رقمه: كود التفعيل من أحمد، وبعده بختار رقم سري جديد
-  async code({ db, request, players, body }) {
-    const code = String(body.code);
-    const { player, answer } = await attempt(players, body.player, (p) => p.codeExpires > new Date() && opens(code, p.code));
+  async code({ db, request, players, body: { player: id, code, pin } }) {
+    let player;
+    const answer = await attempt(players, id, CODE, async () => {
+      player = await players.findOne({ _id: id });
+      return player.codeExpires > new Date() && opens(String(code), player.code);
+    });
     if (answer) return answer;
-    if (body.pin === undefined) return reply({ ok: true });
-    if (!/^\d{4}$/.test(body.pin) || EASY.test(body.pin)) return fail('easy', 400);
-    const used = await players.updateOne({ _id: player._id, 'code.hash': player.code.hash }, { $set: { pin: await lock(body.pin), code: null } });
+    if (pin === undefined) return reply({ ok: true });
+    if (!/^\d{4}$/.test(pin) || EASY.test(pin)) return fail('easy', 400);
+    const used = await players.updateOne({ _id: id, 'code.hash': player.code.hash }, { $set: { pin: await lock(pin), code: null, fails: 0, lockedUntil: new Date(0) } });
     if (!used.modifiedCount) return fail('wrong', 401);
-    await db.collection('sessions').deleteMany({ player: player._id });
-    return open(db, request, player);
+    // الرقم تغيّر: كل الأجهزة القديمة بتطلع، وبتصير غريبة
+    await db.collection('sessions').deleteMany({ player: id });
+    await forgetDevices(db, id);
+    return open(db, request, id);
   },
 
   // القلوب والمرحلة والصناديق المفتوحة بيزيدوا بس. الزمرد بيوصل كفرق مع رقم عملية
-  async sync({ db, players, me, body }) {
+  async sync({ db, request, players, me, body }) {
     await moveIn(players, me);
     const where = { _id: me, epoch: body.epoch };
     const better = cleanProgress(body);
@@ -146,7 +156,9 @@ const DO = {
     if (best.$max) await players.updateOne(where, best);
     const now = await players.findOne(where);
     if (now) await saveAlbum(db, players, where, now, body);
-    return reply({ me, state: stateOf(await players.findOne({ _id: me })) });
+    // داخل من قبل ما نعرف الأجهزة: جهازه بصير معروف هون
+    const cookies = await knownDevice(db, request, me) ? [] : [await rememberDevice(db, request, me)];
+    return reply({ me, state: stateOf(await players.findOne({ _id: me })) }, 200, cookies);
   },
 
   // البداية من جديد: التقدم القديم بنحفظ على جنب، وما بنمسح
@@ -192,8 +204,8 @@ const DO = {
   },
 
   async logout({ db, request }) {
-    await db.collection('sessions').deleteOne({ _id: fingerprint(tokenOf(request)) });
-    return reply({ ok: true }, 200, cookie(request, '', 0));
+    await db.collection('sessions').deleteOne({ _id: fingerprint(cookieOf(request, COOKIE)) });
+    return reply({ ok: true }, 200, [cookie(request, COOKIE, '', 0)]);
   },
 };
 const OPEN = ['login', 'code'];

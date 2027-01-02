@@ -18,7 +18,7 @@ export function gameServer() {
         for await (const chunk of req) chunks.push(chunk);
         const headers = Object.fromEntries(Object.entries(req.headers).filter(([name]) => !name.startsWith(':')));
         const answer = await game(new Request('http://localhost/api/game', { method: req.method, headers, body: chunks.length ? Buffer.concat(chunks) : undefined }));
-        res.writeHead(answer.status, Object.fromEntries(answer.headers));
+        res.writeHead(answer.status, { ...Object.fromEntries(answer.headers), 'set-cookie': answer.headers.getSetCookie() });
         res.end(await answer.text());
       });
     },

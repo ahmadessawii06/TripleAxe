@@ -1,10 +1,9 @@
 // npm run players            بفحص الاتصال، وبطلع كود تفعيل لكل لاعب لسا ما عنده رقم سري
 // npm run players -- amer    كود جديد لعامر (إذا نسي رقمه). تقدمه ما بتأثر
 import { PLAYERS, START, closeDatabase, database } from '../server/db.js';
-import { lock, newCode } from '../server/secrets.js';
+import { CODE_DAYS, giveCode } from '../server/codes.js';
 
 const NAMES = { ahmad: 'Ahmad', akram: 'Akram', amer: 'Amer' };
-const DAYS = 7;
 const wanted = process.argv.slice(2);
 
 const HELP = [
@@ -20,7 +19,7 @@ try {
   if (!db) throw new Error('MONGODB_URI is missing. Paste your Atlas link in the file .env.local');
   await db.command({ ping: 1 });
   console.log('\nConnected to MongoDB.\n');
-  await db.collection('sessions').createIndex({ expires: 1 }, { expireAfterSeconds: 0 });
+  for (const name of ['sessions', 'devices']) await db.collection(name).createIndex({ expires: 1 }, { expireAfterSeconds: 0 });
   const players = db.collection('players');
   for (const id of PLAYERS) {
     // لاعب موجود ما بتغير عليه إشي
@@ -30,11 +29,9 @@ try {
       console.log(`${NAMES[id].padEnd(6)}  ${pin ? 'has a PIN' : 'no PIN yet'}`);
       continue;
     }
-    const code = newCode();
-    await players.updateOne({ _id: id }, { $set: { code: await lock(code), codeExpires: new Date(Date.now() + DAYS * 86400000), fails: 0, lockedUntil: new Date(0) } });
-    console.log(`${NAMES[id].padEnd(6)}  code: ${code}`);
+    console.log(`${NAMES[id].padEnd(6)}  code: ${await giveCode(db, id)}`);
   }
-  console.log(`\nSend each player only his own code. A code works once, for ${DAYS} days.\n`);
+  console.log(`\nSend each player only his own code. A code works once, for ${CODE_DAYS} days.\n`);
 } catch (error) {
   console.error(`\n${HELP.find(([test]) => test.test(error.message))?.[1] ?? error.message}\n`);
   process.exitCode = 1;
