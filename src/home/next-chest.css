@@ -1,0 +1,11 @@
+/* عمود فوق كبسة الترتيب: التحدي، وتحته الصندوق، وكل واحد كلامه تحته */
+.home-tiles { position: absolute; z-index: 19; bottom: calc(94px + env(safe-area-inset-bottom)); left: 8px; display: grid; justify-items: center; gap: 12px; width: 84px; }
+.home-tiles > button { position: relative; display: grid; justify-items: center; }
+.home-tiles b { position: relative; display: flex; gap: 5px; padding: 2px 9px 4px; border-radius: 11px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+.next-chest .crate { margin-bottom: -5px; filter: drop-shadow(0 5px 3px #16324a55); }
+.home-tiles .next-ready b { background: var(--sun); box-shadow: inset 0 -3px 0 var(--sun-edge); color: var(--ink); font-size: 15px; }
+.next-ready::before { content: ''; position: absolute; top: -14px; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(#fff6c8, #ffe06b99 45%, #ffe06b00 70%); animation: next-glow 1.6s ease-in-out infinite alternate; }
+.next-ready .crate { animation: next-shake 2.4s infinite; }
+@keyframes next-glow { from { transform: scale(.82); opacity: .6; } }
+@keyframes next-shake { 0%, 62%, 100% { transform: none; } 68%, 80% { transform: translateY(-5px) rotate(-7deg); } 74%, 86% { transform: translateY(-5px) rotate(7deg); } 92% { transform: translateY(2px); } }
+.chest-endless { font-size: 1.25em; line-height: 1; }
