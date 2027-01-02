@@ -1,0 +1,7 @@
+/* فوق صورة الصفحة بالضبط، بعد ما توصل لمكانها */
+.home-sky.home-sea { z-index: auto; }
+.home-sea canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.home-sea .sea-ready { opacity: 1; transition: opacity .4s 1.4s; }
+/* كبسة عليه وهو بالهوا: بتسمع صوته */
+.sea-catch { position: absolute; z-index: 20; top: 68cqh; left: 24cqw; width: 36cqw; height: 18cqh; }
+@media (max-height: 760px) { .sea-catch { top: 66cqh; } }
