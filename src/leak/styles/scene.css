@@ -1,9 +1,0 @@
-/* التسريب نفسه: الشاشة كلها عتمة */
-.leak-scene { position: fixed; inset: 0; z-index: 3000; display: flex; flex-direction: column; direction: rtl; background: #000; color: #fff; outline: 0; animation: leak-in .5s; user-select: none; }
-.leak-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; padding: 24px 20px 0; text-align: center; }
-.leak-stage p { min-height: 2.8em; margin: 0; font-size: clamp(1.5rem, 6.4vw, 2.2rem); font-weight: 700; line-height: 1.4; text-wrap: balance; animation: leak-in 1s; }
-.leak-scene footer { min-height: 128px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 12px; padding: 0 20px calc(22px + env(safe-area-inset-bottom)); }
-.leak-scene footer strong { color: #ffc94d; font-size: 1.15rem; animation: leak-in 1s; }
-.leak-scene footer button { min-height: 48px; padding: 0 22px; border: 0; background: none; color: #8d86a0; font-size: 1rem; cursor: pointer; }
-.leak-scene .over button { border: 2px solid #46336f; background: #150f24; color: #fff; }
-@keyframes leak-in { from { opacity: 0; } }

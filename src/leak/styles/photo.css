@@ -1,9 +1,0 @@
-.leak-photo { position: relative; width: min(56vw, 30vh, 260px); aspect-ratio: 13 / 24; overflow: hidden; opacity: 0; transition: opacity .1s; rotate: -2deg; }
-.leak-photo.on { opacity: 1; animation: leak-signal .9s steps(1); }
-.leak-photo img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
-.leak-photo::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(#0000 0 3px, #0006 3px 5px); animation: leak-scan 1.1s linear infinite; }
-@keyframes leak-signal { 0% { translate: 14px 0; opacity: .3; } 20% { translate: -10px 0; opacity: 1; } 35% { opacity: 0; } 50% { translate: 6px 0; opacity: .7; } 70% { opacity: .1; } 85% { translate: 0; opacity: 1; } }
-@keyframes leak-scan { to { background-position: 0 10px; } }
-@media (prefers-reduced-motion: reduce) {
-  .leak-photo.on, .leak-photo::after { animation: none; }
-}
