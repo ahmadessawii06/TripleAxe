@@ -1,5 +1,7 @@
 import { ART, MATES, paintGear, solid, wingBones, wingFeathers, wingSkin } from './heroGear';
 import { MOVES, PI, REST, SETS, choose, sin } from './heroMoves';
+import { THRONE } from './throne';
+import { CROWN, GOLD, RUBIES, RUBY } from '../shared/crownModel';
 
 // محرك صغير بيرسم سكن 64×64 ثلاثي الأبعاد وبحرّكه. بدون مكتبات
 // الحركات نفسها بـ heroMoves، والزينة والعربيات بـ heroGear
@@ -72,7 +74,7 @@ function ring(out, r, cut, thick, tall) {
   });
 }
 
-function meshOf({ slim, plain, feathers, ball, cosmetics }) {
+function meshOf({ slim, plain, feathers, ball, cosmetics, crown, throne }) {
   const data = [];
   const ranges = [];
   const add = (name, build) => {
@@ -92,8 +94,14 @@ function meshOf({ slim, plain, feathers, ball, cosmetics }) {
   if (ball) add('ball', () => box(data, [-2.5, -2.5, -2.5], [5, 5, 5], 0, () => [56, 0, 8, 8]));
   add('cube', () => box(data, [-0.5, -0.5, -0.5], [1, 1, 1], 0, () => [0, 0, 0, 0])); // للغبار والشرار والظل
   if (feathers) add('feathers', () => wingFeathers(box, data));
+  const flat = () => [0, 0, 0, 0];
+  const build = (list) => list.forEach(([x, y, z, ...whd]) => box(data, [x, y, z], whd, 0, flat));
+  if (throne) THRONE.forEach(([name, list]) => add(name, () => build(list)));
+  if (crown) {
+    add('crown', () => build(CROWN));
+    add('ruby', () => build(RUBIES));
+  }
   if (cosmetics) {
-    const flat = () => [0, 0, 0, 0];
     add('halo', () => ring(data, 5, 1.6, 1.5, 1));
     add('board', () => box(data, [-9, -1.4, -2.6], [18, 1.3, 5.2], 0, flat));
     add('neon', () => box(data, [-9.3, -1.75, -2.9], [18.6, 0.4, 5.8], 0, flat));
@@ -124,7 +132,7 @@ const EXACT = ['x', 'z', 'h', 'turn', 'flip', 'grow'];
 const SPRING = { y: [26, 1], yaw: [15, 0.9], pitch: [17, 0.75], roll: [15, 0.7], tilt: [16, 0.95], wings: [14, 0.6], board: [18, 0.8], head: [16, 0.72], ra: [21, 0.68], la: [21, 0.68], re: [17, 0.58], le: [17, 0.58], rl: [26, 0.85], ll: [26, 0.85], rk: [26, 0.85], lk: [26, 0.85] };
 const wrap = (a) => a - Math.round(a / (PI * 2)) * PI * 2;
 
-export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics, yaw = 0.45, still = false, shadow, onArrive, onCarry, onRelease, onSound, onMove }) {
+export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics, crown, throne, yaw = 0.45, still = false, shadow, onArrive, onCarry, onRelease, onSound, onMove }) {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
   if (!gl) return null;
   const program = gl.createProgram();
@@ -136,7 +144,7 @@ export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics
   }
   gl.linkProgram(program);
   gl.useProgram(program);
-  const [data, ranges] = meshOf({ slim, plain, feathers, ball, cosmetics });
+  const [data, ranges] = meshOf({ slim, plain, feathers, ball, cosmetics, crown, throne });
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
   [['p', 3, 0], ['t', 2, 12], ['n', 3, 20]].forEach(([name, size, offset]) => {
@@ -194,7 +202,7 @@ export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics
     if (mobs.naturalWidth) mobArt = upload(mobs, gl.NEAREST, gl.NEAREST);
     begin();
   };
-  if (cosmetics && !still) mobs.src = '/game/mobs.png';
+  if (cosmetics && !still) mobs.src = '/images/hero/mobs.png';
   image.src = src;
 
   const now = structuredClone(REST);
@@ -211,7 +219,7 @@ export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics
   if (cosmetics && !still) {
     const tnt = new Image();
     tnt.onload = () => { if (!dead) tntArt = upload(tnt, gl.LINEAR, gl.LINEAR); };
-    tnt.src = '/game/tnt.webp';
+    tnt.src = '/images/hero/tnt.webp';
   }
   let mate = null; // العربية أو البوابة اللي معه
   let fired = 0; // كم مؤثر طلع من الحركة الحالية
@@ -396,6 +404,16 @@ export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics
     if (kind !== 'portal') paint(mul(move(mate.x - now.x, 0.12 - now.h, mate.z), mul(rotY(mate.yaw), size(g * 11, 0.02, g * long * 0.85))), from, count);
   }
 
+  // كمشة حبوب بإيده
+  const GRAIN = [[0, 0, 0], [1.3, 0.4, 0.5], [-1.2, 0.2, 0.7], [0.4, 0.9, -0.9], [-0.6, -0.8, 1.2]];
+  function paintGrain(palm, paint) {
+    const [, from, count] = ranges.find(([name]) => name === 'cube');
+    GRAIN.forEach(([x, y, z], i) => {
+      gl.uniform4f(uU, ...(i % 2 ? [0.95, 0.83, 0.52] : [0.9, 0.73, 0.36]), 1);
+      paint(mul(palm, mul(move(x, y, z), size(1.3, 1.3, 1.3))), from, count);
+    });
+  }
+
   // الكيب بينتفخ مع السرعة، وكل قطعة بتلحق اللي فوقها متأخرة شوي
   function drape(dt) {
     beat += dt * (2 + now.wings * 8);
@@ -477,10 +495,17 @@ export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics
           paint(m, from + (i * count) / FOLDS, count / FOLDS);
           m = mul(m, move(0, -2, 0));
         }
+      } else if (name.startsWith('throne')) {
+        gl.uniform4f(uU, ...THRONE.find(([part]) => part === name)[2]);
+        paint(move(0, 0, 0), from, count);
+      } else if (name === 'crown' || name === 'ruby') {
+        gl.uniform4f(uU, ...(name === 'crown' ? [...GOLD, 1] : [...RUBY, 2]));
+        const [x, y, z] = now.head;
+        paint(mul(waist, mul(move(0, 24, 0), mul(rotZ(-z), mul(rotY(y), mul(rotX(x), move(0, 7.2, 0)))))), from, count);
       } else if (name === 'halo') {
         gl.uniform4f(uU, ...HALO, 2);
         const [x, y, z] = now.head;
-        paint(mul(waist, mul(move(0, 24, 0), mul(rotZ(-z), mul(rotY(y), mul(rotX(x), mul(move(0, 10.8 + sin(clock * 2.2) * 0.35, 0), rotY(clock * 0.7))))))), from, count);
+        paint(mul(waist, mul(move(0, 24, 0), mul(rotZ(-z), mul(rotY(y), mul(rotX(x), mul(move(0, (crown ? 14.4 : 10.8) + sin(clock * 2.2) * 0.35, 0), rotY(clock * 0.7))))))), from, count);
       } else if (name === 'board' || name === 'neon') {
         if (now.board < 0.05) continue;
         gl.uniform4f(uU, ...(name === 'neon' ? [...NEON, 2] : [0.13, 0.15, 0.18, 1]));
@@ -505,8 +530,14 @@ export function createHero(canvas, { src, slim, plain, feathers, ball, cosmetics
         const m = mul(name === 'rl' || name === 'll' ? root : waist, mul(move(px, py, pz), mul(rotZ(-z), mul(rotY(y), rotX(x)))));
         paint(m, from, count);
         // مكان إيده بالمشهد، عشان الأغراض تلحقها
-        if (name === 'ra' && loaded) {
-          const hand = mul(camera, mul(m, move(-1.5, -4 - 6 * Math.cos(now.re), -6 * sin(now.re) + 1)));
+        const [from0, to0, arm] = extra().grain ?? [];
+        const t = act ? (clock - act[1]) * pace() : 0;
+        const grain = name === arm && t > from0 && t < to0 + 0.1;
+        if ((name === 'ra' && loaded) || grain) {
+          const [elbow, side] = name === 'ra' ? [now.re, -1] : [now.le, 1];
+          const palm = mul(m, move(side * 1.5, -4 - 6 * Math.cos(elbow), -6 * sin(elbow) + 1));
+          if (grain && t < to0) paintGrain(mul(palm, move(0, -1, 1)), paint);
+          const hand = mul(camera, palm);
           onCarry?.((hand[12] / hand[15]) * (W / 2) + now.x, (hand[13] / hand[15]) * (H / 2) + H / 2 - FLOOR + now.h, now.grow);
         }
       }
