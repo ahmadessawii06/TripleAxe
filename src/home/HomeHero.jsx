@@ -1,8 +1,8 @@
 import { useEffect, useEffectEvent, useState } from 'react';
-import { Hero } from './Hero';
-import { Typed } from './Typed';
+import { Hero } from '../hero/Hero';
+import { Typed } from '../shared/Typed';
 import { ahmadSays } from './greetings';
-import './homeHero.css';
+import './home-hero.css';
 
 const BREAK = 30 * 60 * 1000; // ترك اللعبة مفتوحة وغاب؟ بسلّم عليه من جديد
 const PAUSE = 1000;
@@ -11,13 +11,18 @@ const STAY = 6500;
 let met; // اللاعب اللي أحمد سلّم عليه من وقت ما انفتحت اللعبة
 
 // أحمد بدخل على كبسة اللعب، بسلّم وبحكي كلمة. كبسة عليه: كلمة ثانية
-export function HomeHero({ player, progress, players, dragon, gift }) {
+export function HomeHero({ coo, player, progress, players, dragon, gift }) {
   const who = player ?? 'guest';
   const [act, setAct] = useState(() => ({ play: met === who ? undefined : 'enter', cue: 0 }));
+  const [heard, setHeard] = useState(coo); // هديل الحمامة: بسكّر ذانه
   const [talk, setTalk] = useState(null); // { lines, at, said }
   const calm = document.documentElement.dataset.motion === 'less';
 
   const move = (play) => setAct(({ cue }) => ({ play, cue: cue + 1 }));
+  if (coo !== heard) {
+    setHeard(coo);
+    if (coo) move(`ears-${coo.side}`);
+  }
   const speak = (hello) => setTalk({ lines: ahmadSays({ player, progress, players, dragon, gift }, hello), at: 0, said: false, id: Date.now() });
   const greet = () => {
     if (talk || met === who) return;
@@ -47,6 +52,7 @@ export function HomeHero({ player, progress, players, dragon, gift }) {
     return () => document.removeEventListener('visibilitychange', onSee);
   }, []);
 
+
   const next = () => {
     if (talk.at === talk.lines.length - 1) return setTalk(null);
     move('say');
@@ -70,7 +76,7 @@ export function HomeHero({ player, progress, players, dragon, gift }) {
           <Typed text={talk.lines[talk.at]} all={talk.said || calm} onDone={finish} />
         </div>
       )}
-      <Hero play={act.play} cue={act.cue} onArrive={greet} onTap={() => speak(false)} />
+      <Hero crown={players.some((p) => p.id === 'ahmad' && p.crown)} play={act.play} cue={act.cue} onArrive={greet} onTap={() => speak(false)} />
     </div>
   );
 }

@@ -1,0 +1,7 @@
+/* أحمد واقف على كبسة اللعب، وكلامه فوق راسه */
+.home-hero { --tall: min(22cqh, 190px); position: absolute; z-index: 21; inset: auto 0 calc(90px + env(safe-area-inset-bottom)); height: var(--tall); pointer-events: none; }
+.home-hero > * { pointer-events: auto; }
+.home-hero .hero { position: absolute; right: 76px; bottom: 0; height: 100%; }
+.home-hero .bubble { position: absolute; right: 12px; bottom: calc(100% + 10px); width: max-content; max-width: min(calc(100% - 112px), 280px); margin: 0; padding: 10px 15px 11px; border-radius: 20px; transform-origin: 65% 100%; }
+.home-hero .bubble::after { right: calc(64px + var(--tall) * .25 - 10px); }
+.home-hero .bubble h2 { position: relative; font-size: 19px; line-height: 1.4; }
