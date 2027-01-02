@@ -104,3 +104,5 @@
   .dare-hall > .btn { min-height: 56px; font-size: 20px; }
   .dare-board { gap: 10px; }
 }
+/* العنوان طويل، وما لازم يوصل لعدّاد الزمرد */
+.dare .topbar h1 { font-size: 20px; }
