@@ -1,0 +1,18 @@
+.scene-back { position: absolute; inset: 0; overflow: hidden; }
+.scene-back > * { position: absolute; }
+/* الفأس من شاشة اللمس بلف وبطير علينا */
+.scene-spin { top: 50%; left: 50%; width: min(40cqw, 190px); margin: calc(min(40cqw, 190px) * -.72) 0 0 calc(min(40cqw, 190px) * -.5); opacity: 0; animation: scene-spin .6s cubic-bezier(.6, 0, .9, .6); }
+
+.scene-ember { inset: 0; background: radial-gradient(circle at 50% 40%, #ff8a2b80, #0000 52%); animation: scene-show .15s 1.72s backwards, scene-glow 1.3s 2s ease-in-out infinite alternate; }
+.scene-axe { top: calc(50% - min(113cqw, 62cqh) - 20px); left: 50%; width: min(112cqw, 62cqh); translate: -50% 12%; filter: drop-shadow(0 16px 0 #0007) brightness(.72); transform-origin: 50% 100%; animation: scene-drop .3s 1.42s backwards cubic-bezier(.7, 0, 1, .6); }
+.scene-sparks { top: 44%; left: 50%; }
+.scene-sparks i { position: absolute; width: var(--s); height: var(--s); background: #ffcf5c; box-shadow: 0 0 10px #ff8a1f; opacity: 0; animation: scene-spark .95s cubic-bezier(.1, .7, .4, 1); }
+
+.boot-team, .boot-studio { z-index: 1; }
+.boot-studio { position: relative; }
+
+@keyframes scene-spin { from { opacity: 1; transform: none; } 80% { opacity: 1; } to { opacity: 0; transform: rotate(900deg) scale(5); } }
+@keyframes scene-show { from { opacity: 0; } }
+@keyframes scene-glow { to { opacity: .6; } }
+@keyframes scene-drop { from { transform: translateY(-105cqh) rotate(-38deg) scale(1.5); } }
+@keyframes scene-spark { from { opacity: 1; transform: none; } 60% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(200deg); } }

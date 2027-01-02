@@ -53,6 +53,8 @@ const SCALE = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760];
 
 const effects = {
   button: () => { knock(0.5, 700); tone(330, { dur: 0.08, type: 'triangle', vol: 0.2, to: 440 }); },
+  // كسر بلوك بشاشة التحميل: كل مرة نبرة
+  crumble: (n = 0) => { knock(0.6, 380 + ((n * 137) % 420)); knock(0.35, 1300 + ((n * 211) % 700)); },
   // كل حرف بطلع أعلى من اللي قبله، فالكلمة بتصير لحن
   letter: (index = 0) => { knock(0.4, 1500); tone(SCALE[Math.min(index, SCALE.length - 1)], { dur: 0.16, type: 'triangle', vol: 0.3 }); },
   remove: () => { knock(0.4, 500); tone(420, { dur: 0.12, type: 'triangle', vol: 0.22, to: 240 }); },
@@ -83,7 +85,8 @@ const effects = {
 };
 
 export function sfx(name, arg) {
-  if (!enabled) return;
+  // قبل أول لمسة المتصفح بجمّع الأصوات، وبطلّعهم كلهم مرة وحدة
+  if (!enabled || navigator.userActivation?.hasBeenActive === false) return;
   try {
     effects[name](arg);
   } catch {

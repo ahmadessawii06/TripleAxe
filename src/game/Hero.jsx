@@ -6,8 +6,8 @@ import { playSound, sfx } from './sfx';
 // الشخصية الحية (أحمد إذا ما حددنا). loop: حالته الدايمة (idle / happy / walk). play: حركة أو أكثر ورا بعض، وبتنعاد كل ما يتغير cue
 // onArrive: بتنده لما يوصل مكانه بعد حركة دخول (اسمها بخلص بـ-in)
 // onCarry / onRelease: وين إيده وهو ماسك أغراض السؤال، ومتى رماها
-// yaw: لوين مطلّع. لو كبست عليه بيرد عليك بحركة
-export function Hero({ id = 'ahmad', loop = 'idle', play, cue, yaw = -0.45, className = '', tappable = true, onArrive, onCarry, onRelease }) {
+// yaw: لوين مطلّع. لو كبست عليه بيرد عليك بحركة وبننده onTap
+export function Hero({ id = 'ahmad', loop = 'idle', play, cue, yaw = -0.45, className = '', tappable = true, onTap, onArrive, onCarry, onRelease }) {
   const box = useRef(null);
   const hero = useRef(null);
   const calls = useRef({});
@@ -46,6 +46,7 @@ export function Hero({ id = 'ahmad', loop = 'idle', play, cue, yaw = -0.45, clas
   const tap = () => {
     sfx('letter', 4);
     hero.current?.poke();
+    onTap?.();
   };
   return tappable
     ? <button ref={box} type="button" className={`hero ${className}`} aria-label={nameOfHero(id)} onClick={tap} />

@@ -8,7 +8,7 @@ import { tracer } from './jeers';
 import { sfx } from './sfx';
 
 // التنين انتقل من آخر مرة فتح فيها اللاعب اللعبة
-export function DragonNews({ player, dragon, stars, players, onClose }) {
+export function DragonNews({ player, dragon, stars, players, onSeen, onClose }) {
   const [closed, setClosed] = useState(() => seenDragon(player));
   if (!dragon || (!onClose && dragon.at === closed)) return null;
   const { holder, from } = dragon;
@@ -27,6 +27,7 @@ export function DragonNews({ player, dragon, stars, players, onClose }) {
     if (onClose) return onClose(); // تجربة، ما بتنحفظ
     sawDragon(player, dragon.at);
     setClosed(dragon.at);
+    onSeen?.();
     return undefined;
   };
   if (holder === player) return <BossWin id={DRAGON} text={text} button="أنا الملك" ask onDone={close} />;

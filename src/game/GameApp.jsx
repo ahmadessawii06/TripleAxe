@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { HomePage } from './HomePage';
 import { MapPage } from './MapPage';
 import { AlbumPage } from './AlbumPage';
+import { BoxMobsPage, BoxesPage } from './BoxesPage';
 import { SECRET_GEMS, gemsOf, ownerKey } from './album';
 import { LevelPage } from './LevelPage';
 import { RankPage } from './RankPage';
@@ -155,7 +156,11 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
   } else if (route === 'map' || wanted) {
     page = <MapPage player={player} progress={progress} dev={dev} hop={hop} go={go} onSecret={findSecret} onArrive={(n) => { setHop(null); show(`level-${n}`); }} />;
   } else if (route === 'album') {
-    page = <AlbumPage player={player} epoch={epoch} progress={progress} dev={dev} onOpenChest={openChest} onShow={(id) => update({ show: id })} onLevel={(n) => go(`level-${n}`)} onBack={() => go(hub)} />;
+    page = <AlbumPage player={player} epoch={epoch} progress={progress} dev={dev} onOpenChest={openChest} onShow={(id) => update({ show: id })} onLevel={(n) => go(`level-${n}`)} onBoxes={() => go('boxes')} onBack={() => go(hub)} />;
+  } else if (route === 'boxes') {
+    page = <BoxesPage gems={progress.gems} go={go} onBack={() => go('album')} />;
+  } else if (/^boxes-[nge]$/.test(route)) {
+    page = <BoxMobsPage kind={route.at(-1)} player={player} epoch={epoch} progress={progress} onBack={() => go('boxes')} />;
   } else if (route === 'lab' && dev) {
     page = <Suspense fallback={null}><LabPage progress={progress} onBack={() => go('home')} /></Suspense>;
   } else if (route === 'admin' && canUseDev(player)) {

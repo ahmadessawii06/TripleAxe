@@ -1,0 +1,77 @@
+/* شاشة البداية: اسم الفريق، وبعده التحميل فوق صورة الصفحة الرئيسية */
+.boot { position: fixed; inset: 0; z-index: 100; background: #bcd3e2; }
+.boot-at-gate { background: #0a1826; }
+.boot-at-splash { background: #120c10; }
+.boot-at-leave { opacity: 0; transition: opacity .45s; pointer-events: none; }
+.boot-at-leave .boot-load { translate: 0 150%; transition: translate .4s cubic-bezier(.5, 0, 1, .6); }
+
+/* الفريق */
+.boot-at-gate .app, .boot-at-splash .app { background: none; }
+.app > .boot-gate { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 26px; width: 100%; color: #fff; font-size: 27px; font-weight: 800; }
+.app > .boot-gate:active { scale: 1; }
+.boot-gate:focus-visible { outline: 0; }
+.boot-gate img { width: min(40cqw, 190px); filter: drop-shadow(0 0 26px #5fb4ff66); animation: boot-float 1.8s ease-in-out infinite alternate; }
+.boot-gate span { animation: boot-pulse .9s ease-in-out infinite alternate; }
+.app > .boot-splash { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; width: 100%; background: radial-gradient(circle at 50% 42%, #5a3a2a, #120c10 70%); color: #fff; animation: boot-shake 1.3s linear, boot-bang .7s 1.72s var(--out), boot-quake .8s 2.5s linear, boot-quake .6s 3.3s linear; }
+.boot-team { display: flex; direction: ltr; gap: min(4.5cqw, 22px); }
+.boot-team > span { position: relative; display: grid; justify-items: center; width: min(25cqw, 128px); animation: boot-slam .42s calc(.2s + var(--i) * .32s) backwards cubic-bezier(.6, 0, .9, .5); }
+.boot-letter { position: relative; width: 100%; height: auto; filter: drop-shadow(0 10px 0 #0005); }
+.boot-face { width: 46%; aspect-ratio: 1; margin-bottom: 11px; background: var(--skin) calc(100% * 40 / 56) calc(100% * 8 / 56) / 800% 800%, var(--skin) calc(100% * 8 / 56) calc(100% * 8 / 56) / 800% 800%; image-rendering: pixelated; animation: boot-peek .45s calc(1.45s + var(--i) * .1s) backwards cubic-bezier(.3, 1.7, .6, 1); }
+.boot-face { box-shadow: 0 5px 0 #0006; }
+/* شظايا من لون الحرف لما ينزل */
+.boot-chips { position: absolute; bottom: 42px; left: 50%; }
+.boot-chips i { position: absolute; width: var(--s); height: var(--s); background: var(--color); opacity: 0; animation: boot-chip .6s calc(.6s + var(--i) * .32s) linear; }
+.boot-plain { background: var(--skin) calc(100% * 8 / 56) calc(100% * 8 / 56) / 800% 800%; }
+.boot-team b { margin-top: 16px; font-size: 19px; font-weight: 800; animation: fade .3s 1.72s backwards; }
+/* كل كلمة بوقتها: Triple عند 1.98، والـ A مع ضربتها 2.5، وStudio عند 2.85 */
+.boot-studio { display: flex; align-items: center; gap: .24em; height: 2em; margin-top: 18px; font-size: min(9.8cqw, 48px); font-weight: 800; line-height: 1; text-shadow: 0 4px 0 #0007; }
+.boot-studio span { animation: boot-name .35s 1.98s backwards var(--out); }
+.boot-studio span:last-child { animation-delay: 2.85s; }
+.boot-studio .boot-big { color: var(--sun); font-size: 2em; text-shadow: 0 5px 0 #7a4a00, 0 0 34px #ffb020; animation: boot-huge .3s 2.3s backwards cubic-bezier(.7, 0, 1, .6), boot-hold 1.1s 2.6s ease-out; }
+/* توقيع المطوّر: الحمامة بتطير وبتنزل تحت الـ A عند 3.3، مع صوتها (public/sfx/dove.mp3) */
+.boot-dove { position: relative; z-index: 1; display: grid; justify-items: center; margin: -6px 0 -112px; }
+.boot-dove em { font-size: 19px; font-style: normal; font-weight: 800; text-shadow: 0 2px 0 #0007; animation: fade .25s 3.4s backwards; }
+/* dove.webp فيها 11 لقطة: 0-2 طيران، 3 واقفة، 4-5 بتهدل، 6 مغمضة، 7-8 بتلف يمين، 9-10 بتلف يسار */
+.dove { width: min(44cqw, 25cqh, 210px); aspect-ratio: 1; margin-bottom: -6%; background: url(/game/dove.webp) 30% 0 / 1100% 100%; filter: drop-shadow(0 6px 0 #0006); transform-origin: 50% 92%; animation: dove-land .6s 2.72s backwards cubic-bezier(.35, 0, .8, .7), dove-frames 6.5s 2.72s step-end, dove-walk 6.5s 2.72s linear, dove-coo .75s 3.36s ease-in-out, dove-coo .7s 6.7s ease-in-out; }
+.boot-splash small { position: absolute; bottom: calc(26px + env(safe-area-inset-bottom)); font-size: 18px; font-weight: 700; line-height: 1.5; text-align: center; text-shadow: 0 2px 0 #0007; animation: fade .6s 4.2s backwards; }
+@media (max-height: 700px) {
+  .boot-dove { margin-bottom: -84px; }
+  .dove { width: 20cqh; }
+  .boot-splash small { bottom: calc(16px + env(safe-area-inset-bottom)); font-size: min(3.9cqw, 16px); }
+  .boot-splash small br { display: none; }
+}
+
+/* التحميل */
+.boot-top { height: calc(62px + env(safe-area-inset-top)); flex: none; }
+.boot .home h1 { animation: boot-title .7s var(--out); }
+.boot-load { position: absolute; inset: auto 20px calc(34px + env(safe-area-inset-bottom)); display: grid; gap: 12px; color: #fff; text-align: center; animation: lift .5s var(--out); }
+.boot-load { align-content: end; justify-items: stretch; }
+.boot-load p { justify-self: center; padding: 6px 16px 8px; border-radius: 12px; background: #0c2033d9; font-size: 18px; font-weight: 700; line-height: 1.4; text-shadow: 0 2px 0 var(--ink), 0 0 10px #16324acc; text-wrap: balance; }
+.boot-tip { animation: fade .35s; }
+.boot-load .btn { color: var(--ink); }
+.boot-bar { position: relative; height: 44px; overflow: hidden; border: 5px solid var(--ink); border-radius: 14px; background: #0c2033; box-shadow: 0 5px 0 #0a1a29, inset 0 4px 0 #0006; }
+.boot-bar i { position: absolute; inset: 0 0 0 auto; background: linear-gradient(#c6ff8a 0 22%, #6fd93a 22% 74%, #3f9a1c 74%); transition: width .09s linear; }
+/* خطوط فوق التعبئة: شريط خبرة من 12 خانة */
+.boot-bar::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #0000 0 calc(100% / 12 - 3px), #0c203399 calc(100% / 12 - 3px) calc(100% / 12)); }
+.boot-bar b { position: absolute; z-index: 1; inset: 0; font-size: 19px; font-weight: 800; line-height: 33px; text-shadow: 0 2px 0 var(--ink), 0 0 5px var(--ink); }
+.boot-full i { background: linear-gradient(#fff0b0 0 22%, #ffc531 22% 74%, #d08f1c 74%); }
+
+@keyframes boot-slam { from { transform: translateY(-75cqh) rotate(-8deg); } 99% { transform: none; } }
+@keyframes boot-shake { 46% { translate: 0; } 48% { translate: -3px 13px; } 51% { translate: 4px -6px; } 55% { translate: 0; } 71% { translate: 0; } 73% { translate: 3px 14px; } 76% { translate: -4px -6px; } 80% { translate: 0; } 95% { translate: 0; } 97% { translate: -3px 16px; } }
+@keyframes boot-chip { from { opacity: 1; transform: none; } 45% { opacity: 1; transform: translate(calc(var(--x) * .7), var(--h)); } to { opacity: 0; transform: translate(var(--x), 26px) rotate(180deg); } }
+@keyframes boot-bang { 0% { scale: 1.16; filter: brightness(3.2); } 12% { translate: -9px 12px; } 24% { translate: 9px -9px; } 38% { translate: -6px 6px; filter: brightness(1.3); } 54% { translate: 4px -3px; } 72% { translate: -2px 1px; } }
+@keyframes boot-float { to { translate: 0 -10px; } }
+@keyframes boot-peek { from { transform: translateY(110%) scale(.6); opacity: 0; } }
+@keyframes boot-name { from { transform: scale(1.7); opacity: 0; } }
+@keyframes dove-land { from { transform: translate(46cqw, -62cqh) scale(1.5); opacity: 0; } 15% { opacity: 1; } 92% { transform: translate(0, 0); } 96% { transform: scale(1.15, .8); } }
+@keyframes dove-frames { 0.00% { background-position-x: 0%; } 1.08% { background-position-x: 10%; } 2.15% { background-position-x: 20%; } 3.23% { background-position-x: 10%; } 4.31% { background-position-x: 0%; } 5.38% { background-position-x: 10%; } 6.46% { background-position-x: 20%; } 7.54% { background-position-x: 10%; } 8.46% { background-position-x: 0%; } 9.23% { background-position-x: 30%; } 10.46% { background-position-x: 40%; } 12.00% { background-position-x: 50%; } 18.92% { background-position-x: 40%; } 21.23% { background-position-x: 30%; } 25.08% { background-position-x: 70%; } 26.62% { background-position-x: 80%; } 36.62% { background-position-x: 70%; } 38.15% { background-position-x: 30%; } 39.69% { background-position-x: 90%; } 41.23% { background-position-x: 100%; } 52.00% { background-position-x: 90%; } 54.31% { background-position-x: 30%; } 61.23% { background-position-x: 40%; } 62.77% { background-position-x: 50%; } 68.92% { background-position-x: 40%; } 71.23% { background-position-x: 30%; } 74.31% { background-position-x: 70%; } 75.54% { background-position-x: 80%; } 81.23% { background-position-x: 70%; } 82.15% { background-position-x: 30%; } 83.08% { background-position-x: 90%; } 84.31% { background-position-x: 100%; } 89.69% { background-position-x: 90%; } 90.77% { background-position-x: 30%; } 93.54% { background-position-x: 60%; } 95.38% { background-position-x: 30%; } }
+@keyframes dove-walk { 25.85% { translate: 0px; rotate: 0deg; } 27.69% { translate: 9px; rotate: 5deg; } 29.85% { translate: 18px; rotate: -4deg; } 32.00% { translate: 27px; rotate: 5deg; } 34.31% { translate: 34px; rotate: 0deg; } 39.69% { translate: 34px; rotate: 0deg; } 41.54% { translate: 20px; rotate: -5deg; } 43.38% { translate: 6px; rotate: 4deg; } 45.23% { translate: -8px; rotate: -5deg; } 47.08% { translate: -22px; rotate: 4deg; } 49.23% { translate: -34px; rotate: 0deg; } 52.77% { translate: -34px; rotate: 0deg; } 55.08% { translate: -20px; rotate: 5deg; } 56.92% { translate: -9px; rotate: -4deg; } 58.92% { translate: 0px; rotate: 0deg; } }
+@keyframes dove-coo { 30% { transform: scale(1.12, 1.06); } 75% { transform: scale(1.1, 1.05); } }
+@keyframes boot-huge { from { transform: scale(9); opacity: 0; } 60% { opacity: 1; } }
+@keyframes boot-hold { from { scale: 1.3; } }
+@keyframes boot-quake { 0% { filter: brightness(1.9); } 10% { translate: -7px 9px; } 22% { translate: 7px -7px; } 36% { translate: -5px 5px; filter: none; } 52% { translate: 4px -3px; } 70% { translate: -2px 2px; } }
+@keyframes boot-title { from { transform: translateY(-30px) scale(.8); opacity: 0; } }
+@keyframes boot-pulse { to { scale: 1.06; } }
+
+[data-motion='less'] .boot * { animation: none; }
+

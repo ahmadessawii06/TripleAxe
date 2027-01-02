@@ -5,7 +5,7 @@ import { ChestOpening } from './ChestOpening';
 import { Crate } from './Crate';
 import { IcePane } from './IcePane';
 import { Icon } from './Icon';
-import { CARDS, CHESTS, CHEST_EVERY, DRAGON, DRAGON_CARD, ENDER_EVERY, ICE, ICE_COST, RARITIES, TOP, albumOf, cardOf, chestsText, countOf, levelGems, nearestShulker, nextCopies, ownerKey, starsText, waitingChests, xpOf } from './album';
+import { CARDS, CHESTS, CHEST_EVERY, DRAGON, DRAGON_CARD, ICE, ICE_COST, RARITIES, TOP, albumOf, cardOf, chestsText, countOf, levelGems, nearestShulker, nextCopies, ownerKey, starsText, waitingChests, xpOf } from './album';
 import { nameOfHero } from './heroes';
 import { nameOf } from './levels';
 import { playSound, sfx, voiceOf } from './sfx';
@@ -21,7 +21,6 @@ function demoOf(real) {
   return { ...real, levels, copies };
 }
 const KINDS = Object.entries(CHESTS);
-const sure = (n) => (n === 100 ? 'أكيد' : `${n}%`);
 
 function dragonText(holder, player) {
   if (!holder) return 'لصاحب أكثر قلوب';
@@ -52,32 +51,7 @@ function CardSheet({ id, album, holder, player, showing, onShow, onClose }) {
   );
 }
 
-function OddsSheet({ onClose }) {
-  return (
-    <div className="sheet-back" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <section className="sheet odds" role="dialog" aria-modal="true" aria-labelledby="odds-title">
-        <h2 id="odds-title">شو جوا الصندوق؟</h2>
-        <table>
-          <thead><tr><td />{KINDS.map(([kind]) => <th key={kind}><Crate kind={kind} unit={2.6} /></th>)}</tr></thead>
-          <tbody>
-            <tr><th>كروت</th>{KINDS.map(([kind, c]) => <td key={kind}>{c.cards}</td>)}</tr>
-            {['common', 'rare', 'legend'].map((r) => <tr key={r}><th>{RARITIES[r].name}</th>{KINDS.map(([kind, c]) => <td key={kind}>{c.odds[r]}%</td>)}</tr>)}
-            <tr><th>قطعة ثلج</th>{KINDS.map(([kind, c]) => <td key={kind}>{sure(c.shard)}</td>)}</tr>
-            <tr><th>جليدي</th>{KINDS.map(([kind, c]) => <td key={kind}>{c.ice}%</td>)}</tr>
-          </tbody>
-        </table>
-        <ul>
-          <li><b>صندوق الخشب</b> كل {CHEST_EVERY} مراحل</li>
-          <li><b>الشولكر</b> إذا جبتهم كلهم بـ3 قلوب</li>
-          <li><b>الإندر تشست</b> كل {ENDER_EVERY} مراحل</li>
-        </ul>
-        <button className="btn" onClick={onClose}>فهمت</button>
-      </section>
-    </div>
-  );
-}
-
-export function AlbumPage({ player, epoch, progress, dev, onOpenChest, onShow, onLevel, onBack }) {
+export function AlbumPage({ player, epoch, progress, dev, onOpenChest, onShow, onLevel, onBoxes, onBack }) {
   const owner = ownerKey(player, epoch);
   const { dragon } = usePlayers(player);
   const real = albumOf(owner, progress);
@@ -87,7 +61,6 @@ export function AlbumPage({ player, epoch, progress, dev, onOpenChest, onShow, o
   const left = CHEST_EVERY - ((progress.level - 1) % CHEST_EVERY);
   const [open, setOpen] = useState(null);
   const voice = useRef(null);
-  const [odds, setOdds] = useState(false);
   const [opening, setOpening] = useState(null);
 
   const holder = dragon?.holder;
@@ -103,7 +76,6 @@ export function AlbumPage({ player, epoch, progress, dev, onOpenChest, onShow, o
     sfx('button');
     voice.current?.();
     setOpen(null);
-    setOdds(false);
   };
 
   return (
@@ -130,7 +102,7 @@ export function AlbumPage({ player, epoch, progress, dev, onOpenChest, onShow, o
               </div>
             </>
           )}
-          <button className="chest-odds" aria-label="شو جوا الصندوق؟" onClick={() => { sfx('button'); setOdds(true); }}><Icon name="question" size={18} /></button>
+          <button className="chest-odds" aria-label="شو جوا الصندوق؟" onClick={onBoxes}><Icon name="question" size={18} /></button>
         </section>
 
         <h2 className="album-title"><span>{RARITIES.ice.plural}</span><small>3 كروت بس باللعبة</small></h2>
@@ -159,7 +131,6 @@ export function AlbumPage({ player, epoch, progress, dev, onOpenChest, onShow, o
         {have === CARDS.length && <p className="album-done">جمّعتهم كلهم! ضايل المستويات والجليديين</p>}
       </div>
       {open && <CardSheet id={open} album={album} holder={holder} player={player} showing={progress.show === open} onShow={(id) => { sfx('good'); onShow(id); }} onClose={close} />}
-      {odds && <OddsSheet onClose={close} />}
       {opening && <ChestOpening owner={owner} progress={progress} chest={opening} onOpened={dev ? () => {} : onOpenChest} onClose={() => setOpening(null)} />}
     </main>
   );

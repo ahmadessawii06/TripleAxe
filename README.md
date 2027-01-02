@@ -166,3 +166,5 @@ npm run players
 <p align="center">
   <img src="docs/team.webp" alt="أكرم وأحمد وعامر قدام الفأس الثلاثي: ثلاث أسماء، وفأس وحدة. مشروع معجبين مش رسمي، وما إله علاقة بـMojang ولا Microsoft. ماينكرافت وصوره وأصواته ملك لأصحابها." width="100%">
 </p>
+
+<p align="center" dir="rtl"><sub>صوت الحمامة: تسجيل <a href="https://commons.wikimedia.org/wiki/File:Columba_livia_-_Rock_Dove_XC541143.mp3">Marie-Lan Taÿ Pamart</a> مع تعديل، برخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar">CC BY-SA 4.0</a>.</sub></p>

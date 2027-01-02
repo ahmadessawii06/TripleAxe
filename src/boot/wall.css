@@ -1,0 +1,14 @@
+.wall { position: absolute; isolation: isolate; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); align-content: start; overflow: hidden; animation: fade .3s; }
+.wall-block { position: relative; aspect-ratio: 1; }
+.wall-block > i { position: absolute; inset: 0; background: linear-gradient(#fff3, #0000 9%, #0000 86%, #0006), var(--skin) 0 0 / 100% 100%; image-rendering: pixelated; box-shadow: inset -2px 0 0 #0003, inset 2px 0 0 #ffffff14; }
+.wall-grass > i { border-top: 15px solid #5fb53a; }
+/* تشققات قبل ما ينكسر */
+.wall-crack > i::after { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M7 7h2v2H7zM6 5h1v2H6zM5 3h1v2H5zM4 1h1v2H4zM9 6h2v1H9zM11 5h2v1h-2zM13 3h1v2h-1zM8 9h1v3H8zM9 12h1v2H9zM6 9h1v1H6zM4 10h2v1H4zM2 11h2v1H2zM10 9h2v1h-2zM12 10h2v1h-2z' fill='%23000' fill-opacity='.72'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
+.wall-crack > i { animation: wall-hit .12s linear infinite alternate; }
+.wall-gone { z-index: 1; }
+.wall-gone > i { opacity: 0; transform: scale(.3); transition: transform .16s, opacity .16s; }
+.wall-block > b { position: absolute; top: 40%; left: 40%; width: 20%; aspect-ratio: 1; background: var(--skin) 30% 30% / 500% 500%; image-rendering: pixelated; opacity: 0; }
+.wall-gone > b { animation: wall-chip .6s linear; }
+
+@keyframes wall-hit { to { translate: 1.5px -1px; } }
+@keyframes wall-chip { from { opacity: 1; transform: none; } 35% { opacity: 1; transform: translate(calc(var(--x) * .6), var(--y)); } to { opacity: 0; transform: translate(var(--x), 90px) rotate(160deg); } }
