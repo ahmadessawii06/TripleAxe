@@ -1,5 +1,6 @@
 import { CARDS, DRAGON, albumOf, chestsAt, isEarned, ownerKey, showOf, withAlbum } from '../src/album/album.js';
 import { CROWN_TIME, PRIZE_GEMS, ROUNDS, dayIn } from '../src/daily/rules.js';
+import { CODE_DAYS, giveCode } from './codes.js';
 import { PLAYERS, START, database } from './db.js';
 import { cookie, cookieOf, forgetDevices, knownDevice, rememberDevice } from './devices.js';
 import { fingerprint, lock, newRun, newToken, opens } from './secrets.js';
@@ -7,6 +8,7 @@ import { fingerprint, lock, newRun, newToken, opens } from './secrets.js';
 // سيرفر اللعبة: دخول بالرقم السري، حفظ التقدم، والترتيب
 // GET بترجع اللاعبين، وPOST بتنفذ الطلب المكتوب بـ do
 
+const ADMIN = 'ahmad';
 const COOKIE = 'tripleaxe';
 const YEAR = 365 * 24 * 60 * 60;
 const FREE_TRIES = 5; // بعدها كل غلطة بتقفل الدخول ضعف المرة اللي قبلها، لحد ساعة
@@ -206,6 +208,20 @@ const DO = {
     });
     if (over === true) await players.updateOne(mine, { $set: { 'daily.over': true } });
     return reply({ me, state: stateOf(await players.findOne({ _id: me })) });
+  },
+
+  // لوحة اللاعبين، لأحمد بس. الرقم السري نفسه ما بنعرفه، عنا بصمته
+  async accounts({ players, me }) {
+    if (me !== ADMIN) return fail('bad', 403);
+    const now = new Date();
+    const all = await players.find({}, { projection: { pin: 1, level: 1, stars: 1, lockedUntil: 1, codeExpires: 1, 'code.hash': 1 } }).toArray();
+    return reply({ accounts: all.map((p) => ({ id: p._id, ready: Boolean(p.pin), level: p.level, stars: total(p.stars), locked: p.lockedUntil > now, waiting: Boolean(p.code) && p.codeExpires > now })) });
+  },
+
+  // حدا نسي رقمه: كود جديد بيعطيه أحمد إياه. كود أحمد نفسه بس من npm run players
+  async newCode({ db, me, body: { who } }) {
+    if (me !== ADMIN || who === ADMIN || !PLAYERS.includes(who)) return fail('bad', 403);
+    return reply({ code: await giveCode(db, who), days: CODE_DAYS });
   },
 
   async logout({ db, request }) {

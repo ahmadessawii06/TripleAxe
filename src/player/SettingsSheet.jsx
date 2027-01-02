@@ -5,8 +5,8 @@ import { nameOfHero } from '../hero/heroes';
 import { canUseDev, wantsMotion } from './progress';
 import { sfx } from '../shared/sfx';
 
-// عند أحمد: لوحة المراحل وشرح اللعبة والبداية من جديد جوا «شوف الميزات»
-export function SettingsSheet({ player, offline, onSwitch, progress, dev, onDev, onChange, onReset, onClose, onTour, onLab, onAdmin, onPreview }) {
+// عند أحمد: لوحة المراحل واللاعبين وشرح اللعبة والبداية من جديد جوا «شوف الميزات»
+export function SettingsSheet({ player, offline, onSwitch, progress, dev, onDev, onChange, onReset, onClose, onTour, onLab, onAdmin, onPlayers, onPreview }) {
   const [looking, setLooking] = useState(false); // قائمة الميزات
 
   const toggle = (key) => {
@@ -14,7 +14,7 @@ export function SettingsSheet({ player, offline, onSwitch, progress, dev, onDev,
     sfx('button');
   };
 
-  if (looking) return <PreviewsSheet onPick={onPreview} onBack={() => { sfx('button'); setLooking(false); }} onClose={onClose} onAdmin={onAdmin} onReset={onReset} />;
+  if (looking) return <PreviewsSheet onPick={onPreview} onBack={() => { sfx('button'); setLooking(false); }} onClose={onClose} onAdmin={onAdmin} onPlayers={onPlayers} onReset={onReset} />;
 
   return (
     <div className="sheet-back" onClick={(e) => e.target === e.currentTarget && onClose()}>

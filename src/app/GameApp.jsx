@@ -21,6 +21,7 @@ import { playSound, setSoundEnabled, sfx, stopClip } from '../shared/sfx';
 const LabPage = lazy(() => import('../admin/LabPage')); // لأحمد بس، فما بتتحمّل عند الباقي
 
 const AdminPage = lazy(() => import('../admin/AdminPage'));
+const PlayersPage = lazy(() => import('../admin/PlayersPage'));
 
 const readRoute = () => window.location.hash.slice(1) || 'home';
 
@@ -191,6 +192,8 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
     page = <Suspense fallback={null}><LabPage progress={progress} onSound={() => update({ sound: true })} onBack={() => go('home')} /></Suspense>;
   } else if (route === 'admin' && canUseDev(player)) {
     page = <Suspense fallback={null}><AdminPage progress={progress} onSound={() => update({ sound: true })} onBack={() => go('home')} /></Suspense>;
+  } else if (route === 'players' && canUseDev(player)) {
+    page = <Suspense fallback={null}><PlayersPage player={player} gems={progress.gems} onBack={() => go('home')} /></Suspense>;
   } else if (route === 'daily') {
     page = <DailyPage won={preview?.id === 'crown'} player={player} progress={progress} dev={dev} onState={take} go={go} onBack={() => go('home')} />;
   } else if (route === 'rank') {
@@ -231,6 +234,10 @@ export function GameApp({ player, onSignedOut, onSwitch }) {
           onAdmin={() => {
             setSettingsOpen(false);
             go('admin');
+          }}
+          onPlayers={() => {
+            setSettingsOpen(false);
+            go('players');
           }}
           onPreview={look}
           onReset={() => (player ? reset() : setProgress((p) => freshProgress(p)))}

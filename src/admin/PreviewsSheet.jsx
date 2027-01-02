@@ -3,7 +3,7 @@ import { PREVIEWS } from './previews';
 import './previews.css';
 
 // شوف الميزات: كل ميزة بصورتها من اللعبة، ومقسومين حسب وين بتطلع
-export const PreviewsSheet = ({ onPick, onAdmin, onReset, onBack, onClose }) => (
+export const PreviewsSheet = ({ onPick, onAdmin, onPlayers, onReset, onBack, onClose }) => (
   <div className="sheet-back" onClick={(e) => e.target === e.currentTarget && onClose()}>
     <section className="sheet previews" role="dialog" aria-modal="true" aria-labelledby="previews-title">
       <h2 id="previews-title">شوف الميزات</h2>
@@ -23,6 +23,7 @@ export const PreviewsSheet = ({ onPick, onAdmin, onReset, onBack, onClose }) => 
         <section className="previews-tools">
           <h3>أدوات المطوّر</h3>
           <button className="btn btn-quiet" onClick={onAdmin}>لوحة المراحل</button>
+          <button className="btn btn-quiet" onClick={onPlayers}>اللاعبين وأرقامهم</button>
           <ResetButton onReset={onReset} />
         </section>
       </div>

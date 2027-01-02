@@ -50,3 +50,15 @@
 .adm-review dl div { padding: 7px 12px 9px; border-radius: 12px; background: var(--page); }
 .adm-review dt { color: var(--soft); font-size: 14px; }
 .adm-review dd { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.35; }
+
+/* اللاعبين */
+.adm-player { display: grid; gap: 12px; }
+.adm-player .account { padding: 0; }
+.adm-player .account span { color: var(--soft); font-size: 15px; font-weight: 700; line-height: 1.5; text-align: left; }
+.adm-player .account span img { display: inline-block; vertical-align: -2px; }
+.adm-player .btn { min-height: 54px; font-size: 19px; }
+.adm-code { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 12px; padding: 10px 14px 12px; border-radius: 14px; background: #fff0c4; }
+.adm-code strong { font-size: 34px; font-weight: 800; letter-spacing: 4px; line-height: 1.2; text-align: right; user-select: text; }
+.adm-player .adm-code .btn { width: auto; min-height: 44px; padding-inline: 16px; font-size: 16px; }
+.adm-code p { grid-column: 1 / -1; font-size: 15px; line-height: 1.5; }
+.adm-hint { margin-top: 14px; padding: 0 6px 10px; color: var(--soft); font-size: 15px; line-height: 1.5; }
