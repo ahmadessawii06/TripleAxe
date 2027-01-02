@@ -28,7 +28,7 @@
 
 <table align="center">
   <tr>
-    <td align="center"><img src="docs/screens/home.webp" alt="الشاشة الرئيسية وفيها الفأس وزر العب" width="200"></td>
+    <td align="center"><img src="docs/screens/home.webp" alt="الشاشة الرئيسية: أحمد والحمامة والفأس، وزر العب" width="200"></td>
     <td align="center"><img src="docs/screens/map.webp" alt="الخريطة: تحت ربيع وفوق ثلج" width="200"></td>
     <td align="center"><img src="docs/screens/friends.webp" alt="ثلاثة لاعبين واقفين على مراحلهم بالخريطة" width="200"></td>
     <td align="center"><img src="docs/screens/night.webp" alt="نفس الخريطة بالليل" width="200"></td>
@@ -58,13 +58,13 @@
   <tr>
     <td align="center"><img src="docs/screens/craft.webp" alt="طاولة صناعة البيستون" width="200"></td>
     <td align="center"><img src="docs/screens/redstone.webp" alt="شبكة ريدستون لازم تتوصل" width="200"></td>
-    <td align="center"><img src="docs/screens/code.webp" alt="صندوق مقفول بشيفرة من الخامات" width="200"></td>
+    <td align="center"><img src="docs/screens/slide.webp" alt="أرض ثلج بتزحلق عليها لحد الصندوق" width="200"></td>
     <td align="center"><img src="docs/screens/tubes.webp" alt="أعمدة بلوكات مخلوطة" width="200"></td>
   </tr>
   <tr>
     <td align="center">اصنع الغرض</td>
     <td align="center">وصّل الريدستون</td>
-    <td align="center">اكسر الشيفرة</td>
+    <td align="center">تزحلق عالثلج</td>
     <td align="center">رتّب البلوكات</td>
   </tr>
   <tr>
