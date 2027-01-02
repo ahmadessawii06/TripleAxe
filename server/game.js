@@ -11,6 +11,8 @@ const COOKIE = 'tripleaxe';
 const YEAR = 365 * 24 * 60 * 60;
 const FREE_TRIES = 5; // بعدها كل غلطة بتقفل الدخول ضعف المرة اللي قبلها، لحد ساعة
 const KEPT = 40; // آخر عمليات زمرد منتذكرها، عشان ما تنحسب وحدة مرتين
+const LEVELS = 1000; // وبعد آخر وحدة اللاعب بصير بالمرحلة 1001
+const MOST_GEMS = 50000; // أكثر زيادة زمرد بعملية وحدة، والزايد بنقصّه
 const QUICKEST = 4000; // أقل وقت ممكن لجولة بالتحدي
 const LONGEST = 20 * 60 * 1000; // بعدها اللي سكّر بنص التحدي بنحسبه وقع
 const EASY = /^(\d)\1{3}$|^1234$|^4321$|^0123$/;
@@ -69,16 +71,17 @@ async function attempt(list, id, { fails, until }, check) {
 
 const whole = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
 
-function cleanProgress({ stars, level, gift }) {
+function cleanProgress({ level, gift }) {
   const better = {};
-  if (whole(level, 1, 5000)) better.level = level;
-  for (const [n, count] of Object.entries(stars ?? {})) {
-    if (/^[1-9]\d{0,3}$/.test(n) && whole(count, 1, 3)) better[`stars.${n}`] = count;
-  }
+  if (whole(level, 1, LEVELS + 1)) better.level = level;
   const tomorrow = new Date(Date.now() + 26 * 60 * 60 * 1000).toISOString().slice(0, 10);
   if (/^\d{4}-\d\d-\d\d$/.test(gift) && gift <= tomorrow) better.gift = gift;
   return better;
 }
+// قلوب بس لمراحل خلّصها: رقمها أقل من المرحلة اللي واصلها
+const cleanStars = (stars, level) => Object.fromEntries(Object.entries(stars ?? {})
+  .filter(([n, count]) => /^[1-9]\d{0,3}$/.test(n) && n <= LEVELS && n < level && whole(count, 1, 3))
+  .map(([n, count]) => [`stars.${n}`, count]));
 
 // لاعب من قبل الصناديق: بنثبّت كروته القديمة قبل ما تزيد مرحلته
 async function moveIn(players, id) {
@@ -148,12 +151,14 @@ const DO = {
   async sync({ db, request, players, me, body }) {
     await moveIn(players, me);
     const where = { _id: me, epoch: body.epoch };
-    const better = cleanProgress(body);
-    const best = Object.keys(better).length ? { $max: better } : {};
-    if (/^[\w-]{8,40}$/.test(body.op) && whole(body.gems, -1e6, 1e6)) {
-      await players.updateOne({ ...where, ops: { $ne: body.op } }, { $inc: { gems: body.gems }, $push: { ops: { $each: [body.op], $slice: -KEPT } } });
+    const improve = async (better) => { if (Object.keys(better).length) await players.updateOne(where, { $max: better }); };
+    if (/^[\w-]{8,40}$/.test(body.op) && whole(body.gems, -1e6, Infinity)) {
+      await players.updateOne({ ...where, ops: { $ne: body.op } }, { $inc: { gems: Math.min(body.gems, MOST_GEMS) }, $push: { ops: { $each: [body.op], $slice: -KEPT } } });
     }
-    if (best.$max) await players.updateOne(where, best);
+    // المرحلة أول، وبعدها القلوب حسب المرحلة اللي صار فيها
+    await improve(cleanProgress(body));
+    const reached = await players.findOne(where);
+    if (reached) await improve(cleanStars(body.stars, reached.level));
     const now = await players.findOne(where);
     if (now) await saveAlbum(db, players, where, now, body);
     // داخل من قبل ما نعرف الأجهزة: جهازه بصير معروف هون
