@@ -1,8 +1,8 @@
 import { useContext, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { HelpSlot } from './helpSlot';
-import { Gem, Heart, Icon } from './Icon';
-import { sfx } from './sfx';
+import { Gem, Heart, Icon } from '../shared/Icon';
+import { sfx } from '../shared/sfx';
 
 // لمبة جنب سهم الرجوع، وبتفتح مساعدات المرحلة. اللوحة بتقرر شو المساعدات
 export function Helps({ children }) {

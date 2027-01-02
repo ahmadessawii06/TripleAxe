@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Gem, Heart, Icon } from './Icon';
-import { ChestOpening } from './ChestOpening';
-import { Crate } from './Crate';
-import { chestsText } from './album';
-import { LEVELS } from './levels';
-import { sfx } from './sfx';
+import { Gem, Heart, Icon } from '../shared/Icon';
+import { ChestOpening } from '../boxes/ChestOpening';
+import { Crate } from '../boxes/Crate';
+import { chestsText } from '../album/album';
+import { LEVELS } from '../data/levels';
+import { sfx } from '../shared/sfx';
 
 const BITS = ['#3fa45c', '#ffc531', '#6cc3e0', '#ff8fa3', '#fff'];
 
