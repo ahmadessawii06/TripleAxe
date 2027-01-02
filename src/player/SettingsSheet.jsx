@@ -1,23 +1,27 @@
 import { useState } from 'react';
-import { nameOfHero } from './heroes';
+import { PreviewsSheet } from '../admin/PreviewsSheet';
+import { ResetButton } from './ResetButton';
+import { nameOfHero } from '../hero/heroes';
 import { canUseDev, wantsMotion } from './progress';
-import { sfx } from './sfx';
+import { sfx } from '../shared/sfx';
 
-export function SettingsSheet({ player, offline, onSwitch, progress, dev, onDev, onChange, onReset, onClose, onTour, onLab, onAdmin }) {
-  const [confirming, setConfirming] = useState(false);
-  const [stuck, setStuck] = useState(false);
+// عند أحمد: لوحة المراحل وشرح اللعبة والبداية من جديد جوا «شوف الميزات»
+export function SettingsSheet({ player, offline, onSwitch, progress, dev, onDev, onChange, onReset, onClose, onTour, onLab, onAdmin, onPreview }) {
+  const [looking, setLooking] = useState(false); // قائمة الميزات
 
   const toggle = (key) => {
     onChange({ [key]: !progress[key] });
     sfx('button');
   };
 
+  if (looking) return <PreviewsSheet onPick={onPreview} onBack={() => { sfx('button'); setLooking(false); }} onClose={onClose} onAdmin={onAdmin} onReset={onReset} />;
+
   return (
     <div className="sheet-back" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <section className="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
         <h2 id="settings-title">الإعدادات</h2>
         <div className="account">
-          {player && <i className="face" style={{ '--skin': `url(/game/skin-${player}.png)` }} />}
+          {player && <i className="face" style={{ '--skin': `url(/images/hero/${player}.png)` }} />}
           <p>
             <b>{player ? nameOfHero(player) : 'بدون حساب'}</b>
             {player ? (offline ? 'بدون نت، بنحفظ لما يرجع' : 'تقدمك محفوظ أونلاين') : 'محفوظ على هالتلفون بس'}
@@ -32,21 +36,12 @@ export function SettingsSheet({ player, offline, onSwitch, progress, dev, onDev,
         ) : player && (
           <button className="switch switch-locked" role="switch" aria-checked={false} aria-disabled="true" onClick={() => sfx('locked')}><span>مود المطوّر <small>لأحمد بس</small></span><i /></button>
         )}
-        {canUseDev(player) && <button className="btn btn-quiet" onClick={onAdmin}>لوحة المراحل</button>}
-        <div className="sheet-row">
-          <button className="btn btn-quiet" onClick={onTour}>شرح اللعبة</button>
-          {dev && <button className="btn btn-quiet" onClick={onLab}>غرفة التجارب</button>}
-        </div>
-        <button
-          className="danger"
-          onClick={async () => {
-            sfx(confirming ? 'remove' : 'locked');
-            setConfirming(!confirming);
-            setStuck(confirming && (await onReset()) === false);
-          }}
-        >
-          {stuck ? 'لازم نت عشان تبدأ من جديد' : confirming ? 'أكيد؟ اكبس كمان مرة لمسح كل تقدمك' : 'ابدأ من المرحلة 1'}
-        </button>
+        {canUseDev(player) && (
+          <button className="btn btn-quiet" onClick={() => { sfx('button'); setLooking(true); }}>شوف الميزات</button>
+        )}
+        {dev && <button className="btn btn-quiet" onClick={onLab}>غرفة التجارب</button>}
+        {!canUseDev(player) && <button className="btn btn-quiet" onClick={onTour}>شرح اللعبة</button>}
+        {!canUseDev(player) && <ResetButton onReset={onReset} />}
         <button className="btn" onClick={onClose}>سكّر</button>
       </section>
     </div>
