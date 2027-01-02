@@ -22,6 +22,7 @@ export function saveDevMode(on) {
 
 export const FRESH = { level: 1, gems: 60, stars: {}, gift: '', opened: [], legacy: 0, show: '', wins: 0, name: '', sound: true, vibrate: true };
 const PLAYER_KEY = 'tripleaxe-player';
+export const GUEST = 'guest'; // اختار يلعب بدون حساب. تقدمه بضل بمكانه عالجهاز
 const OLD_KEY = 'tripleaxe-progress-before-login'; // نسخة احتياط من التقدم القديم، ما بتنمسح
 
 export const dayOf = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -96,7 +97,7 @@ export const saveVisit = (player, visit) => write(visitKey(player), visit);
 
 const accountKey = (player) => `${KEY}-${player}`;
 export function loadAccount(player) {
-  if (!player) return { progress: loadLocal() };
+  if (!player || player === GUEST) return { progress: loadLocal() };
   const account = read(accountKey(player));
   return account && { ...account, progress: withAlbum(account.progress), base: withAlbum(account.base) };
 }

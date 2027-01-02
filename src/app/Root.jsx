@@ -2,20 +2,19 @@ import { useState } from 'react';
 import { GameApp } from './GameApp';
 import { WhoPage } from '../player/WhoPage';
 import { ask } from '../player/online';
-import { loadAccount, savePlayer, savedPlayer } from '../player/progress';
+import { GUEST, loadAccount, savePlayer, savedPlayer } from '../player/progress';
 
-const GUEST = 'guest';
 const remembered = () => {
   const id = savedPlayer();
-  return id && id !== GUEST && loadAccount(id) ? id : null;
+  return id && loadAccount(id) ? id : null;
 };
 
-// مين عم يلعب: لاعب داخل بحسابه، أو شاشة «مين إنت؟»
+// مين عم يلعب: لاعب داخل بحسابه، أو ضيف (player = null جوا اللعبة)، أو شاشة «مين إنت؟»
 export default function Root() {
   const [who, setWho] = useState(remembered);
 
   const enter = (id) => {
-    if (id !== GUEST) savePlayer(id);
+    savePlayer(id);
     window.location.hash = 'home';
     setWho(id);
   };
