@@ -1,0 +1,13 @@
+/* زحلقة الثلج */
+.slide { --cell: calc(100% / var(--size)); position: relative; width: min(100%, 47cqh); aspect-ratio: 1; margin-inline: auto; border-radius: 10px; outline: 7px solid #31546e; background: url(/images/textures/packed_ice.png) 0 0 / var(--cell) var(--cell); box-shadow: 0 12px 0 #1d3a50; direction: ltr; image-rendering: pixelated; touch-action: none; cursor: pointer; }
+.slide > i { position: absolute; top: calc(var(--y) * var(--cell)); left: calc(var(--x) * var(--cell)); width: var(--cell); height: var(--cell); }
+.slide-wall { background: url(/images/textures/stone_bricks.png) 0 0 / 100%; box-shadow: inset 0 3px 0 #ffffff59, inset 0 -5px 0 #0005, 0 4px 0 #0b2b4059; }
+.slide-goal { background: center / 92% no-repeat; filter: drop-shadow(0 0 7px #ffe06b) drop-shadow(0 3px 0 #0b2b4059); animation: slide-goal 1.1s ease-in-out infinite alternate; }
+.slide-me { z-index: 2; transition: top linear, left linear; }
+.slide-me b { position: absolute; inset: 9%; border-radius: 4px; background: var(--skin) calc(100% * 40 / 56) calc(100% * 8 / 56) / 800% 800%, var(--skin) calc(100% * 8 / 56) calc(100% * 8 / 56) / 800% 800%; box-shadow: 0 0 0 2px #fff, 0 5px 0 1px #0b2b4080; }
+.slide-me em { position: absolute; inset: -62%; display: grid; justify-items: center; color: #ffc531; filter: drop-shadow(0 2px 0 #16324a); animation: slide-hint .5s ease-in-out infinite alternate; }
+.slide-me em svg { width: 32%; }
+.slide-line { justify-content: center; }
+.slide-line > span { flex: none; }
+@keyframes slide-goal { to { translate: 0 -5%; } }
+@keyframes slide-hint { to { scale: 1.14; } }

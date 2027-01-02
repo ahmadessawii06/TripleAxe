@@ -1,0 +1,94 @@
+/* الخريطة: الرسمة نفسها فيها الطريق، والأزرار بتقعد على حجارها */
+@property --line { syntax: '<length-percentage>'; inherits: true; initial-value: 0px; }
+.map .topbar { position: absolute; inset: 0 0 auto; }
+.map-scroll { flex: 1; overflow: hidden auto; scrollbar-width: none; background: var(--c); }
+.map-world { position: relative; overflow: hidden; container-type: inline-size; }
+.map-lands { position: absolute; inset-inline: 0; }
+.map-land { position: absolute; inset-inline: 0; background-repeat: repeat-y; background-size: 100% auto; background-position: bottom; }
+
+.map-foot { aspect-ratio: 960 / 336; margin-top: -1px; background-size: cover; }
+
+/* الثلج فوق الخط بس، وحافته مدرّجة زي البلوكات */
+.map-ice { --y: calc(100% - var(--line)); clip-path: polygon(0 0, 100% 0, 100% calc(var(--y) + 9px), 93% calc(var(--y) + 9px), 93% calc(var(--y) - 7px), 84% calc(var(--y) - 7px), 84% calc(var(--y) + 2px), 76% calc(var(--y) + 2px), 76% calc(var(--y) + 14px), 65% calc(var(--y) + 14px), 65% var(--y), 57% var(--y), 57% calc(var(--y) - 12px), 43% calc(var(--y) - 12px), 43% calc(var(--y) + 4px), 35% calc(var(--y) + 4px), 35% calc(var(--y) + 15px), 24% calc(var(--y) + 15px), 24% calc(var(--y) - 4px), 15% calc(var(--y) - 4px), 15% calc(var(--y) + 7px), 7% calc(var(--y) + 7px), 7% calc(var(--y) - 10px), 0 calc(var(--y) - 10px)); }
+/* بس وإحنا بنفتح مرحلة، عشان الخط ما يمشي لحاله وإحنا بنحرّك الشاشة */
+.map-melt { transition: --line 1.1s .1s cubic-bezier(.3, .9, .4, 1); }
+.map-snow { position: absolute; inset-inline: 0; }
+.map-snow, .map-rain i { overflow: hidden; }
+.map-snow::before, .map-rain i::before { content: ''; position: absolute; inset: -160px 0 0; }
+.map-snow::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='%23fff'%3E%3Cpath d='M20 12h5v5h-5zM96 40h4v4h-4zM56 88h5v5h-5zM132 104h4v4h-4zM12 128h3v3h-3zM80 144h4v4h-4zM140 20h3v3h-3z'/%3E%3C/svg%3E"); animation: fall 6s linear infinite; filter: drop-shadow(0 1px 0 #6fa3cf); }
+.map-rain { position: absolute; inset-inline: 0; overflow: hidden; pointer-events: none; }
+.map-rain i { position: absolute; inset-inline: 0; background: #16324a1f; }
+.map-rain i::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='%23dff1ff' fill-opacity='.75'%3E%3Cpath d='M18 10h2v22h-2zM70 40h2v18h-2zM120 14h2v24h-2zM44 90h2v22h-2zM98 104h2v20h-2zM146 86h2v22h-2zM8 128h2v18h-2z'/%3E%3C/svg%3E"); animation: fall .5s linear infinite; }
+@keyframes fall { from { transform: translateY(0); } to { transform: translateY(160px); } }
+
+/* أزرار المراحل: أبيض خالصة، أصفر الحالية، أحمر بوس، بنفسجي صعبة. المقفلة رقم على حجرها */
+.node { position: absolute; z-index: 1; width: 58px; height: 50px; margin: -28px -29px; font: 800 24px/1 var(--block); }
+.node-side, .node-face { border-radius: 15px; }
+.node-side { position: absolute; inset: 7px 0 -7px; background: #7d98ab; }
+.node-face { position: absolute; inset: 0; display: grid; place-items: center; background: var(--card); }
+.node-locked .node-side { display: none; }
+.node-locked .node-face { background: none; color: #4e3f2c; font-size: 24px; }
+.map-night .node-locked .node-face { color: #fff; }
+.node-now { z-index: 3; width: 74px; height: 64px; margin: -36px -37px; font-size: 32px; animation: nod 1.5s ease-in-out infinite; }
+.node-now .node-face { background: var(--sun); }
+.node-now .node-side { background: var(--sun-edge); }
+.node-boss .node-face { background: #d9453f; color: #fff; }
+.node-boss .node-side { display: block; background: #8d2422; }
+.node-boss.node-locked .node-face { background: #a9615c; color: #fff; }
+.node-hard:not(.node-now) .node-face { background: #7a48cc; color: #fff; }
+.node-hard:not(.node-now) .node-side { display: block; background: #4c2a8a; }
+.node-hard.node-locked .node-face { background: #8a7bb8; }
+.node-hard.node-locked .node-side { background: #5d5088; }
+.node .stars { position: absolute; bottom: -13px; left: 50%; translate: -50%; gap: 2px; padding: 3px 5px; border-radius: 8px; background: var(--ink); }
+.node .stars { display: flex; }
+
+.map-hero { position: absolute; z-index: 4; translate: -50% 0; pointer-events: none; transition: left .75s ease-in-out, bottom .75s ease-in-out; }
+.map-hero > span { display: block; filter: drop-shadow(0 4px 0 #16324a40); }
+.map-friend { z-index: 3; display: grid; justify-items: center; }
+.map-friend .hero { height: 84px; }
+.map-friend > b { display: flex; align-items: center; gap: 5px; margin-top: 5px; padding: 1px 9px 3px; border-radius: 9px; background: var(--ink); color: #fff; font-size: 14px; line-height: 1.3; }
+.hopping { animation: leap .75s ease-in-out; }
+.map-gate { border-radius: 14px; position: absolute; z-index: 1; right: 10px; translate: 0 50%; padding: 5px 14px 7px; background: var(--ink); color: #fff; font: 800 21px/1.1 var(--block); white-space: nowrap; }
+
+.map-back { position: absolute; z-index: 7; left: 14px; bottom: calc(124px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; min-width: 64px; height: 50px; padding: 0 14px 4px; border-radius: 16px; background: var(--sun); box-shadow: 0 5px 0 var(--sun-edge); color: var(--ink); font: 800 22px/1 var(--block); }
+.map-back:active { translate: 0 3px; box-shadow: 0 2px 0 var(--sun-edge); }
+.map-back i { width: 0; border: 9px solid transparent; border-top: 0; border-bottom: 12px solid; }
+.map-back .map-back-down { rotate: 180deg; }
+
+@keyframes ice-bit { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 34px)) rotate(var(--r)); } }
+
+.map-sign { position: absolute; z-index: 2; width: 19%; aspect-ratio: 1.15; translate: -50% 42%; }
+.map-sign b { position: absolute; left: 50%; top: -30%; display: grid; place-items: center; width: 34px; height: 34px; margin-left: -17px; padding-bottom: 3px; border-radius: 9px; background: var(--sun); box-shadow: 0 4px 0 var(--sun-edge); font: 800 25px/1 var(--block); animation: nod 1.2s ease-in-out infinite; }
+.map-secret { position: absolute; z-index: 2; width: 17%; aspect-ratio: 1; translate: -50% 50%; }
+.map-secret i { position: absolute; left: 50%; top: 40%; width: 10px; height: 10px; background: var(--sun); opacity: 0; animation: ice-bit .8s ease-out; }
+
+.butterfly, .firefly { position: absolute; z-index: 2; display: flex; pointer-events: none; animation: flutter 7s ease-in-out infinite; }
+.butterfly i { width: 8px; height: 11px; background: var(--wing); box-shadow: inset 0 -4px 0 #ffffff80; transform-origin: 100% 50%; animation: flap .22s linear infinite alternate; }
+.butterfly i + i { transform-origin: 0 50%; }
+.firefly i { width: 5px; height: 5px; background: #fff3a0; box-shadow: 0 0 9px 4px #ffe45e99; animation: glow 1.8s ease-in-out infinite alternate; }
+.firefly i + i { margin: 24px 18px 0; animation-delay: -.9s; }
+@keyframes flutter { 0%, 100% { transform: none; } 20% { transform: translate(18px, -22px); } 45% { transform: translate(38px, -4px); } 65% { transform: translate(12px, 14px); } 85% { transform: translate(-16px, -8px); } }
+@keyframes flap { to { transform: scaleX(.25); } }
+@keyframes glow { to { opacity: .1; } }
+
+/* خيال الغيوم على الأرض */
+.map-cloud { position: absolute; right: 100%; width: 62%; height: auto; image-rendering: pixelated; filter: brightness(0); opacity: .15; pointer-events: none; animation: drift 75s linear infinite; }
+@keyframes drift { to { transform: translateX(265%); } }
+/* خيال التنين بمر كل شوي */
+.map-dragon { position: absolute; z-index: 6; left: 0; top: 22%; width: 88%; filter: brightness(0); opacity: 0; pointer-events: none; animation: dragon-pass 45s 5s linear infinite; }
+@keyframes dragon-pass { 0% { opacity: .24; transform: translate(125%, -70%); } 9% { opacity: .24; transform: translate(-125%, 60%); } 9.1%, 100% { opacity: 0; transform: translate(-125%, 60%); } }
+[data-motion='less'] :is(.map-cloud, .map-dragon, .butterfly, .map-rain) { display: none; }
+[data-motion='less'] .map-melt { transition: none; }
+
+/* لافتة القصة */
+.story { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; padding: 0 16px calc(20px + env(safe-area-inset-bottom)); overflow: hidden; background: url(/images/backgrounds/forest.webp) 50% 70% / cover; animation: arrive .4s var(--out); }
+.story-snow { background-image: url(/images/backgrounds/snow.webp); }
+.story-dragon { position: absolute; top: 7%; left: 0; width: 100%; opacity: 0; animation: dragon-by 6s linear infinite; }
+.story-say { position: relative; display: grid; justify-items: center; gap: 4px; }
+.story .bubble { max-width: 400px; }
+.story .bubble h2 { position: relative; font-size: 23px; line-height: 1.45; }
+.story .bubble::after { right: 50%; }
+.story .hero { height: min(34cqh, 250px); }
+.story .btn { position: relative; min-height: 70px; border-radius: 24px; font-size: 23px; font-weight: 800; }
+@keyframes dragon-by { 0% { opacity: 1; transform: translateX(105%) translateY(-10%); } 50% { transform: translateX(0) translateY(12%); } 100% { opacity: 1; transform: translateX(-105%) translateY(-10%); } }
+[data-motion='less'] .story-dragon { opacity: 1; }

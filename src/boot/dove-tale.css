@@ -1,0 +1,9 @@
+/* قصة الحبوب بالافتتاحية. الأوقات على قد doveScripts.js */
+.boot-says { position: absolute; z-index: 2; padding: 3px 13px 6px; border-radius: 12px; background: #fff; color: var(--ink); font-size: 17px; font-weight: 800; line-height: 1.4; white-space: nowrap; quotes: none; transform-origin: 100% 80%; opacity: 0; animation: tale-say 1.05s cubic-bezier(.3, 1.6, .5, 1); }
+.boot-says::after { content: ''; position: absolute; right: -5px; bottom: 7px; width: 12px; height: 12px; background: inherit; rotate: 45deg; }
+.boot-dove .boot-says { top: 2%; right: calc(50% + min(11cqw, 52px)); animation-delay: calc(var(--dove) + .7s); }
+.boot-dove .boot-says + .boot-says { animation-delay: calc(var(--dove) + 4s); }
+.scene-axe .king-says { top: 13%; right: 63%; animation-duration: 1.7s; animation-delay: calc(var(--palm) + .25s); }
+@keyframes tale-say { 0% { scale: 0; opacity: 1; } 18%, 86% { scale: 1; opacity: 1; } to { scale: .6; opacity: 0; } }
+
+.tale-seed { position: absolute; z-index: 3; }

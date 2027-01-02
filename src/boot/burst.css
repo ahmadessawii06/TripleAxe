@@ -1,0 +1,9 @@
+.burst { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.burst-glow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 37%, #fffbd0, #ffe14d99 22%, #3ddc5566 42%, #0000 66%); opacity: 0; animation: burst-glow .9s ease-out; }
+.burst b { position: absolute; top: 37%; left: 50%; width: var(--s); height: var(--s); background: var(--c); opacity: 0; animation: burst-bit var(--t) cubic-bezier(.1, .7, .3, 1); }
+/* الشريط بنط مع الصوت */
+.boot-full { animation: burst-bar .45s var(--out); }
+
+@keyframes burst-glow { 12% { opacity: 1; } }
+@keyframes burst-bit { from { opacity: 1; transform: scale(.4); } 45% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(120deg); } to { opacity: 0; transform: translate(calc(var(--x) * 1.15), calc(var(--y) + 190px)) rotate(300deg); } }
+@keyframes burst-bar { 30% { scale: 1.06; } }

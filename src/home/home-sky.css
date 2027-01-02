@@ -1,0 +1,35 @@
+.home-clouds { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.cloud { position: absolute; left: var(--at); opacity: .5; animation: cloud-drift 90s linear infinite; }
+@keyframes cloud-drift { from { transform: translateX(calc(-100px - var(--at))); } to { transform: translateX(calc(100cqw - var(--at))); } }
+
+/* نفس حساب object-fit: cover مع 50% 30% */
+.home-sky { --ratio: 2.1641; --blade-y: 31.75%; --blade-x: 28.42%; --tall: max(100cqh, 100cqw * var(--ratio)); position: absolute; z-index: 18; top: calc((100cqh - var(--tall)) * .3); left: calc((100cqw - var(--tall) / var(--ratio)) / 2); width: calc(var(--tall) / var(--ratio)); height: var(--tall); pointer-events: none; }
+.home-dove { --size: calc(var(--tall) * .0942); --from: -60cqw; position: absolute; top: var(--blade-y); width: var(--size); height: var(--size); margin: calc(var(--size) * -.8925) 0 0 calc(var(--size) / -2); pointer-events: auto; }
+.dove-left { left: var(--blade-x); }
+.dove-right { --from: 60cqw; left: calc(100% - var(--blade-x)); }
+.dove-away { visibility: hidden; }
+.dove-in, .dove-out { pointer-events: none; }
+.dove-in { animation: dove-come 2.2s cubic-bezier(.3, .5, .5, 1) backwards; }
+.dove-out { animation: dove-go 1.9s cubic-bezier(.5, 0, .8, .6) forwards; }
+@keyframes dove-come { from { transform: translate(var(--from), -16cqh); } 60% { transform: translate(calc(var(--from) * .16), -7cqh); } }
+@keyframes dove-go { 18% { transform: translateY(-3cqh); } to { transform: translate(calc(var(--from) * -2), -20cqh); } }
+
+/* أحجار الفأس بتضوي: هالة حوالين كل حجر، بتنبض لحالها */
+.home-sky.home-gems { z-index: auto; --top-y: 34.03%; --low-y: 37.43%; --gem-x: 3.69%; }
+.home-gems i { --c: 80 255 120; position: absolute; top: var(--low-y); left: 50%; width: calc(var(--tall) * .07); aspect-ratio: 1; margin: calc(var(--tall) * -.035); border-radius: 50%; background: radial-gradient(rgb(var(--c) / .4) 0, rgb(var(--c) / .26) 18%, rgb(var(--c) / .08) 44%, rgb(var(--c) / 0) 70%); mix-blend-mode: screen; animation: gem-pulse 3.4s ease-in-out infinite alternate, fade .5s 1.3s backwards; }
+.home-gems .gem-green { top: var(--top-y); width: calc(var(--tall) * .084); margin: calc(var(--tall) * -.042); }
+.home-gems .gem-cyan { --c: 40 225 255; left: calc(50% - var(--gem-x)); animation-delay: -1.1s, 1.3s; }
+.home-gems .gem-red { --c: 255 70 50; left: calc(50% + var(--gem-x)); animation-delay: -2s, 1.3s; }
+@keyframes gem-pulse { from { opacity: .45; } }
+
+/* الليل */
+.app > .home-night { background: #17284f; }
+.home-night .cloud { opacity: .2; }
+.home-night .home-dove { filter: brightness(.66) saturate(.85); }
+.home-night .home-hero .hero { filter: brightness(.84); }
+
+@media (max-height: 760px) {
+  .home-sky { --ratio: 1.5741; --blade-y: 34.13%; --blade-x: 35.92%; }
+  .home-dove { --size: calc(var(--tall) * .0845); }
+  .home-gems { --top-y: 36.18%; --low-y: 39.23%; --gem-x: 2.4%; }
+}

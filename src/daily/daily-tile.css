@@ -1,0 +1,3 @@
+.home-tiles .daily-new b { background: #8a4fe8; box-shadow: inset 0 -3px 0 #6231b5; }
+.daily-new::before { content: ''; position: absolute; top: -17px; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(#fff6c8, #ffe06b88 42%, #ffe06b00 70%); animation: daily-glow 1.8s ease-in-out infinite alternate; }
+@keyframes daily-glow { from { transform: scale(.8); opacity: .55; } }

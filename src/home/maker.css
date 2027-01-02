@@ -1,0 +1,12 @@
+.home-maker { padding: 0 0 4px; }
+.home-maker .face { width: 34px; height: 34px; border-radius: 8px; background-size: 272px; background-position: -170px -34px, -34px -34px; }
+
+.sheet.maker { text-align: center; }
+.maker-king { display: grid; grid-template-rows: 100%; place-items: center; height: min(58cqw, 34cqh, 260px); margin: -22px -18px 0; overflow: hidden; background: radial-gradient(circle at 50% 55%, #8a4a1c, #1b1210 75%); }
+.maker-king .boot-friend { position: relative; inset: auto; width: auto; height: 158%; aspect-ratio: 1; translate: 0 -5%; clip-path: none; }
+.maker-king .boot-friend canvas { height: 100%; }
+.sheet.maker h2 { margin: 2px 0 -8px; }
+.maker > b { font-size: 20px; font-weight: 800; }
+.maker p { font-size: 17px; font-weight: 600; line-height: 1.5; text-wrap: balance; }
+.maker p + p { margin-top: -8px; color: var(--soft); }
+@container (max-height: 700px) { .maker-king { margin-top: -14px; } }

@@ -1,7 +1,0 @@
-/* أحمد واقف على كبسة اللعب، وكلامه على يساره فوق المي */
-.home-hero { --tall: min(22cqh, 190px); position: absolute; z-index: 21; inset: auto 0 calc(90px + env(safe-area-inset-bottom)); height: var(--tall); pointer-events: none; }
-.home-hero > * { pointer-events: auto; }
-.home-hero .hero { position: absolute; right: 76px; bottom: 0; height: 100%; }
-.home-hero .bubble { position: absolute; right: calc(84px + var(--tall) * .49); bottom: 72%; width: max-content; max-width: min(calc(100% - 98px - var(--tall) * .49), 290px); margin: 0; padding: 10px 15px 11px; border-radius: 20px; translate: 0 50%; transform-origin: 100% 50%; }
-.home-hero .bubble::after { right: -13px; bottom: calc(50% - 9px); border-width: 9px 0 9px 15px; border-color: transparent transparent transparent var(--card); }
-.home-hero .bubble h2 { position: relative; font-size: 19px; line-height: 1.4; }

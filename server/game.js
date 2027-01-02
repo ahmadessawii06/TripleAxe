@@ -1,6 +1,7 @@
-import { CARDS, DRAGON, albumOf, chestsAt, isEarned, ownerKey, showOf, withAlbum } from '../src/game/album.js';
+import { CARDS, DRAGON, albumOf, chestsAt, isEarned, ownerKey, showOf, withAlbum } from '../src/album/album.js';
+import { CROWN_TIME, PRIZE_GEMS, ROUNDS, dayIn } from '../src/daily/rules.js';
 import { PLAYERS, START, database } from './db.js';
-import { fingerprint, lock, newToken, opens } from './secrets.js';
+import { fingerprint, lock, newRun, newToken, opens } from './secrets.js';
 
 // سيرفر اللعبة: دخول بالرقم السري، حفظ التقدم، والترتيب
 // GET بترجع اللاعبين، وPOST بتنفذ الطلب المكتوب بـ do
@@ -9,6 +10,8 @@ const COOKIE = 'tripleaxe';
 const YEAR = 365 * 24 * 60 * 60;
 const FREE_TRIES = 5; // بعدها كل غلطة بتقفل الدخول ضعف المرة اللي قبلها، لحد ساعة
 const KEPT = 40; // آخر عمليات زمرد منتذكرها، عشان ما تنحسب وحدة مرتين
+const QUICKEST = 4000; // أقل وقت ممكن لجولة بالتحدي
+const LONGEST = 20 * 60 * 1000; // بعدها اللي سكّر بنص التحدي بنحسبه وقع
 const EASY = /^(\d)\1{3}$|^1234$|^4321$|^0123$/;
 
 const reply = (body, status = 200, headers = {}) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
@@ -16,9 +19,11 @@ const fail = (error, status, more) => reply({ error, ...more }, status);
 
 const total = (stars) => Object.values(stars).reduce((sum, n) => sum + n, 0);
 const stateOf = (player) => {
-  const { epoch, level, gems, stars, gift, opened, legacy, show } = withAlbum(player);
-  return { epoch, level, gems: Math.max(0, gems), stars, gift, opened, legacy, show };
+  const { epoch, level, gems, stars, gift, opened, legacy, show, wins = 0 } = withAlbum(player);
+  return { epoch, level, gems: Math.max(0, gems), stars, gift, opened, legacy, show, wins };
 };
+// وين وصل اليوم بالتحدي
+const dailyOf = ({ daily }) => (daily?.day === dayIn() ? { round: daily.round, over: daily.over || Date.now() - daily.at > LONGEST } : null);
 
 function cookie(request, value, age) {
   const secure = process.env.VERCEL || request.url.startsWith('https:') ? '; Secure' : '';
@@ -148,7 +153,7 @@ const DO = {
   async reset({ players, me, body }) {
     await players.updateOne({ _id: me, epoch: body.epoch }, [{
       $set: {
-        old: { $slice: [{ $concatArrays: [[{ at: '$$NOW', level: '$level', gems: '$gems', stars: '$stars', opened: '$opened', legacy: '$legacy' }], '$old'] }, 10] },
+        old: { $slice: [{ $concatArrays: [[{ at: '$$NOW', level: '$level', gems: '$gems', stars: '$stars', opened: '$opened', legacy: '$legacy', wins: '$wins' }], '$old'] }, 10] },
         epoch: { $add: ['$epoch', 1] },
         level: START.level,
         gems: START.gems,
@@ -156,8 +161,33 @@ const DO = {
         opened: { $literal: [] },
         legacy: START.legacy,
         show: START.show,
+        wins: START.wins,
       },
     }]);
+    return reply({ me, state: stateOf(await players.findOne({ _id: me })) });
+  },
+
+  // التحدي المستحيل: محاولة وحدة باليوم، وبتنحسب من لحظة ما يبلش
+  async daily({ players, me }) {
+    const day = dayIn();
+    const run = newRun();
+    const got = await players.updateOne({ _id: me, 'daily.day': { $ne: day } }, { $set: { daily: { day, run, at: Date.now(), round: 0, over: false } } });
+    return got.modifiedCount ? reply({ run }) : fail('used', 409);
+  },
+
+  // round = كم جولة خلّص. نفس الطلب مرتين ما بعطي الجائزة مرتين
+  async dailyStep({ players, me, body: { run, round, over } }) {
+    if (typeof run !== 'string' || !whole(round, 0, ROUNDS)) return fail('bad', 400);
+    const mine = { _id: me, 'daily.run': run };
+    const player = await players.findOne(mine);
+    if (!player) return fail('used', 409);
+    if (Date.now() - player.daily.at < round * QUICKEST) return fail('bad', 400);
+    const won = round === ROUNDS;
+    await players.updateOne({ ...mine, 'daily.over': false, 'daily.round': { $lt: round } }, {
+      $set: { 'daily.round': round, 'daily.over': won, ...(won && { crown: Date.now() + CROWN_TIME }) },
+      ...(won && { $inc: { gems: PRIZE_GEMS, wins: 1 } }),
+    });
+    if (over === true) await players.updateOne(mine, { $set: { 'daily.over': true } });
     return reply({ me, state: stateOf(await players.findOne({ _id: me })) });
   },
 
@@ -175,7 +205,7 @@ async function handle(request) {
   const me = await whoIs(db, request);
 
   if (request.method === 'GET') {
-    const all = await players.find({}, { projection: { pin: 1, level: 1, stars: 1, epoch: 1, opened: 1, legacy: 1, show: 1 } }).toArray();
+    const all = await players.find({}, { projection: { pin: 1, level: 1, stars: 1, epoch: 1, opened: 1, legacy: 1, show: 1, wins: 1, daily: 1, crown: 1 } }).toArray();
     // برا الحساب بنعرف بس مين مفعّل
     if (!me) return reply({ me, players: all.map(({ _id: id, pin }) => ({ id, ready: Boolean(pin) })) });
     const dragon = await dragonOf(db, all);
@@ -185,6 +215,8 @@ async function handle(request) {
       level: p.level,
       stars: total(p.stars),
       show: showOf(albumOf(ownerKey(p._id, p.epoch), p).levels, p.show, dragon?.holder === p._id),
+      daily: dailyOf(p),
+      crown: p.crown > Date.now(),
     }));
     return reply({ me, players: seen, dragon: dragon && { holder: dragon.holder, from: dragon.from, at: dragon.at } });
   }

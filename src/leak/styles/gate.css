@@ -1,6 +1,0 @@
-.leak-gate { position: relative; display: flex; align-items: center; justify-content: center; gap: 22px; width: min(84vw, 350px); height: min(46vh, 360px); opacity: 0; background: conic-gradient(#171026 25%, #100b1b 0 50%, #171026 0 75%, #100b1b 0) 0 0 / 50px 50px; border: 12px solid #07050d; box-shadow: 0 0 0 3px #2a1d47, 0 0 calc(20px + var(--lit) * 34px) rgb(255 190 70 / calc(var(--lit) * .28)); transition: opacity 1.2s, box-shadow .4s; }
-.leak-gate.on { opacity: 1; }
-.leak-gate.failed { animation: leak-shake .4s; }
-.leak-seam { position: absolute; inset: 0 auto; left: calc(50% - 2px); width: 4px; background: #ffc94d; opacity: calc(.12 + var(--lit) * .3); transition: opacity .3s; }
-.leak-gate button { position: relative; width: 62px; height: 62px; padding: 0; border: 6px solid #2f2250; background: #050309; cursor: pointer; transition: background .2s, box-shadow .2s; }
-.leak-gate button.lit { background: var(--c); box-shadow: 0 0 34px var(--c); }

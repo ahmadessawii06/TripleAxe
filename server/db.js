@@ -33,4 +33,4 @@ export async function closeDatabase() {
   opening = undefined;
 }
 
-export const START = { level: 1, gems: 60, stars: {}, gift: '', opened: [], legacy: 0, show: '' };
+export const START = { level: 1, gems: 60, stars: {}, gift: '', opened: [], legacy: 0, show: '', wins: 0 };

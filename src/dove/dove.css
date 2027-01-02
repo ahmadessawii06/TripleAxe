@@ -1,0 +1,3 @@
+/* المربع على قد الحمامة واقفة، والرسم أوسع منه عشان المشي والجناحات (WIDE × TALL بـ doveEngine.js، والمربع 51) */
+.dove { position: relative; display: block; aspect-ratio: 1; pointer-events: none; }
+.dove canvas { position: absolute; bottom: -1%; left: -48%; width: 196%; height: 141%; }
